@@ -11,7 +11,8 @@ import { getThoughts, getProjects, getNowUpdates, formatDate } from '../lib/cont
 import { jsonLd, person, website } from '../lib/structured-data';
 
 const [latestThought] = await getThoughts();
-const projects = (await getProjects()).slice(0, 3);
+// On-hold projects stay on /projects but don't take up space on the homepage.
+const projects = (await getProjects()).filter((p) => p.data.status !== 'on-hold').slice(0, 3);
 const [now] = await getNowUpdates();
 ---
 
