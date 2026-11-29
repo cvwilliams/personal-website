@@ -25,4 +25,6 @@ export const techLinks: Record<string, string> = {
   Git: 'https://git-scm.com/doc',
   ShellCheck: 'https://www.shellcheck.net/',
   macOS: 'https://support.apple.com/guide/mac-help/welcome/mac',
+  WebAssembly: 'https://webassembly.org/',
+  Leptos: 'https://leptos.dev/',
 };
