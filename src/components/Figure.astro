@@ -14,7 +14,7 @@ interface Props {
   shots: Shot[];
   /**
    * wide: one screenshot at full width. pair: two side by side. grid: two columns, any number of rows.
-   * phones: portrait phone screenshots in a row. Defaults to wide for one shot and pair for more.
+   * phones: portrait phone screenshots in a row; on small screens the row scrolls sideways. Defaults to wide for one shot and pair for more.
    */
   layout?: 'wide' | 'pair' | 'grid' | 'phones';
   caption?: string;
@@ -29,12 +29,15 @@ const sizes = {
   wide: '(min-width: 900px) 704px, 100vw',
   pair: '(min-width: 900px) 344px, (min-width: 600px) 50vw, 100vw',
   grid: '(min-width: 900px) 344px, (min-width: 600px) 50vw, 100vw',
-  phones: '(min-width: 900px) 170px, 45vw',
+  phones: '(min-width: 600px) 170px, min(58vw, 220px)',
 }[layout];
 ---
 
 <figure class:list={['shots', layout]}>
-  <div class="row">
+  <div
+    class="row"
+    {...layout === 'phones' ? { role: 'group', 'aria-label': 'Screenshots', tabindex: 0 } : {}}
+  >
     {
       shots.map((shot) => (
         <div class="shot">

@@ -467,6 +467,24 @@ svg {
   flex: 1 1 150px;
   max-width: 220px;
 }
+/* On small screens phone shots become one swipeable strip that bleeds to the screen edges (the page has
+   16px side padding), with the next shot peeking in. Padding leaves room for the shadows, which the
+   scroll container would otherwise clip. From 600px up they wrap as above. */
+@media (max-width: 599px) {
+  .shots.phones .row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    margin: -4px -16px -12px;
+    padding: 4px 16px 24px;
+  }
+  .shots.phones .shot {
+    flex: 0 0 min(58vw, 220px);
+    scroll-snap-align: start;
+  }
+}
 .shots .shot {
   display: flex;
   flex-direction: column;
