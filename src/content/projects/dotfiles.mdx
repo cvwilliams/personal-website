@@ -3,7 +3,7 @@ title: 'Dotfiles'
 summary: 'My zsh, Vim and git setup for macOS: one command on a new Mac, and no plugin managers or frameworks.'
 year: 2026
 status: active
-tech: ['Zsh', 'Vim', 'Git', 'ShellCheck', 'GitHub Actions', 'macOS']
+tech: ['Zsh', 'Vim', 'Git', 'macOS']
 links:
   repo: 'https://github.com/cvwilliams/dotfiles'
 ---
@@ -11,10 +11,8 @@ links:
 import Figure from '../../components/Figure.astro';
 import terminal from '../../assets/projects/dotfiles-terminal.webp';
 
-This project is my collection of configuration files for working in macOS. It has no dependencies:
-no plugin manager, no prompt framework and no package to install first, only zsh, Vim and git as
-they ship with the Mac. One command sets up a new machine, and the pieces other people usually
-install (a good prompt, syntax coloring, a fuzzy finder, a nicer `cat`) are written here instead.
+This project is my collection of configuration files for working within macOS. It has zero
+dependencies and sets up a new Mac with one command.
 
 <Figure
   shots={[
@@ -28,58 +26,36 @@ install (a good prompt, syntax coloring, a fuzzy finder, a nicer `cat`) are writ
 
 ## What I wanted
 
-- **A new Mac in one command.** Clone, link and apply my settings without remembering the steps.
-- **Nothing to install.** Everything runs on what macOS already has, so there's nothing to keep
-  updated and nothing that breaks when a plugin changes.
-- **Safe to run again.** Re-running it never destroys anything I already have.
-- **Terminal and editor that match.** Vim and Terminal.app share one palette and follow light and
-  dark mode together.
+- **One command.** Set up a new Mac without remembering the steps.
+- **Nothing to install.** Just zsh, Vim and git as they ship with macOS.
+- **Safe to run again.** Anything already there is backed up, never deleted.
+- **A matching look.** Vim and Terminal share one palette and follow light and dark mode.
 
 ## Setting up a new Mac
 
-The bootstrap script is a single `curl` command. It installs Apple's Command Line Tools if they're
-missing (they provide git), clones the repo and links the files into my home folder. Then it
-offers to apply my macOS preferences, and asks before changing any of them. The whole script runs
-inside one function that is called on the last line, so a download that gets cut off can't run half
-a script.
-
-Linking is careful. A file that's already in the way is renamed to a timestamped backup instead of
-deleted, and a file that's already linked is left alone, so the script is safe to run as often as I
-like. Anything specific to one machine stays out of the repo: my git identity, secrets and local
-settings live in untracked `.local` files, and the global gitignore excludes `.env` files.
+One `curl` command installs Apple's Command Line Tools if they're missing, clones the repo, links the
+files into my home folder and offers to apply my macOS preferences. Existing files are renamed to
+timestamped backups instead of deleted, so it's safe to run again. My git identity and secrets live
+in untracked `.local` files, never in the repo.
 
 ## The shell
 
-Everything here is plain zsh.
-
-- **A prompt that only shows what applies.** The current folder and git branch, plus whatever
-  matters right now: a merge or a rebase and how far along it is, conflicts, staged and unstaged
-  changes, commits ahead and behind, stashes, a Python virtual environment, SSH, background jobs,
-  and the exit code or signal of a command that failed. Once I press Enter the prompt collapses to
-  just the command, so the scrollback isn't full of repeated folders and branches.
-- **Syntax coloring as I type.** The command turns green if it exists and red if it doesn't, with
-  strings, options and variables colored too. It's built from zsh's own line editor, with no
-  plugin.
-- **Timing and notifications.** Commands that take a few seconds show how long they ran, and a
-  long one posts a notification if I've switched to another app.
+- **The prompt.** It shows only what applies right now: the git branch, rebase progress, stashes, a
+  virtual environment, SSH, background jobs and the exit code of a failed command. After I press
+  Enter it collapses to just the command.
+- **Syntax coloring.** The command turns green if it exists and red if it doesn't. It's built from
+  zsh itself, with no plugin.
 
 ## Tools I wrote instead of installing
 
-- **A `cat` that colors code.** In a terminal, `cat file` shows syntax colors, line numbers and git
-  change markers, like the popular `bat`. The colors come from Vim's own syntax files, run
-  headless, so it understands every language Vim does (758 of them) and matches my theme. When the
-  output goes to a pipe or a file, it falls back to the normal `cat`, so scripts behave as before.
-- **A fuzzy picker.** `pick` filters a list as I type, so `git branch | pick` works the way it
-  would with `fzf`.
-- **A cheat sheet that fills in the blanks.** `emily` is modeled on `navi`, which is where its
-  cheat file format comes from. It searches about 190 saved commands across git, macOS, ssh,
-  docker, networking and more, then asks for each blank and offers real values, like my branches,
-  the ports something is listening on or the containers that are running. The finished command
-  lands on my prompt to review and run. It's named after the guide in *Tower of God*.
+- **A better `cat`.** Syntax colors, line numbers and git markers, like `bat`, using Vim's own
+  syntax files. Pipes and scripts still get the normal `cat`.
+- **A fuzzy picker.** `pick` filters a list as I type, like `fzf`.
+- **A cheat sheet.** `emily` is modeled on `navi`. It searches about 190 saved commands and fills in
+  each blank with real values, like my branches or open ports. It's named after the guide in
+  *Tower of God*.
 
 ## Light and dark
 
-The Vim colorscheme is built on the Oceanic Next palette, with a light version. Both follow the
-macOS appearance setting automatically, even while Vim is open. Terminal.app gets matching
-profiles, which a script generates with the JavaScript for Automation that macOS includes, and the
-shell switches between them when the system theme changes. Nothing extra to install there either.
+Vim and Terminal.app both use the Oceanic Next palette and follow the macOS appearance setting, even
+while Vim is open. A script generates the Terminal profiles, so there's nothing extra to install.
