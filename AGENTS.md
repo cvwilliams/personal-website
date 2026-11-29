@@ -146,7 +146,8 @@ src/
 - Project pages with screenshots are `.mdx`: import `Figure` and the image (from `src/assets/projects/`)
   and give every shot descriptive `alt` text. `Figure` renders a `<figure>` with optimized, lazy
   images (`layout`: `wide`, `pair`, `grid` or `phones`), a border and shadow that work in both themes,
-  and an optional caption. Keep screenshots at or under about 1100px wide (520px for phone shots), as
+  and an optional caption. Its styles live in `global.css` (`.shots`), not in the component: Astro doesn't
+  hash a scoped `<style>` from a component used inside MDX, so the CSP check fails it. Keep screenshots at or under about 1100px wide (520px for phone shots), as
   WebP, so the repo stays small; Astro resizes them at build.
 - Project `status` is active, on-hold, shipped or archived; labels come from `projectStatusLabel` in
   `src/lib/content.ts`.
