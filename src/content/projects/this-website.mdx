@@ -1,0 +1,263 @@
+---
+title: 'This website'
+summary: 'My corner of the internet: a fast, fully static site with a Bauhaus streak, built from scratch in 2026.'
+year: 2026
+status: active
+tech:
+  [
+    'Astro',
+    'TypeScript',
+    'MDX',
+    'Firebase Hosting',
+    'GitHub Actions',
+    'Docker',
+    'Lighthouse',
+    'MusicKit',
+    'AI-assisted development (Claude Code)',
+  ]
+links:
+  repo: 'https://github.com/cvwilliams/personal-website'
+---
+
+import Figure from '../../components/Figure.astro';
+import homeLight from '../../assets/projects/website-home-light.webp';
+import themeLight from '../../assets/projects/website-theme-light.webp';
+import themeDark from '../../assets/projects/website-theme-dark.webp';
+import nowPage from '../../assets/projects/website-now.webp';
+import projectsPage from '../../assets/projects/website-projects.webp';
+import postPage from '../../assets/projects/website-post.webp';
+import resumePage from '../../assets/projects/website-resume.webp';
+import mobileHome from '../../assets/projects/website-mobile-home.webp';
+import mobileHomeDark from '../../assets/projects/website-mobile-home-dark.webp';
+import mobilePost from '../../assets/projects/website-mobile-post.webp';
+import notFound from '../../assets/projects/website-404.webp';
+import aboutCovers from '../../assets/projects/website-about-covers.webp';
+import aboutMap from '../../assets/projects/website-about-map.webp';
+import ogPost from '../../assets/projects/website-og.webp';
+
+I built this site in 2026 as the one place for my resume, my projects, my writing and what I'm up
+to right now. It's plain files on a CDN with a few small scripts, designed like a Bauhaus poster,
+and I built it pairing with Claude Code.
+
+<Figure
+  shots={[
+    {
+      src: homeLight,
+      alt: 'The homepage on a desktop: a two-by-two grid of flat color fields with cut-paper shapes. Now is black, Projects is red, Thoughts is yellow and Resume is blue, with a small name badge at the center.',
+    },
+  ]}
+  caption="The homepage. Each section is a color field with its own cut-paper art, and the tiles show the latest from each one."
+/>
+
+## What I wanted
+
+- **A home I own.** Everything about me in one place, in formats I control: Markdown for writing,
+  typed data for the resume and plain files for hosting.
+- **Fast and simple to run.** No server to patch, no database and no UI framework. Pages are built
+  once and served as files.
+- **A point of view.** Something that looks designed rather than themed: flat color, heavy type and
+  a little print grain.
+- **Good manners.** Accessible from the start, and respectful of the reader's settings: text size,
+  light or dark mode, reduced motion and high contrast.
+- **Alive without effort.** The Now and About pages pull from the services I already use, and the
+  site rebuilds itself every week.
+- **A real project to build with AI.** I wanted to see how well I could build and maintain
+  something I care about with Claude Code, with guardrails strong enough that I'm comfortable
+  merging what it writes.
+
+## The design
+
+The look borrows from Bauhaus and MoMA posters: paper, ink and three primary colors, set in Libre
+Franklin, a revival of Franklin Gothic and the MoMA typeface. Every section is a flat color field:
+Resume is blue, Projects red, Thoughts yellow and Now ink. About gets a darker paper with all four
+colors in its art. The art is cut-paper shapes drawn as SVG and filled by CSS classes instead of
+fixed colors, so one drawing works in both themes and can be recolored on the fly.
+
+The palette is a set of `light-dark()` color pairs. The site follows your system by default, and the
+toggle remembers an explicit choice and animates the switch with a circular reveal.
+
+<Figure
+  shots={[
+    {
+      src: themeLight,
+      alt: 'The homepage in light mode, on a paper-colored background. The Now tile is paper with ink text.',
+      label: 'Light',
+    },
+    {
+      src: themeDark,
+      alt: 'The same homepage in dark mode, on an ink background. The Now tile has flipped to paper, and the art is arranged the same way.',
+      label: 'Dark',
+    },
+  ]}
+  caption="The same page in both themes. Now is ink in light mode and paper in dark mode, so it always stands out from the page."
+/>
+
+Every browser session, the homepage art reshuffles: colors swap among the ones each composition
+already uses, and shapes are nudged, tilted and scaled. That arrangement is remembered for the
+session, so the art stays put as you move between pages and come back. With a mouse you can pick up
+the shapes and drag them around.
+
+<Figure
+  layout="grid"
+  shots={[
+    {
+      src: nowPage,
+      alt: 'The Now page: an ink header card, then a list of books being read and a row of albums in heavy rotation.',
+      label: 'Now',
+    },
+    {
+      src: projectsPage,
+      alt: 'The Projects page: a red header card above a grid of project cards.',
+      label: 'Projects',
+    },
+    {
+      src: postPage,
+      alt: 'A post on the Thoughts section: a yellow header card with the title, date and reading time, above the article text.',
+      label: 'Thoughts',
+    },
+    {
+      src: resumePage,
+      alt: 'The Resume page: a blue header card with print and JSON Resume links, above a summary and the first job.',
+      label: 'Resume',
+    },
+  ]}
+  caption="Inner pages share one shell: a header, a tinted card in the section color, then the content."
+/>
+
+Moving between the homepage and a section uses native cross-document view transitions: the tile you
+click grows into the section's header while its title and art scale with it. A short script names
+the right elements for each navigation, with fallbacks for Safari. Browsers without support just
+load the next page.
+
+<Figure
+  layout="phones"
+  shots={[
+    {
+      src: mobileHome,
+      alt: 'The homepage on a phone: the name and a live New York clock above the Now and Projects tiles, stacked.',
+      label: 'Home',
+    },
+    {
+      src: mobileHomeDark,
+      alt: 'The homepage on a phone in dark mode.',
+      label: 'Home, dark',
+    },
+    {
+      src: mobilePost,
+      alt: 'A post on a phone: the navigation wraps onto two lines above the yellow header card and the first paragraph.',
+      label: 'A post',
+    },
+  ]}
+  caption="On phones the homepage tiles stack and the page scrolls. The badge keeps a live clock for New York."
+/>
+
+<Figure
+  shots={[
+    {
+      src: notFound,
+      alt: 'The 404 page, styled as a museum wall label for a work called Untitled (Page Not Found), next to a large 404 built from blue, yellow and red shapes.',
+    },
+  ]}
+  caption="Even the 404 is a museum piece."
+/>
+
+## Content that updates itself
+
+Writing lives in Markdown, validated by Zod schemas, and everything else is typed data. The resume
+is one data file that drives the page, a one-page print layout and a
+[JSON Resume](/resume.json) export. The [Now](/now) page is a series of dated files: the newest one
+is `/now` and the rest become an archive, so the past is never rewritten.
+
+Parts of the site fill themselves in at build time:
+
+- **Reading** comes from a public Goodreads shelf. Goodreads retired its shelf feeds, so the build
+  reads the shelf's widget instead.
+- **Heavy rotation** comes from the Apple Music API. The build signs a short-lived MusicKit
+  developer token, asks for my heavy rotation and swaps library items for their public catalog
+  versions to get links and stable artwork.
+- **My Spanish progress** turns the hours I log into Dreaming Spanish levels.
+- **Desert island albums** and **favorite books** on the [About](/about) page come from the Apple
+  Music catalog and a Goodreads shelf.
+- **The world map** is a dotted grid sampled from Natural Earth land data, with the places I've
+  been drawn on top and highlighted when you hover the list.
+
+If a feed is unreachable the build falls back to what's saved in the Now update, and when I write a
+new update the current lists are frozen into the old one. The site also rebuilds every Monday to
+keep the lists fresh.
+
+<Figure
+  shots={[
+    {
+      src: aboutCovers,
+      alt: 'The About page: ten desert island album covers in two rows, then five favorite book covers in a row, each with its title and author below.',
+    },
+  ]}
+  caption="Album art and book covers on the About page, pulled from Apple Music and Goodreads at build time."
+/>
+
+<Figure
+  shots={[
+    {
+      src: aboutMap,
+      alt: 'A world map made of gray dots with red markers on the places I have been, above a legend listing the places by country.',
+    },
+  ]}
+  caption="The map has no map library: just a grid of land dots and a list of places."
+/>
+
+All of those remote images are downloaded during the build, re-encoded as WebP at twice their
+displayed size and served from my own content-hashed URLs. Visitors never make a request to another
+host for an image, and a slow CDN can't break the build, since an image that fails to download keeps
+its original URL.
+
+## Under the hood
+
+- **Fully static.** Astro 7 with no UI framework. Every page is built ahead of time and deployed as
+  plain files to Firebase Hosting. There's no server rendering and no endpoints. Pages are always
+  revalidated, so a deploy shows up immediately, while hashed assets are cached forever.
+- **A small, enforced page weight.** CI fails if any page goes over 20 KB of gzipped HTML, 6 KB of
+  JavaScript, 9 KB of CSS or 32 KB of preloaded fonts. A cold load of the homepage transfers about
+  50 KB in 7 requests, and about 29 KB of that is the font.
+- **Fonts through Astro's Fonts API.** Libre Franklin is a self-hosted variable font in Latin and
+  Latin Extended, with the Latin file preloaded and a fallback font adjusted to match its metrics,
+  so text doesn't jump when the font arrives.
+- **A strict Content Security Policy.** Astro adds the policy to every page and hashes the scripts
+  and styles it bundles, but it can't hash inline scripts. A small helper hashes those from the
+  source, and a CI check scans the built pages for anything the policy would block, like inline
+  styles, event handlers, unhashed scripts and scripts from other hosts.
+- **Built to be found and shared.** Every page has a canonical URL, and the homepage, About page
+  and each post carry structured data that links back to the same person. The sitemap's
+  last-modified dates come from my content, and there's an RSS feed. Each post gets its own
+  link-preview image, drawn at build time with Satori and rendered to PNG.
+- **Accessible by default.** I'm aiming for WCAG 2.2 AA: skip links, text sizes in `rem`, focus
+  rings with enough contrast, large enough touch targets, a high-contrast mode and a
+  reduced-motion mode. In a mobile Lighthouse run, the homepage, About page and a post all scored
+  100 for accessibility, best practices and SEO.
+- **Everything in Docker.** There's no Node on my laptop. `docker compose` runs the dev server and
+  the build, with `make` shortcuts on top.
+- **Checked on every pull request.** CI runs the type check, the build, an internal link check, the
+  CSP check and the weight budget, then Lighthouse on the main pages. Each pull request gets its own
+  Firebase preview link, merging to `main` deploys, and Dependabot sends grouped dependency updates
+  every week.
+
+<Figure
+  shots={[
+    {
+      src: ogPost,
+      alt: 'A link-preview image for a post: a yellow poster with the post title in heavy black type, the site name above it and a black cut-paper flower in the corner.',
+    },
+  ]}
+  caption="The link preview for one of my posts, generated at build time from its title and date."
+/>
+
+## Building it with Claude Code
+
+I build this site by pairing with Claude Code, the way I'd work with a strong collaborator. I set
+the direction and make the calls, Claude does a lot of the typing, and we iterate in the browser
+until a piece feels right. Claude opens each pull request, and I review the preview and merge it.
+
+Two things make that work. First, an `AGENTS.md` file at the root of the repo that records the
+design system, the conventions and the gotchas, so every session starts with the same knowledge,
+and I update it as the site changes. Second, the checks above. A change that breaks the layout
+budget, the CSP, a link or accessibility fails before it reaches me, which lets me spend my time on
+the decisions that need me.

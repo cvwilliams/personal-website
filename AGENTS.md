@@ -28,7 +28,8 @@ endpoints, no on-demand rendering**: every page must be prerenderable at build t
 ```
 src/
   content.config.ts     Zod schemas for the thoughts, projects and now collections
-  content/              Markdown content (thoughts/, projects/, now/YYYY-MM-DD.md)
+  content/              Markdown content (thoughts/, projects/ as .md or .mdx, now/YYYY-MM-DD.md)
+  assets/projects/      Screenshots for project pages (WebP), imported by the project .mdx files
   data/site.ts          Name, intro, homepage title/description, links, section list
   data/resume.ts        Resume as typed data
   data/about.mdx        About page copy (bio, albums, map, Elsewhere)
@@ -43,7 +44,7 @@ src/
   lib/resume-dates.ts   isoDate(): resume dates as ISO year or year-month (resume page, resume.json)
   layouts/Base.astro    <html>, <head>, fonts, global CSS
   layouts/Section.astro Inner-page shell: header nav, tinted hero card (<header>), footer
-  components/           Tile (homepage), SectionArt (line art), Arrow, SiteFooter
+  components/           Tile (homepage), SectionArt (line art), Arrow, SiteFooter, Figure (screenshots)
   pages/                File-based routes; [slug].astro pages use getStaticPaths
   styles/global.css     Design tokens + base + .prose
   styles/home.css       Homepage tile grid
@@ -142,6 +143,11 @@ src/
 
 - Project `links.live`/`links.repo` take a full URL or a path on this site (`/now`);
   links in Markdown bodies can be relative paths too (`/now`). The link check verifies them.
+- Project pages with screenshots are `.mdx`: import `Figure` and the image (from `src/assets/projects/`)
+  and give every shot descriptive `alt` text. `Figure` renders a `<figure>` with optimized, lazy
+  images (`layout`: `wide`, `pair`, `grid` or `phones`), a border and shadow that work in both themes,
+  and an optional caption. Keep screenshots at or under about 1100px wide (520px for phone shots), as
+  WebP, so the repo stays small; Astro resizes them at build.
 - Project `status` is active, on-hold, shipped or archived; labels come from `projectStatusLabel` in
   `src/lib/content.ts`.
 - Content changes go in Markdown or `src/data/*`, never hard-coded into pages.

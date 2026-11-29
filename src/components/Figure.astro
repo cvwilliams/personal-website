@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Shot {
+  src: ImageMetadata;
+  /** What the screenshot shows, for people who can't see it. */
+  alt: string;
+  /** A short label under this screenshot (optional). */
+  label?: string;
+}
+
+interface Props {
+  shots: Shot[];
+  /**
+   * wide: one screenshot at full width. pair: two side by side. grid: two columns, any number of rows.
+   * phones: portrait phone screenshots in a row. Defaults to wide for one shot and pair for more.
+   */
+  layout?: 'wide' | 'pair' | 'grid' | 'phones';
+  caption?: string;
+}
+
+const { shots, caption } = Astro.props;
+const layout = Astro.props.layout ?? (shots.length === 1 ? 'wide' : 'pair');
+
+// The prose column is about 700px wide on desktop. Ask for 2× the displayed size so screenshots stay sharp.
+const widths = { wide: [640, 1100, 1440], pair: [360, 720, 1100], grid: [360, 720, 1100], phones: [150, 300, 520] }[layout];
+const sizes = {
+  wide: '(min-width: 900px) 704px, 100vw',
+  pair: '(min-width: 900px) 344px, (min-width: 600px) 50vw, 100vw',
+  grid: '(min-width: 900px) 344px, (min-width: 600px) 50vw, 100vw',
+  phones: '(min-width: 900px) 170px, 45vw',
+}[layout];
+---
+
+<figure class:list={['shots', layout]}>
+  <div class="row">
+    {
+      shots.map((shot) => (
+        <div class="shot">
+          <Image src={shot.src} alt={shot.alt} widths={widths} sizes={sizes} loading="lazy" decoding="async" />
+          {shot.label && <span class="label">{shot.label}</span>}
+        </div>
+      ))
+    }
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .shots {
+    margin: 2em 0;
+  }
+  .row {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+  }
+  .pair .row,
+  .grid .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 599px) {
+    .pair .row,
+    .grid .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .phones .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 16px;
+  }
+  .phones .shot {
+    flex: 1 1 150px;
+    max-width: 220px;
+  }
+  .shot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .shots :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--shadow-color);
+  }
+  .phones :global(img) {
+    border-radius: 16px;
+  }
+  .label {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+    text-align: center;
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+</style>
