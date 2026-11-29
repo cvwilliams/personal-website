@@ -1,0 +1,61 @@
+---
+title: 'Dotfiles'
+summary: 'My zsh, Vim and git setup for macOS: one command on a new Mac, and no plugin managers or frameworks.'
+year: 2026
+status: active
+tech: ['Zsh', 'Vim', 'Git', 'macOS']
+links:
+  repo: 'https://github.com/cvwilliams/dotfiles'
+---
+
+import Figure from '../../components/Figure.astro';
+import terminal from '../../assets/projects/dotfiles-terminal.webp';
+
+This project is my collection of configuration files for working within macOS. It has zero
+dependencies and sets up a new Mac with one command.
+
+<Figure
+  shots={[
+    {
+      src: terminal,
+      alt: 'Terminal.app with a dark Oceanic Next theme: Vim editing functions.zsh above a shell prompt that shows the current git branch and status.',
+    },
+  ]}
+  caption="Vim and the shell in Terminal.app. The repo also has a light version that follows macOS appearance."
+/>
+
+## What I wanted
+
+- **One command.** Set up a new Mac without remembering the steps.
+- **Nothing to install.** Just zsh, Vim and git as they ship with macOS.
+- **Safe to run again.** Anything already there is backed up, never deleted.
+- **A matching look.** Vim and Terminal share one palette and follow light and dark mode.
+
+## Setting up a new Mac
+
+One `curl` command installs Apple's Command Line Tools if they're missing, clones the repo, links the
+files into my home folder and offers to apply my macOS preferences. Existing files are renamed to
+timestamped backups instead of deleted, so it's safe to run again. My git identity and secrets live
+in untracked `.local` files, never in the repo.
+
+## The shell
+
+- **The prompt.** It shows only what applies right now: the git branch, rebase progress, stashes, a
+  virtual environment, SSH, background jobs and the exit code of a failed command. After I press
+  Enter it collapses to just the command.
+- **Syntax coloring.** The command turns green if it exists and red if it doesn't. It's built from
+  zsh itself, with no plugin.
+
+## Tools I wrote instead of installing
+
+- **A better `cat`.** Syntax colors, line numbers and git markers, like `bat`, using Vim's own
+  syntax files. Pipes and scripts still get the normal `cat`.
+- **A fuzzy picker.** `pick` filters a list as I type, like `fzf`.
+- **A cheat sheet.** `emily` is modeled on `navi`. It searches about 190 saved commands and fills in
+  each blank with real values, like my branches or open ports. It's named after the guide in
+  *Tower of God*.
+
+## Light and dark
+
+Vim and Terminal.app both use the Oceanic Next palette and follow the macOS appearance setting, even
+while Vim is open. A script generates the Terminal profiles, so there's nothing extra to install.

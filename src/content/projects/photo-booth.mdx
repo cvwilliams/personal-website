@@ -1,0 +1,53 @@
+---
+title: 'Photo Booth'
+summary: 'An arcade-cabinet photo booth that runs in your browser. Pick a filter, snap four photos and print a strip. Nothing leaves your device.'
+year: 2026
+status: active
+tech: ['Rust', 'WebAssembly', 'Leptos', 'Docker', 'Firebase Hosting']
+links:
+  live: 'https://photo-booth.cameronwillia.ms'
+  repo: 'https://github.com/cvwilliams/photo-booth'
+---
+
+import Figure from '../../components/Figure.astro';
+import ready from '../../assets/projects/photo-booth-ready.webp';
+import panel from '../../assets/projects/photo-booth-panel.webp';
+
+Photo Booth is an arcade-cabinet photo booth that runs entirely in your browser. Pick a filter,
+snap four photos and print them as a strip.
+
+<Figure
+  layout="phones"
+  shots={[
+    {
+      src: ready,
+      alt: 'The photo booth cabinet before the camera starts: a dark CRT screen reading Insert Smile above round plunger buttons for six filters, a 1P Start Camera button, a red Snap button, and Print and Again buttons.',
+      label: 'Ready to shoot',
+    },
+    {
+      src: panel,
+      alt: 'The same cabinet with its control panel swung open to a green circuit board, showing a Photo and Video switch, a Close button and an operator settings sign.',
+      label: 'The service panel',
+    },
+  ]}
+  caption="The cabinet before the camera starts, and the service panel behind the keyhole."
+/>
+
+## What I wanted
+
+- **Private.** Nothing leaves your device. There's no backend, no analytics and no third-party
+  requests, and even the font is bundled.
+- **Fun to use.** A cabinet with a CRT screen and plunger buttons, not a form.
+- **What you see is what you get.** The photo or video matches the preview exactly.
+
+## How it works
+
+- **Rust in the browser.** It's written in Rust, compiled to WebAssembly, with the interface built
+  in Leptos.
+- **Filters.** Each frame is drawn to a canvas, the pixels are read back, and the filter is applied
+  in Rust before it's painted to the screen. The filter code has no browser APIs, so it's unit
+  tested on its own. There are six: Original, Mono, Sepia, Noir, Invert and Pop.
+- **Photo strips.** SNAP counts down and takes four photos, and PRINT downloads them as a captioned
+  PNG strip.
+- **Video mode.** The keyhole swings the control panel open. Flip the switch inside and REC records
+  a 6 second clip of the filtered preview.
