@@ -34,8 +34,6 @@ install (a good prompt, syntax coloring, a fuzzy finder, a nicer `cat`) are writ
 - **Safe to run again.** Re-running it never destroys anything I already have.
 - **Terminal and editor that match.** Vim and Terminal.app share one palette and follow light and
   dark mode together.
-- **Tested like code.** Config files are easy to break without noticing, so they get a test suite
-  and CI like any other project.
 
 ## Setting up a new Mac
 
@@ -85,12 +83,3 @@ The Vim colorscheme is built on the Oceanic Next palette, with a light version. 
 macOS appearance setting automatically, even while Vim is open. Terminal.app gets matching
 profiles, which a script generates with the JavaScript for Automation that macOS includes, and the
 shell switches between them when the system theme changes. Nothing extra to install there either.
-
-## Testing it
-
-The smoke tests install everything into a throwaway home folder and check that zsh and Vim start
-without errors, so my real setup is never touched. CI runs them on a macOS runner, lints every shell
-script with ShellCheck, and applies the whole macOS preferences script on the disposable machine to
-catch any command that fails. There are separate tests for the prompt, the syntax coloring, `cat`
-and `emily`. One of them runs every suggestion `emily` can make and checks that each finishes
-quickly, since a suggestion that hangs would freeze the prompt.
