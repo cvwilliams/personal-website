@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Shot {
+  src: ImageMetadata;
+  /** What the screenshot shows, for people who can't see it. */
+  alt: string;
+  /** A short label under this screenshot (optional). */
+  label?: string;
+}
+
+interface Props {
+  shots: Shot[];
+  /**
+   * wide: one screenshot at full width. pair: two side by side. grid: two columns, any number of rows.
+   * phones: portrait phone screenshots in a row; on small screens the row scrolls sideways. Defaults to wide for one shot and pair for more.
+   */
+  layout?: 'wide' | 'pair' | 'grid' | 'phones';
+  caption?: string;
+}
+
+const { shots, caption } = Astro.props;
+const layout = Astro.props.layout ?? (shots.length === 1 ? 'wide' : 'pair');
+
+// The prose column is about 700px wide on desktop. Ask for 2× the displayed size so screenshots stay sharp.
+const widths = { wide: [640, 1100, 1440], pair: [360, 720, 1100], grid: [360, 720, 1100], phones: [150, 300, 520] }[layout];
+const sizes = {
+  wide: '(min-width: 900px) 704px, 100vw',
+  pair: '(min-width: 900px) 344px, (min-width: 600px) 50vw, 100vw',
+  grid: '(min-width: 900px) 344px, (min-width: 600px) 50vw, 100vw',
+  phones: '(min-width: 600px) 170px, min(58vw, 220px)',
+}[layout];
+---
+
+<figure class:list={['shots', layout]}>
+  <div
+    class="row"
+    {...layout === 'phones' ? { role: 'group', 'aria-label': 'Screenshots', tabindex: 0 } : {}}
+  >
+    {
+      shots.map((shot) => (
+        <div class="shot">
+          <Image src={shot.src} alt={shot.alt} widths={widths} sizes={sizes} loading="lazy" decoding="async" />
+          {shot.label && <span class="label">{shot.label}</span>}
+        </div>
+      ))
+    }
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

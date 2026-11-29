@@ -15,4 +15,9 @@ export const techLinks: Record<string, string> = {
   Preact: 'https://preactjs.com/guide/v10/getting-started',
   Vite: 'https://vite.dev/guide/',
   PWA: 'https://web.dev/explore/progressive-web-apps',
+  MDX: 'https://mdxjs.com/docs/',
+  'GitHub Actions': 'https://docs.github.com/en/actions',
+  Lighthouse: 'https://developer.chrome.com/docs/lighthouse/overview',
+  MusicKit: 'https://developer.apple.com/musickit/',
+  Vitest: 'https://vitest.dev/guide/',
 };

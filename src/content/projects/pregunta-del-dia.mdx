@@ -1,0 +1,125 @@
+---
+title: 'Pregunta del día'
+summary: 'Conversation starter questions for practicing Spanish. Draw one, answer it, and ask for help only if you need it.'
+year: 2026
+status: active
+tech:
+  [
+    'Preact',
+    'TypeScript',
+    'Vite',
+    'PWA',
+    'Vitest',
+    'Firebase Hosting',
+    'GitHub Actions',
+    'Lighthouse',
+    'Docker',
+  ]
+links:
+  live: 'https://pregunta.cameronwillia.ms'
+  repo: 'https://github.com/cvwilliams/pregunta-del-dia'
+---
+
+import Figure from '../../components/Figure.astro';
+import deck from '../../assets/projects/pregunta-deck.webp';
+import card from '../../assets/projects/pregunta-card.webp';
+import helpDark from '../../assets/projects/pregunta-help-dark.webp';
+import history from '../../assets/projects/pregunta-history.webp';
+import wide from '../../assets/projects/pregunta-wide.webp';
+
+Pregunta del día ("question of the day") is a progressive web app I made to practice Spanish. Pick a deck, draw
+the top card, and it flips over to show a conversation question. You can then answer it out loud, write about it,
+or save it for later.
+
+<Figure
+  layout="phones"
+  shots={[
+    {
+      src: deck,
+      alt: 'The face-down green Todas deck with the prompt "Toca para sacar una carta", above a Barajar button, the history and a row of colored deck packs.',
+      label: 'Pick a deck',
+    },
+    {
+      src: card,
+      alt: 'A drawn card from the Imagina deck asking what you would do if you were given a year without obligations, above the Otra carta and Barajar buttons.',
+      label: 'Draw a card',
+    },
+    {
+      src: helpDark,
+      alt: 'Dark mode: a card from Día a día with its help open, showing the English translation, three vocabulary pairs and a sentence starter.',
+      label: 'Help, in dark mode',
+    },
+    {
+      src: history,
+      alt: 'The history as a list grouped under Hoy, Ayer and an earlier date. Each card is marked with its deck color and two of them are saved with a star.',
+      label: 'History',
+    },
+  ]}
+  caption="Choosing a deck, drawing a card, the help and the history, on a phone."
+/>
+
+## What I wanted
+
+- **Get the conversation going.** The hardest part of practicing conversation on my own is deciding
+  what to talk about. Every card is a concrete, open-ended question pitched at a level from A1 to
+  C1.
+- **A prompt, not a lesson.** The card shows only the question. The translation, vocabulary and
+  sentence starter stay hidden until I ask, so I try first.
+- **A delightful experience.** Cards flip, the deck gets a riffle shuffle and you throw a card away
+  to get the next one. I wanted it to be something I'd pick up for a minute at a time.
+- **Works anywhere.** It installs on a phone or desktop and works offline from the first visit.
+- **Reusable.** The deck is a self-contained Preact component that could drop into another site.
+
+## The deck
+
+There are thousands of questions in nine themed decks: Día a día, Comida, Sobre ti, Relaciones,
+Trabajo y estudios, Tiempo libre, Cultura y viajes, Opiniones y debate and Imagina. **Todas**
+combines them all.
+
+Each card has the Spanish question, an English translation, a level, a category, three vocabulary
+pairs and a sentence starter.
+
+<Figure
+  shots={[
+    {
+      src: wide,
+      alt: 'The app on a desktop screen, on a dark blue page: a drawn card from the Imagina deck in the middle, with Escuchar, Ayuda and flip buttons on it, the Otra carta, Barajar and Historial buttons below it, and a row of ten deck packs along the bottom.',
+    },
+  ]}
+  caption="On a larger screen the same deck sits in the middle of the page."
+/>
+
+Writing that many cards by hand would drift, so the repo treats the questions like code. There's a
+written style guide, a script that adds a batch of cards with ids from each deck's own range so
+decks can be written in parallel, and a stats command that compares each deck's level mix to its
+targets. Tests then check every card: that it has all its fields, is punctuated properly, isn't a
+duplicate and sits in the right deck. They also check that the cream prompt text is readable on
+every deck's card-back color.
+
+## How it works
+
+- **One real shuffle.** Each deck is a filtered view of one shuffled pile, so a card drawn from any
+  deck is gone from every deck it belongs to, and **Todas** is the whole pile. Drawn cards move to
+  a history until you put them back at a random place, one at a time or all at once with an undo.
+  Every card comes up once before the deck runs out. The logic is pure functions on immutable
+  state, with the random number generator passed in, so the tests can be deterministic. In the
+  browser it uses the cryptographic generator.
+- **Saves that survive changes.** The saved deck is versioned and validated when it loads. A sync
+  step reconciles it with the current questions: cards I've removed disappear, and new cards are
+  shuffled into the pile at random places, so adding questions never resets anyone's progress.
+- **Swiping cards.** I wrote a small gesture engine on pointer events. The card follows your
+  finger, tilts depending on where you grabbed it, and is thrown if you let go past a third
+  of its width or flick it fast enough. Otherwise it springs back, and a direction that can't throw
+  moves with resistance. Every gesture also has a button and a
+  keyboard shortcut.
+- **A riffle shuffle.** The shuffle animation cuts a stack of stand-in cards, riffles them together,
+  arches the pile, squares it and sets it down. Each card's timing depends on where it lands, so it
+  uses the Web Animations API instead of CSS keyframes. It's only the picture: the real shuffle
+  happens in the deck logic.
+- **Offline first.** It's a PWA built with Vite and a service worker that precaches everything. The
+  whole deck is bundled into the JavaScript, the font is a self-hosted Latin subset of Bricolage
+  Grotesque, and the install dialog has its own screenshots. The questions are stored as JSON and
+  parsed with `JSON.parse`, which browsers handle faster than the same data as object literals.
+- **Accessible.** It has full keyboard support, respects reduced motion and follows light and dark
+  mode. The face of a card that isn't showing, and history cards that are off screen, are marked
+  `inert` so keyboards and screen readers skip them.

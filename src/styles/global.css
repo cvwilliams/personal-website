@@ -437,6 +437,82 @@ svg {
   height: auto;
   border-radius: 12px;
 }
+
+/* Screenshots in project pages (Figure.astro). Kept global, not scoped: Astro doesn't hash a scoped
+   <style> from a component used inside MDX, so the CSP would block it. */
+.shots {
+  margin: 2em 0;
+}
+.shots .row {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+.shots.pair .row,
+.shots.grid .row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 599px) {
+  .shots.pair .row,
+  .shots.grid .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.shots.phones .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 16px;
+}
+.shots.phones .shot {
+  flex: 1 1 150px;
+  max-width: 220px;
+}
+/* On small screens phone shots become one swipeable strip that bleeds to the screen edges (the page has
+   16px side padding), with the next shot peeking in. Padding leaves room for the shadows, which the
+   scroll container would otherwise clip. From 600px up they wrap as above. */
+@media (max-width: 599px) {
+  .shots.phones .row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    margin: -4px -16px -12px;
+    padding: 4px 16px 24px;
+  }
+  .shots.phones .shot {
+    flex: 0 0 min(58vw, 220px);
+    scroll-snap-align: start;
+  }
+}
+.shots .shot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px var(--shadow-color);
+}
+.shots.phones img {
+  border-radius: 16px;
+}
+.shots .label {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+.shots figcaption {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .prose hr {
   border: 0;
   border-top: 1px solid var(--border);
