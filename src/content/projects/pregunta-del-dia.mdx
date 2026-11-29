@@ -1,6 +1,6 @@
 ---
 title: 'Pregunta del día'
-summary: 'About 3,000 Spanish conversation questions in a deck of cards. Draw one, answer it out loud, and ask for help only if you need it.'
+summary: 'Conversation starter questions for practicing Spanish. Draw one, answer it, and ask for help only if you need it.'
 year: 2026
 status: active
 tech:
@@ -27,10 +27,9 @@ import helpDark from '../../assets/projects/pregunta-help-dark.webp';
 import history from '../../assets/projects/pregunta-history.webp';
 import wide from '../../assets/projects/pregunta-wide.webp';
 
-Pregunta del día ("question of the day") is a web app I made to practice Spanish. Pick a deck, draw
-the top card, and it flips over to show a conversation question. Answer it out loud, write about it,
-or save it for a language exchange. If you get stuck, an English translation, a few useful words
-and a sentence starter are one tap away.
+Pregunta del día ("question of the day") is a progressive web app I made to practice Spanish. Pick a deck, draw
+the top card, and it flips over to show a conversation question. You can then answer it out loud, write about it,
+or save it for later.
 
 <Figure
   layout="phones"
@@ -61,31 +60,24 @@ and a sentence starter are one tap away.
 
 ## What I wanted
 
-- **Never face a blank page.** The hardest part of practicing conversation on my own is deciding
+- **Get the conversation going.** The hardest part of practicing conversation on my own is deciding
   what to talk about. Every card is a concrete, open-ended question pitched at a level from A1 to
   C1.
 - **A prompt, not a lesson.** The card shows only the question. The translation, vocabulary and
   sentence starter stay hidden until I ask, so I try first.
-- **The feel of a real deck.** Cards flip, the deck gets a riffle shuffle and you throw a card away
+- **A delightful experience.** Cards flip, the deck gets a riffle shuffle and you throw a card away
   to get the next one. I wanted it to be something I'd pick up for a minute at a time.
-- **No account, no friction.** It opens straight to a face-down deck. Everything is saved in the
-  browser, and there's no sign-in and no server.
 - **Works anywhere.** It installs on a phone or desktop and works offline from the first visit.
-- **Reusable.** The deck is a self-contained Preact component that could drop into another site. I
-  first planned to embed it in this one, and it now has its own subdomain, but it's still built
-  that way.
+- **Reusable.** The deck is a self-contained Preact component that could drop into another site.
 
 ## The deck
 
-There are about 3,000 questions in nine themed decks: Día a día, Comida, Sobre ti, Relaciones,
+There are thousands of questions in nine themed decks: Día a día, Comida, Sobre ti, Relaciones,
 Trabajo y estudios, Tiempo libre, Cultura y viajes, Opiniones y debate and Imagina. **Todas**
-combines them all. The levels follow a deliberate mix of 15% A1, 25% A2, 25% B1, 20% B2 and 15% C1,
-and the grammar grows with the level: present tense at A1, past tenses at A2, opinions and the
-conditional at B1, the full subjunctive at B2 and abstract topics at C1.
+combines them all.
 
 Each card has the Spanish question, an English translation, a level, a category, three vocabulary
-pairs and a sentence starter. The Spanish is neutral, using *ustedes* and avoiding words that are
-rude in some countries, and where everyday words differ by region the vocabulary gives both.
+pairs and a sentence starter.
 
 <Figure
   shots={[
@@ -115,10 +107,10 @@ every deck's card-back color.
 - **Saves that survive changes.** The saved deck is versioned and validated when it loads. A sync
   step reconciles it with the current questions: cards I've removed disappear, and new cards are
   shuffled into the pile at random places, so adding questions never resets anyone's progress.
-- **Throwing cards.** I wrote a small gesture engine on pointer events. The card follows your
-  finger, tilts depending on where you grabbed it, and is thrown if you let go past about a third
+- **Swiping cards.** I wrote a small gesture engine on pointer events. The card follows your
+  finger, tilts depending on where you grabbed it, and is thrown if you let go past a third
   of its width or flick it fast enough. Otherwise it springs back, and a direction that can't throw
-  moves with resistance. Taps and scrolling are left alone. Every gesture also has a button and a
+  moves with resistance. Every gesture also has a button and a
   keyboard shortcut.
 - **A riffle shuffle.** The shuffle animation cuts a stack of stand-in cards, riffles them together,
   arches the pile, squares it and sets it down. Each card's timing depends on where it lands, so it
@@ -131,17 +123,3 @@ every deck's card-back color.
 - **Accessible.** It has full keyboard support, respects reduced motion and follows light and dark
   mode. The face of a card that isn't showing, and history cards that are off screen, are marked
   `inert` so keyboards and screen readers skip them.
-- **Checked on every pull request.** CI runs more than 50 unit and content tests, a type-checked
-  build and then Lighthouse three times on mobile with throttling. It fails if the median
-  performance score drops below 90, or if accessibility, best practices or SEO drop below 100.
-  Pull requests get their own Firebase preview, and a ruleset on `main` requires the checks.
-- **Repeatable screenshots.** One command rebuilds the screenshots above, plus the install dialog's,
-  from a fixed demo deck in a headless browser, so they come out the same every time.
-
-## Where it started
-
-The first version really was a question of the day: the card was picked from the date with a seeded
-shuffle, so everyone saw the same one, and you could only draw once. I wanted to keep going after
-one card, so I replaced it with a personal shuffled deck you can draw from as often as you like.
-Saves from the first version still load, and the streak carries over, even though that version
-never recorded which cards you'd drawn.

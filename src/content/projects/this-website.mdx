@@ -1,6 +1,6 @@
 ---
 title: 'This website'
-summary: 'My corner of the internet: a fast, fully static site with a Bauhaus streak, built from scratch in 2026.'
+summary: 'My corner of the internet: a fast, fully static site built with Astro'
 year: 2026
 status: active
 tech:
@@ -12,8 +12,7 @@ tech:
     'GitHub Actions',
     'Docker',
     'Lighthouse',
-    'MusicKit',
-    'AI-assisted development (Claude Code)',
+    'MusicKit'
   ]
 links:
   repo: 'https://github.com/cvwilliams/personal-website'
@@ -35,9 +34,8 @@ import aboutCovers from '../../assets/projects/website-about-covers.webp';
 import aboutMap from '../../assets/projects/website-about-map.webp';
 import ogPost from '../../assets/projects/website-og.webp';
 
-I built this site in 2026 as the one place for my resume, my projects, my writing and what I'm up
-to right now. It's plain files on a CDN with a few small scripts, designed like a Bauhaus poster,
-and I built it pairing with Claude Code.
+I built this site as the one place for my resume, my projects, my writing and what I'm up
+to right now. It's plain files on a CDN with a few small scripts, designed to be like a Bauhaus poster.
 
 <Figure
   shots={[
@@ -61,14 +59,11 @@ and I built it pairing with Claude Code.
   light or dark mode, reduced motion and high contrast.
 - **Alive without effort.** The Now and About pages pull from the services I already use, and the
   site rebuilds itself every week.
-- **A real project to build with AI.** I wanted to see how well I could build and maintain
-  something I care about with Claude Code, with guardrails strong enough that I'm comfortable
-  merging what it writes.
 
 ## The design
 
 The look borrows from Bauhaus and MoMA posters: paper, ink and three primary colors, set in Libre
-Franklin, a revival of Franklin Gothic and the MoMA typeface. Every section is a flat color field:
+Franklin. Every section is a flat color field:
 Resume is blue, Projects red, Thoughts yellow and Now ink. About gets a darker paper with all four
 colors in its art. The art is cut-paper shapes drawn as SVG and filled by CSS classes instead of
 fixed colors, so one drawing works in both themes and can be recolored on the fly.
@@ -249,15 +244,3 @@ its original URL.
   ]}
   caption="The link preview for one of my posts, generated at build time from its title and date."
 />
-
-## Building it with Claude Code
-
-I build this site by pairing with Claude Code, the way I'd work with a strong collaborator. I set
-the direction and make the calls, Claude does a lot of the typing, and we iterate in the browser
-until a piece feels right. Claude opens each pull request, and I review the preview and merge it.
-
-Two things make that work. First, an `AGENTS.md` file at the root of the repo that records the
-design system, the conventions and the gotchas, so every session starts with the same knowledge,
-and I update it as the site changes. Second, the checks above. A change that breaks the layout
-budget, the CSP, a link or accessibility fails before it reaches me, which lets me spend my time on
-the decisions that need me.
