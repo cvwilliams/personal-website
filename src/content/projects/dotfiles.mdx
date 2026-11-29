@@ -1,0 +1,54 @@
+---
+title: 'Dotfiles'
+summary: 'My zsh, Vim and git setup for macOS: one command on a new Mac, and no plugin managers or frameworks.'
+year: 2026
+status: active
+draft: true
+tech: ['Zsh', 'Vim', 'Git', 'ShellCheck', 'GitHub Actions', 'macOS']
+links:
+  repo: 'https://github.com/cvwilliams/dotfiles'
+---
+
+import Figure from '../../components/Figure.astro';
+import terminal from '../../assets/projects/dotfiles-terminal.webp';
+
+{/*
+  Draft scaffold: write the body in your own voice, then delete `draft: true` above to publish.
+  Outline (from the repo's README and structure; check each point against how you'd say it):
+
+  1. What it is, and why I keep my own setup instead of a framework.
+     (zsh, Vim and git; plain config files; nothing to install beyond what ships with macOS)
+
+  2. Setting up a new machine.
+     - One-line bootstrap: installs the Command Line Tools if needed, clones the repo, runs
+       install.sh, and offers macos.sh.
+     - install.sh symlinks the files into $HOME, renames anything already there to
+       <name>.backup-<timestamp>, and is safe to rerun.
+     - macos.sh applies `defaults write` preferences after asking first.
+
+  3. The parts I like most.
+     - A hand-written zsh prompt: git state, rebase progress, stashes, virtualenvs, SSH, job
+       count, exit status, a transient prompt, and a notification when a long command finishes.
+     - Vim and Terminal.app both follow the macOS light/dark setting (Oceanic Next). The
+       Terminal profiles are generated with JavaScript for Automation.
+     - The "emily" cheat-sheet tool (explain it in a sentence, or leave it out).
+
+  4. Keeping it safe and tested.
+     - Git identity and secrets live in untracked ~/.gitconfig.local, ~/.zshrc.local and
+       ~/.zprofile.local; the global gitignore excludes .env files.
+     - Smoke tests run in a throwaway home folder; CI runs them on macOS, plus ShellCheck and a
+       full macos.sh run.
+
+  Facts to re-check before publishing: the number of commits, the first and last commit dates
+  (Nov 12 to Nov 28, 2026 when this was drafted), and whether the status should still be "active".
+*/}
+
+<Figure
+  shots={[
+    {
+      src: terminal,
+      alt: 'Terminal.app with a dark Oceanic Next theme: Vim editing functions.zsh above a shell prompt that shows the current git branch and status.',
+    },
+  ]}
+  caption="Vim and the shell in Terminal.app. The repo also has a light version that follows macOS appearance."
+/>

@@ -20,4 +20,9 @@ export const techLinks: Record<string, string> = {
   Lighthouse: 'https://developer.chrome.com/docs/lighthouse/overview',
   MusicKit: 'https://developer.apple.com/musickit/',
   Vitest: 'https://vitest.dev/guide/',
+  Zsh: 'https://zsh.sourceforge.io/Doc/',
+  Vim: 'https://www.vim.org/docs.php',
+  Git: 'https://git-scm.com/doc',
+  ShellCheck: 'https://www.shellcheck.net/',
+  macOS: 'https://support.apple.com/guide/mac-help/welcome/mac',
 };
