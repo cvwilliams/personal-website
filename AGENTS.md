@@ -80,7 +80,8 @@ src/
 - Homepage: 2×2 full-viewport grid at ≥900px. On hover only the active tile scales up slightly
   in place (`--hover-scale`, ~1.2%, staying inside the 10px gutter) with a long ease-out
   (`--dur`, `--ease-soft`); the grid, other tiles and name badge never move. Below 900px the
-  tiles stack and the page scrolls.
+  tiles stack and the page scrolls. The Projects tile lists up to three projects and skips
+  `on-hold` ones (they still appear on `/projects`).
 - Pages with section art pass `art` to Base (homepage, Section layout); only those get the
   art-state and transition scripts. Remote images are
   requested at about 2x display size (Goodreads `_SY180_`, or `_SY600_` for Favorite books; Apple Music 300px), then self-hosted at
