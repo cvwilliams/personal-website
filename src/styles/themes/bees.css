@@ -21,6 +21,7 @@
   --gold: #c8a862;
   --green: #1f5b3b;
   --forest: #14301f;
+  --deep: #174a2f;
   /* The hue tokens feed the map, listening and Spanish widgets: keep them in the palette. */
   --red: light-dark(#8a6f33, #d9be72);
   --blue: light-dark(var(--green), #c8a862);
@@ -60,28 +61,28 @@
   --rule: #d2cab6;
 }
 :root[data-site-theme='bees'] [data-section='projects'] {
-  --surface: var(--ink);
-  --surface-hover: #1c1b19;
-  --on-surface: var(--paper);
-  --on-surface-muted: #bdb6a8;
-  --accent: light-dark(#6b541c, #d9be72);
-  --rule: #3a3833;
-}
-:root[data-site-theme='bees'] [data-section='thoughts'] {
-  --surface: var(--green);
-  --surface-hover: #266b46;
-  --on-surface: var(--paper);
-  --on-surface-muted: #d3dcc9;
-  --accent: light-dark(var(--green), #d9be72);
-  --rule: #4b7a60;
-}
-:root[data-site-theme='bees'] [data-section='resume'] {
   --surface: var(--forest);
   --surface-hover: #1b3d28;
   --on-surface: var(--paper);
   --on-surface-muted: #cdd6c3;
   --accent: light-dark(var(--forest), #d9be72);
   --rule: #3f5d49;
+}
+:root[data-site-theme='bees'] [data-section='thoughts'] {
+  --surface: var(--deep);
+  --surface-hover: #1d5a39;
+  --on-surface: var(--paper);
+  --on-surface-muted: #d3dcc9;
+  --accent: light-dark(var(--deep), #d9be72);
+  --rule: #46785c;
+}
+:root[data-site-theme='bees'] [data-section='resume'] {
+  --surface: var(--ink);
+  --surface-hover: #1c1b19;
+  --on-surface: var(--paper);
+  --on-surface-muted: #bdb6a8;
+  --accent: light-dark(#6b541c, #d9be72);
+  --rule: #3a3833;
 }
 :root[data-site-theme='bees'] [data-section='about'] {
   --surface: light-dark(#d9d3c3, #1d1c1a);
@@ -99,13 +100,13 @@
   background: var(--paper);
 }
 :root[data-site-theme='bees']::view-transition-group(field-projects) {
-  background: var(--ink);
+  background: var(--forest);
 }
 :root[data-site-theme='bees']::view-transition-group(field-thoughts) {
-  background: var(--green);
+  background: var(--deep);
 }
 :root[data-site-theme='bees']::view-transition-group(field-resume) {
-  background: var(--forest);
+  background: var(--ink);
 }
 :root[data-site-theme='bees']::view-transition-group(field-about) {
   background: light-dark(#d9d3c3, #1d1c1a);
@@ -190,16 +191,64 @@
   stroke-linecap: round;
   stroke-dasharray: 0.1 6;
 }
-.bee {
+.bee,
+.bee-sil,
+.flower {
   position: absolute;
-  background-color: var(--bee);
-  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+}
+.flower {
+  background-color: var(--gold);
+}
+.flower-large {
+  left: 57.7%;
+  top: 27.7%;
+  width: 42.7%;
+  aspect-ratio: 830 / 1660;
+  -webkit-mask-image: url('../../assets/bees/daisy-large.svg');
+  mask-image: url('../../assets/bees/daisy-large.svg');
+}
+.flower-medium {
+  left: 12.3%;
+  top: 37%;
+  width: 37.3%;
+  aspect-ratio: 821 / 1656;
+  -webkit-mask-image: url('../../assets/bees/daisy-medium.svg');
+  mask-image: url('../../assets/bees/daisy-medium.svg');
+}
+.flower-small {
+  left: 34.3%;
+  top: 50.3%;
+  width: 39.3%;
+  aspect-ratio: 643 / 1020;
+  -webkit-mask-image: url('../../assets/bees/daisy-small.svg');
+  mask-image: url('../../assets/bees/daisy-small.svg');
+}
+/* A bee is drawn over its flight path: the solid silhouette under it hides the dots that would show
+   through the engraving. It matches the field, so it needs the field's color fade on hover too. */
+.bee-sil {
+  background-color: var(--surface);
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+  transition: background-color 0.4s var(--ease-soft);
+}
+.bee-sil-dorsal {
+  aspect-ratio: 1773 / 1252;
+  -webkit-mask-image: url('../../assets/bees/bee-dorsal-sil.svg');
+  mask-image: url('../../assets/bees/bee-dorsal-sil.svg');
+}
+.bee-sil-profile {
+  aspect-ratio: 1406 / 1367;
+  -webkit-mask-image: url('../../assets/bees/bee-profile-sil.svg');
+  mask-image: url('../../assets/bees/bee-profile-sil.svg');
+}
+.bee {
+  background-color: var(--bee);
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
 }
 .bee-dorsal {
   aspect-ratio: 1773 / 1252;
@@ -229,10 +278,10 @@
   width: 36%;
 }
 .bees-art[data-bees='thoughts'] .b1 {
-  left: 50%;
-  top: 50%;
-  width: 32%;
-  --turn: 62deg;
+  left: 29%;
+  top: 9%;
+  width: 37.3%;
+  --turn: 36deg;
 }
 .bees-art[data-bees='about'] .b1 {
   left: 50%;

@@ -26,15 +26,17 @@ const comb = [
 ];
 const hasComb = section === 'now';
 const hasSeal = section === 'projects' || section === 'about';
-// Thoughts: the waggle dance, a bee's figure-eight for passing an idea to the hive (a tilted lemniscate).
-const waggle = Array.from({ length: 73 }, (_, k) => {
-  const t = (k / 72) * 2 * Math.PI;
-  const d = 1 + Math.sin(t) ** 2;
-  const x = (80 * Math.cos(t)) / d;
-  const y = (64 * Math.sin(t) * Math.cos(t)) / d;
-  const a = (-28 * Math.PI) / 180;
-  return `${k ? 'L' : 'M'}${(100 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(100 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
-}).join('') + 'Z';
+// Thoughts: the waggle dance, a bee's figure-eight for telling the hive where the flowers are (a tilted
+// lemniscate), then a dotted line on to the daisies.
+const waggle =
+  Array.from({ length: 73 }, (_, k) => {
+    const t = (k / 72) * 2 * Math.PI;
+    const d = 1 + Math.sin(t) ** 2;
+    const x = (52 * Math.cos(t)) / d;
+    const y = (39 * Math.sin(t) * Math.cos(t)) / d;
+    const a = (-28 * Math.PI) / 180;
+    return `${k ? 'L' : 'M'}${(58 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(18 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
+  }).join('') + 'ZM90 29C110 35 123 43 130 54';
 const trails: Partial<Record<Section, string>> = {
   thoughts: waggle,
   now: 'M178 176C176 138 168 148 158 112',
@@ -147,5 +149,21 @@ const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
     }
     {trails[section] && <path d={trails[section]} class="trail" />}
   </svg>
-  {beeKinds[section].map((kind, i) => <span class={`bee bee-${kind} b${i + 1}`}></span>)}
+  {
+    section === 'thoughts' && (
+      <>
+        <span class="flower flower-medium"></span>
+        <span class="flower flower-small"></span>
+        <span class="flower flower-large"></span>
+      </>
+    )
+  }
+  {
+    beeKinds[section].map((kind, i) => (
+      <>
+        <span class={`bee-sil bee-sil-${kind} b${i + 1}`}></span>
+        <span class={`bee bee-${kind} b${i + 1}`}></span>
+      </>
+    ))
+  }
 </div>
