@@ -179,6 +179,12 @@
   -webkit-mask-image: url('../../assets/bees/bee-dorsal.svg');
   mask-image: url('../../assets/bees/bee-dorsal.svg');
 }
+/* On dark fields the plain linework would read as a photo negative, so those bees are drawn as gold foil:
+   a solid body with the engraving cut out of it. Light fields keep the dark linework. */
+.bees-art:is([data-bees='projects'], [data-bees='resume'], [data-bees='about']) .bee-dorsal {
+  -webkit-mask-image: url('../../assets/bees/bee-dorsal-foil.svg');
+  mask-image: url('../../assets/bees/bee-dorsal-foil.svg');
+}
 .bee-profile {
   aspect-ratio: 1406 / 1367;
   -webkit-mask-image: url('../../assets/bees/bee-profile.svg');

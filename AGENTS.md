@@ -63,7 +63,7 @@ src/
   fields keep their colors in dark mode. "Don't add new hues" applies per theme: stay inside that theme's palette.
 - Art: `SectionArt.astro` renders the Bauhaus `<svg data-art>` and a sibling `div.bees-art[data-art]`; CSS shows one.
   Bees are single-color SVGs in `src/assets/bees/` used as CSS `mask-image` (never inline their paths: 85 KB each),
-  so they are only fetched under Bees. `ArtState` and `TransitionNames` handle both; the drag easter egg is Bauhaus-only.
+  so they are only fetched under Bees. On dark fields (Projects, Resume, About) the dorsal bee uses the `-foil` variant (solid body, engraving cut out via an inner SVG mask) so it doesn't read as an inverted image. `ArtState` and `TransitionNames` handle both; the drag easter egg is Bauhaus-only.
 - The Cormorant Garamond font is declared but not preloaded, so Bauhaus visitors don't download it.
 
 ## Design system (primary colors, Bauhaus / MoMA-poster style)
