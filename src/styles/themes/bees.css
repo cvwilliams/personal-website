@@ -1,4 +1,5 @@
-/* Bees theme ("Quiet"): ivory, onyx, graphite and gold, a serif display face, and small engraved bees.
+/* Bees theme ("Quiet"): ivory, onyx and two deep greens, with gold only as the accent; a serif display face
+   and small engraved bees.
    It only restyles tokens, type and art: layout, transitions and structure are shared with Bauhaus.
    Applied when <html data-site-theme="bees"> (set before paint by the inline script in Base.astro). */
 
@@ -18,12 +19,13 @@
   --paper: #f3eee2;
   --ink: #0f0e0d;
   --gold: #c8a862;
-  --graphite: #2a2927;
+  --green: #1f5b3b;
+  --forest: #14301f;
   /* The hue tokens feed the map, listening and Spanish widgets: keep them in the palette. */
   --red: light-dark(#8a6f33, #d9be72);
-  --blue: light-dark(var(--graphite), #c8a862);
+  --blue: light-dark(var(--green), #c8a862);
   --yellow: var(--gold);
-  --map-lived: light-dark(var(--graphite), var(--paper));
+  --map-lived: light-dark(var(--green), var(--paper));
 
   --bg: light-dark(#e2ddcf, #121110);
   --muted: light-dark(#575247, #aaa397);
@@ -40,7 +42,7 @@
   color: var(--ink);
 }
 :root[data-site-theme='bees'] .ph-1 {
-  background: var(--graphite);
+  background: var(--green);
   color: var(--paper);
 }
 :root[data-site-theme='bees'] .ph-2 {
@@ -66,20 +68,20 @@
   --rule: #3a3833;
 }
 :root[data-site-theme='bees'] [data-section='thoughts'] {
-  --surface: var(--gold);
-  --surface-hover: #bf9f55;
-  --on-surface: var(--ink);
-  --on-surface-muted: #3d3418;
-  --accent: light-dark(#6b541c, var(--gold));
-  --rule: #a98d4b;
+  --surface: var(--green);
+  --surface-hover: #266b46;
+  --on-surface: var(--paper);
+  --on-surface-muted: #d3dcc9;
+  --accent: light-dark(var(--green), #d9be72);
+  --rule: #4b7a60;
 }
 :root[data-site-theme='bees'] [data-section='resume'] {
-  --surface: var(--graphite);
-  --surface-hover: #353330;
+  --surface: var(--forest);
+  --surface-hover: #1b3d28;
   --on-surface: var(--paper);
-  --on-surface-muted: #cfc8b8;
-  --accent: light-dark(var(--graphite), #d9be72);
-  --rule: #55524c;
+  --on-surface-muted: #cdd6c3;
+  --accent: light-dark(var(--forest), #d9be72);
+  --rule: #3f5d49;
 }
 :root[data-site-theme='bees'] [data-section='about'] {
   --surface: light-dark(#d9d3c3, #1d1c1a);
@@ -100,10 +102,10 @@
   background: var(--ink);
 }
 :root[data-site-theme='bees']::view-transition-group(field-thoughts) {
-  background: var(--gold);
+  background: var(--green);
 }
 :root[data-site-theme='bees']::view-transition-group(field-resume) {
-  background: var(--graphite);
+  background: var(--forest);
 }
 :root[data-site-theme='bees']::view-transition-group(field-about) {
   background: light-dark(#d9d3c3, #1d1c1a);
@@ -142,12 +144,8 @@
   --line: var(--on-surface-muted);
   --gilt: var(--gold);
 }
-.bees-art[data-bees='projects'],
-.bees-art[data-bees='resume'] {
+.bees-art:is([data-bees='projects'], [data-bees='thoughts'], [data-bees='resume']) {
   --bee: var(--gold);
-}
-.bees-art[data-bees='thoughts'] {
-  --gilt: var(--on-surface);
 }
 .bees-art[data-bees='about'] {
   --bee: light-dark(#6b541c, var(--gold));
@@ -203,9 +201,9 @@
   -webkit-mask-image: url('../../assets/bees/bee-dorsal.svg');
   mask-image: url('../../assets/bees/bee-dorsal.svg');
 }
-/* On dark fields the plain linework would read as a photo negative, so those bees are drawn as gold foil:
+/* On dark and green fields the plain linework would read as a photo negative, so those bees are drawn as gold foil:
    a solid body with the engraving cut out of it. Light fields keep the dark linework. */
-.bees-art:is([data-bees='projects'], [data-bees='resume'], [data-bees='about']) .bee-dorsal {
+.bees-art:is([data-bees='projects'], [data-bees='thoughts'], [data-bees='resume'], [data-bees='about']) .bee-dorsal {
   -webkit-mask-image: url('../../assets/bees/bee-dorsal-foil.svg');
   mask-image: url('../../assets/bees/bee-dorsal-foil.svg');
 }
