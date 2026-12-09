@@ -65,6 +65,7 @@ src/
   Bees are single-color SVGs in `src/assets/bees/` used as CSS `mask-image` (never inline their paths: 85 KB each),
   so they are only fetched under Bees. On dark fields (Projects, Resume, About) the dorsal bee uses the `-foil` variant (solid body, engraving cut out via an inner SVG mask) so it doesn't read as an inverted image. `ArtState` and `TransitionNames` handle both; the drag easter egg is Bauhaus-only.
 - The favicon follows the theme: the two `<link rel="icon">` tags and the apple-touch-icon carry `data-bees-href`, which the theme script swaps in under Bees (`favicon-bees.svg`/`-32.png` in `src/assets/icons/`). The links are replaced, not edited (Safari ignores a changed href). Crawlers, no-JS, `/favicon.ico` and the manifest stay Bauhaus.
+- Under Bees the `--red/--blue/--yellow` tokens are remapped into the palette, so never put text on them with a hard-coded color: give the widget its own fill/text pair in `bees.css` (see `.ph-*`), or use `--surface`/`--on-surface`. `--map-lived` is the map's third series.
 - The Cormorant Garamond font is declared but not preloaded, so Bauhaus visitors don't download it.
 
 ## Design system (primary colors, Bauhaus / MoMA-poster style)

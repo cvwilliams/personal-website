@@ -23,6 +23,7 @@
   --red: light-dark(#8a6f33, #d9be72);
   --blue: light-dark(var(--graphite), #c8a862);
   --yellow: var(--gold);
+  --map-lived: light-dark(var(--graphite), var(--paper));
 
   --bg: light-dark(#e2ddcf, #121110);
   --muted: light-dark(#575247, #aaa397);
@@ -31,6 +32,20 @@
   --shadow-color: light-dark(rgba(40, 30, 10, 0.14), rgba(0, 0, 0, 0.5));
   --surface-hover: light-dark(#ebe5d6, #222120);
   --font-display: var(--font-cormorant-garamond), Georgia, 'Times New Roman', serif;
+}
+
+/* Cover placeholders pair a fixed text color with each fill; the hue tokens move per mode here. */
+:root[data-site-theme='bees'] .ph-0 {
+  background: var(--gold);
+  color: var(--ink);
+}
+:root[data-site-theme='bees'] .ph-1 {
+  background: var(--graphite);
+  color: var(--paper);
+}
+:root[data-site-theme='bees'] .ph-2 {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* Tile fields keep their colors in dark mode; only the page around them changes. */

@@ -8,6 +8,7 @@
   --red: #ea4b35;
   --blue: #1e4fa6;
   --yellow: #f4c12b;
+  --map-lived: light-dark(var(--blue), #86a8ee);
 
   --bg: light-dark(var(--paper), #121212);
   --text: light-dark(var(--ink), var(--paper));
