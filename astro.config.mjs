@@ -35,6 +35,16 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
+    {
+      // Display face for the Fabric theme only: declared but not preloaded, like Cormorant Garamond.
+      name: 'Bitter',
+      cssVariable: '--font-bitter',
+      provider: fontProviders.fontsource(),
+      weights: [700],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+    },
   ],
   security: {
     csp: {
