@@ -125,6 +125,9 @@
 .bees-art[data-bees='resume'] {
   --bee: var(--gold);
 }
+.bees-art[data-bees='thoughts'] {
+  --gilt: var(--on-surface);
+}
 .bees-art[data-bees='about'] {
   --bee: light-dark(#6b541c, var(--gold));
   --gilt: light-dark(#8a6f33, var(--gold));
@@ -202,10 +205,10 @@
   width: 36%;
 }
 .bees-art[data-bees='thoughts'] .b1 {
-  left: 62%;
-  top: 58%;
-  width: 30%;
-  --turn: 8deg;
+  left: 50%;
+  top: 50%;
+  width: 32%;
+  --turn: 62deg;
 }
 .bees-art[data-bees='about'] .b1 {
   left: 50%;

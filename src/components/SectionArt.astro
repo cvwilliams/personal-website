@@ -24,16 +24,26 @@ const comb = [
   [0, cell * 3],
   [cellW, cell * 3],
 ];
-const hasComb = section === 'now' || section === 'thoughts';
+const hasComb = section === 'now';
 const hasSeal = section === 'projects' || section === 'about';
+// Thoughts: the waggle dance, a bee's figure-eight for passing an idea to the hive (a tilted lemniscate).
+const waggle = Array.from({ length: 73 }, (_, k) => {
+  const t = (k / 72) * 2 * Math.PI;
+  const d = 1 + Math.sin(t) ** 2;
+  const x = (80 * Math.cos(t)) / d;
+  const y = (64 * Math.sin(t) * Math.cos(t)) / d;
+  const a = (-28 * Math.PI) / 180;
+  return `${k ? 'L' : 'M'}${(100 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(100 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
+}).join('') + 'Z';
 const trails: Partial<Record<Section, string>> = {
+  thoughts: waggle,
   now: 'M178 176C176 138 168 148 158 112',
   resume: 'M14 188Q96 158 178 34',
 };
 const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
   now: ['profile'],
   projects: ['dorsal'],
-  thoughts: ['profile'],
+  thoughts: ['dorsal'],
   about: ['dorsal'],
   resume: ['dorsal', 'dorsal', 'dorsal'],
 };

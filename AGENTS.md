@@ -54,7 +54,7 @@ src/
 ## Site themes (Bauhaus, Bees)
 
 - Two looks share one structure. Bauhaus is the default (no attribute on `<html>`); Bees ("Quiet": ivory, onyx,
-  graphite, gold, Cormorant Garamond titles, small engraved bees) is `<html data-site-theme="bees">`.
+  graphite, gold, Cormorant Garamond titles, small engraved bees; Thoughts art is a bee tracing the waggle dance) is `<html data-site-theme="bees">`.
   An inline script in Base.astro's `<head>` rolls one per browser session (`sessionStorage['site-theme']`) before
   paint, so every page in a session matches; `?theme=bees` or `?theme=bauhaus` forces one for testing. Keep that
   script text literal (CSP hashing). This is separate from light/dark (`data-theme`).
