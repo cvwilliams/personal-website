@@ -144,8 +144,13 @@
   --line: var(--on-surface-muted);
   --gilt: var(--gold);
 }
-.bees-art:is([data-bees='projects'], [data-bees='thoughts'], [data-bees='resume']) {
+.bees-art:is([data-bees='projects'], [data-bees='resume']) {
   --bee: var(--gold);
+}
+/* Thoughts: an ivory bee and flight path on the green. */
+.bees-art[data-bees='thoughts'] {
+  --bee: var(--paper);
+  --gilt: var(--paper);
 }
 .bees-art[data-bees='about'] {
   --bee: light-dark(#6b541c, var(--gold));
