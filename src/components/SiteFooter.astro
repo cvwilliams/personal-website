@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class:list={['site-footer', className]}>
-  <small>© {year} {site.name}</small>
+  <small data-theme-egg>© {year} {site.name}</small>
   <ul>
     {
       links.map((l) => (
@@ -44,6 +44,9 @@ const year = new Date().getFullYear();
   }
   small {
     font-size: inherit;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
   }
   ul {
     display: flex;
@@ -63,3 +66,39 @@ const year = new Date().getFullYear();
     text-underline-offset: 3px;
   }
 </style>
+
+<script>
+  // Easter egg: double-click or double-tap the name and year to cycle through the site themes. Only
+  // lasts for this browser session (sessionStorage); a new session starts on Bauhaus again.
+  const themes = ['bauhaus', 'bees'];
+  const root = document.documentElement;
+
+  function cycle() {
+    const next = themes[(themes.indexOf(root.dataset.siteTheme ?? 'bauhaus') + 1) % themes.length];
+    const apply = () => {
+      if (next === 'bauhaus') delete root.dataset.siteTheme;
+      else root.dataset.siteTheme = next;
+    };
+    try {
+      sessionStorage.setItem('site-theme', next);
+    } catch {}
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  }
+
+  document.querySelectorAll('[data-theme-egg]').forEach((el) => {
+    let last = 0;
+    el.addEventListener('pointerup', (e) => {
+      if ((e as PointerEvent).button) return;
+      if (e.timeStamp - last < 400) {
+        last = 0;
+        cycle();
+      } else {
+        last = e.timeStamp;
+      }
+    });
+  });
+</script>

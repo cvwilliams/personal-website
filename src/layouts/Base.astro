@@ -4,10 +4,7 @@ import '../styles/global.css';
 import '../styles/themes/bees.css';
 import faviconSvg from '../assets/icons/favicon.svg?url';
 import faviconIco from '../assets/icons/favicon.ico?url';
-import faviconBeesSvg from '../assets/icons/favicon-bees.svg?url';
-import faviconBeesPng from '../assets/icons/favicon-bees-32.png?url';
 import appleTouchIcon from '../assets/icons/apple-touch-icon.png?url';
-import appleTouchIconBees from '../assets/icons/apple-touch-icon-bees.png?url';
 import ogHome from '../assets/og/og-home.jpg?url';
 import ogNow from '../assets/og/og-now.jpg?url';
 import ogProjects from '../assets/og/og-projects.jpg?url';
@@ -65,9 +62,9 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={faviconIco} sizes="32x32" data-bees-href={faviconBeesPng} />
-    <link rel="icon" href={faviconSvg} type="image/svg+xml" data-bees-href={faviconBeesSvg} />
-    <link rel="apple-touch-icon" href={appleTouchIcon} data-bees-href={appleTouchIconBees} />
+    <link rel="icon" href={faviconIco} sizes="32x32" />
+    <link rel="icon" href={faviconSvg} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={appleTouchIcon} />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} — Thoughts`} href="/rss.xml" />
@@ -81,24 +78,11 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
       } catch {}
     </script>
     <script is:inline>
-      // Site theme (the look, not light/dark): rolled once per browser session so every page in it
-      // matches, before first paint. No attribute means Bauhaus, which is also what no-JS visitors get.
-      // ?theme=bees (or ?theme=bauhaus) picks one for this session, for testing.
+      // Site theme (the look, not light/dark). Always Bauhaus unless the footer easter egg picked another
+      // one earlier in this browser session; set before first paint so there is no flash.
       try {
-        const themes = ['bauhaus', 'bees'];
-        const asked = new URLSearchParams(location.search).get('theme');
-        let theme = themes.includes(asked) ? asked : sessionStorage.getItem('site-theme');
-        if (!themes.includes(theme)) theme = themes[Math.floor(Math.random() * themes.length)];
-        sessionStorage.setItem('site-theme', theme);
-        if (theme !== 'bauhaus') document.documentElement.dataset.siteTheme = theme;
-        // Safari ignores a changed href on an existing icon link, so swap in fresh elements.
-        if (theme === 'bees') {
-          document.querySelectorAll('link[data-bees-href]').forEach((link) => {
-            const next = link.cloneNode();
-            next.setAttribute('href', link.dataset.beesHref);
-            link.replaceWith(next);
-          });
-        }
+        const theme = sessionStorage.getItem('site-theme');
+        if (theme === 'bees') document.documentElement.dataset.siteTheme = theme;
       } catch {}
     </script>
 

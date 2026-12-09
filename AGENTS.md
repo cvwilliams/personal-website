@@ -51,23 +51,6 @@ src/
   styles/page.css       Inner-page shell
 ```
 
-## Site themes (Bauhaus, Bees)
-
-- Two looks share one structure. Bauhaus is the default (no attribute on `<html>`); Bees ("Quiet": ivory, onyx,
-  graphite, gold, Cormorant Garamond titles, small engraved bees; Thoughts art is a bee tracing the waggle dance) is `<html data-site-theme="bees">`.
-  An inline script in Base.astro's `<head>` rolls one per browser session (`sessionStorage['site-theme']`) before
-  paint, so every page in a session matches; `?theme=bees` or `?theme=bauhaus` forces one for testing. Keep that
-  script text literal (CSP hashing). This is separate from light/dark (`data-theme`).
-- A theme is a token layer plus art: `src/styles/themes/bees.css` overrides `--paper/--ink/--bg/--text/...`, the
-  per-`data-section` surface tokens, the `field-*` view-transition group colors, display type and the badge. Tile
-  fields keep their colors in dark mode. "Don't add new hues" applies per theme: stay inside that theme's palette.
-- Art: `SectionArt.astro` renders the Bauhaus `<svg data-art>` and a sibling `div.bees-art[data-art]`; CSS shows one.
-  Bees are single-color SVGs in `src/assets/bees/` used as CSS `mask-image` (never inline their paths: 85 KB each),
-  so they are only fetched under Bees. On dark fields (Projects, Resume, About) the dorsal bee uses the `-foil` variant (solid body, engraving cut out via an inner SVG mask) so it doesn't read as an inverted image. `ArtState` and `TransitionNames` handle both; the drag easter egg is Bauhaus-only.
-- The favicon follows the theme: the two `<link rel="icon">` tags and the apple-touch-icon carry `data-bees-href`, which the theme script swaps in under Bees (`favicon-bees.svg`/`-32.png` in `src/assets/icons/`). The links are replaced, not edited (Safari ignores a changed href). Crawlers, no-JS, `/favicon.ico` and the manifest stay Bauhaus.
-- Under Bees the `--red/--blue/--yellow` tokens are remapped into the palette, so never put text on them with a hard-coded color: give the widget its own fill/text pair in `bees.css` (see `.ph-*`), or use `--surface`/`--on-surface`. `--map-lived` is the map's third series.
-- The Cormorant Garamond font is declared but not preloaded, so Bauhaus visitors don't download it.
-
 ## Design system (primary colors, Bauhaus / MoMA-poster style)
 
 
