@@ -53,6 +53,7 @@ src/
 
 ## Design system (primary colors, Bauhaus / MoMA-poster style)
 
+
 - Palette: paper `#f2ede4`, ink `#141414`, red `#ea4b35`, blue `#1e4fa6`, yellow `#f4c12b`
   (`--paper`, `--ink`, `--red`, `--blue`, `--yellow` in `src/styles/global.css`). Don't add
   new hues; tints and shades of these are fine.

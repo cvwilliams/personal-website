@@ -24,6 +24,27 @@ export default defineConfig({
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['Franklin Gothic Medium', 'Helvetica Neue', 'Arial', 'sans-serif'],
     },
+    {
+      // Display face for the Bees theme only: declared but not preloaded, so visitors who get another
+      // theme never download it.
+      name: 'Cormorant Garamond',
+      cssVariable: '--font-cormorant-garamond',
+      provider: fontProviders.fontsource(),
+      weights: [500, 600],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+    },
+    {
+      // Display face for the Fabric theme only: declared but not preloaded, like Cormorant Garamond.
+      name: 'Bitter',
+      cssVariable: '--font-bitter',
+      provider: fontProviders.fontsource(),
+      weights: [700],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+    },
   ],
   security: {
     csp: {

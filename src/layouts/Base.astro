@@ -1,6 +1,8 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import '../styles/themes/bees.css';
+import '../styles/themes/fabric.css';
 import faviconSvg from '../assets/icons/favicon.svg?url';
 import faviconIco from '../assets/icons/favicon.ico?url';
 import appleTouchIcon from '../assets/icons/apple-touch-icon.png?url';
@@ -53,6 +55,8 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Font cssVariable="--font-libre-franklin" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-cormorant-garamond" />
+    <Font cssVariable="--font-bitter" />
     <link rel="expect" href="#main" blocking="render" />
     <script is:inline type="speculationrules">
       { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": ["/*.xml", "/*.json", "/*.webmanifest", "/*.png"] } }] }, "eagerness": "moderate" }] }
@@ -73,6 +77,14 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script is:inline>
+      // Site theme (the look, not light/dark). Always Bauhaus unless the footer easter egg picked another
+      // one earlier in this browser session; set before first paint so there is no flash.
+      try {
+        const theme = sessionStorage.getItem('site-theme');
+        if (theme === 'bees' || theme === 'fabric') document.documentElement.dataset.siteTheme = theme;
       } catch {}
     </script>
 

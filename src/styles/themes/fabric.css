@@ -1,0 +1,278 @@
+/* Fabric theme: cloth instead of cut paper. Each section is a different fabric: emerald paisley silk (Now),
+   indigo denim (Projects), tartan wool (Thoughts) and floral corduroy with sewn linen patches (Resume).
+   It only restyles tokens, type and fields: layout, transitions and structure are shared with Bauhaus.
+   Applied when <html data-site-theme="fabric"> (set before paint by the inline script in Base.astro).
+   The textures are CSS backgrounds, so they are only fetched when this theme is showing. */
+
+:root[data-site-theme='fabric'] :is(svg[data-art], .bees-art) {
+  display: none;
+}
+:root[data-site-theme='fabric'] .grain::after {
+  display: none;
+}
+
+:root[data-site-theme='fabric'] {
+  --paper: #f3ead3;
+  --ink: #1b1410;
+  --linen: #f4ecdd;
+  --tomato: #c9503a;
+  /* The hue tokens feed the map, listening and Spanish widgets: keep them in the palette. */
+  --red: light-dark(#c9503a, #e0705a);
+  --blue: light-dark(#2b4268, #8ea8da);
+  --yellow: #c79a4e;
+  --map-lived: light-dark(#2b4268, #9db4e0);
+
+  --bg: light-dark(#e6ddcb, #15120f);
+  --muted: light-dark(#5e5446, #b5aa96);
+  --border: light-dark(#cfc4ae, #2e2822);
+  --panel: light-dark(#f1e9d9, #1f1a16);
+  --shadow-color: light-dark(rgb(40 25 10 / 0.16), rgb(0 0 0 / 0.5));
+  --surface-hover: light-dark(#ebe2cf, #26201b);
+  --font-display: var(--font-bitter), Georgia, 'Times New Roman', serif;
+  --sett: #0000 0 22px,#16463ee0 22px 32px,#0e101ad9 32px 34px,#16463ee0 34px 40px,#0000 40px 48px,#d6302ae6 48px 52px,#0000 52px 56px,#f0ece1b2 56px 58px,#0000 58px 60px,#f0ece1b2 60px 62px,#0000 62px 66px,#d6302ad9 66px 74px,#e8c85ce6 74px 76px,#0000 76px 82px,#0e101ab2 82px 86px,#0000 86px 92px,#e8c85ce6 92px 94px,#d6302ad9 94px 102px,#0000 102px 106px,#f0ece1b2 106px 108px,#0000 108px 110px,#f0ece1b2 110px 112px,#0000 112px 116px,#d6302ae6 116px 120px,#0000 120px 128px,#16463ee0 128px 134px,#0e101ad9 134px 136px,#16463ee0 136px 146px,#0000 146px 168px;
+}
+
+:root[data-site-theme='fabric'] .ph-0 {
+  background: var(--yellow);
+  color: var(--ink);
+}
+:root[data-site-theme='fabric'] .ph-1 {
+  background: #2b4268;
+  color: var(--paper);
+}
+:root[data-site-theme='fabric'] .ph-2 {
+  background: #e0705a;
+  color: var(--ink);
+}
+
+/* Fields keep their colors in dark mode; only the page around them changes. --shade is the rgb of the
+   darkening laid over the left of the cloth so the text on it stays readable. */
+:root[data-site-theme='fabric'] [data-section='now'] {
+  --surface: #05382b;
+  --surface-hover: #0a4636;
+  --on-surface: var(--paper);
+  --on-surface-muted: #e2d8be;
+  --accent: light-dark(#0f5a45, #7fcba6);
+  --rule: rgb(243 234 211 / 0.35);
+  --shade: 3 35 25;
+}
+:root[data-site-theme='fabric'] [data-section='projects'] {
+  --surface: #384c74;
+  --surface-hover: #41567f;
+  --on-surface: var(--paper);
+  --on-surface-muted: #ddd5c0;
+  --accent: light-dark(#2f4670, #a9bee6);
+  --rule: rgb(243 234 211 / 0.35);
+  --shade: 8 16 31;
+}
+:root[data-site-theme='fabric'] [data-section='thoughts'] {
+  --surface: #2a5aa6;
+  --surface-hover: #2f62b3;
+  --on-surface: var(--paper);
+  --on-surface-muted: #e2d8be;
+  --accent: light-dark(#234c8c, #9bb8ee);
+  --rule: rgb(243 234 211 / 0.4);
+  --shade: 12 26 54;
+}
+:root[data-site-theme='fabric'] [data-section='resume'] {
+  --surface: #c79a4e;
+  --surface-hover: #cfa256;
+  --on-surface: var(--ink);
+  --on-surface-muted: #4a3e32;
+  --accent: light-dark(#7a5518, #e0b060);
+  --rule: rgb(27 20 16 / 0.4);
+}
+:root[data-site-theme='fabric'] [data-section='about'] {
+  --surface: #d8cbb0;
+  --surface-hover: #dfd3ba;
+  --on-surface: var(--ink);
+  --on-surface-muted: #4a3e32;
+  --accent: light-dark(#5a4a2c, #d8cbb0);
+  --rule: rgb(27 20 16 / 0.3);
+}
+
+/* The section accent is for text on the page background. Inside a field (tile or hero) it must stay the
+   field's own text color, as in global.css; the per-section blocks above are more specific and would win. */
+:root[data-site-theme='fabric'] :is(.tiles .tile, .page .hero) {
+  --accent: var(--on-surface);
+  --fade-a: 56%;
+  --fade-b: 95%;
+}
+:root[data-site-theme='fabric'] .page .hero {
+  --fade-a: 76%;
+  --fade-b: 100%;
+}
+@media (max-width: 899px) {
+  /* The heading spans the whole width when stacked, so the shade does too. */
+  :root[data-site-theme='fabric'] .page .hero {
+    --fade-a: 100%;
+  }
+}
+
+/* The cloth: a fixed-size texture tile under a left-weighted shade (text sits on the left). */
+:root[data-site-theme='fabric'] :is(.tiles .tile[data-section='now'], [data-section='now'] .hero) {
+  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.68), rgb(var(--shade) / 0.62) var(--fade-a), #0000 var(--fade-b));
+  background-image: var(--shade-layer), url('../../assets/fabric/paisley.webp');
+  background-size: 100% 100%, 330px;
+}
+:root[data-site-theme='fabric'] :is(.tiles .tile[data-section='projects'], [data-section='projects'] .hero) {
+  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.25), rgb(var(--shade) / 0.2) var(--fade-a), #0000 var(--fade-b));
+  background-image: var(--shade-layer), url('../../assets/fabric/denim.webp');
+  background-size: 100% 100%, 300px;
+}
+:root[data-site-theme='fabric'] :is(.tiles .tile[data-section='thoughts'], [data-section='thoughts'] .hero) {
+  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.66), rgb(var(--shade) / 0.62) var(--fade-a), rgb(var(--shade) / 0.14) var(--fade-b));
+  /* Tartan woven from two sets of translucent stripes over the blue ground, plus a fine diagonal twill. */
+  background-image:
+    var(--shade-layer),
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.16) 0 1.3px, #0000 1.3px 2px, rgb(255 255 255 / 0.07) 2px 3px, #0000 3px 4px),
+    linear-gradient(90deg, var(--sett)),
+    linear-gradient(180deg, var(--sett));
+  background-size: 100% 100%, auto, 168px 168px, 168px 168px;
+}
+:root[data-site-theme='fabric'] :is(.tiles .tile[data-section='resume'], [data-section='resume'] .hero) {
+  background-image: url('../../assets/fabric/corduroy.webp');
+  background-size: 330px;
+}
+:root[data-site-theme='fabric'] :is(.tiles .tile[data-section='about'], [data-section='about'] .hero) {
+  /* Plain linen: a fine crosshatch of threads. */
+  background-image:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.045) 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, #0000 1px 3px);
+}
+
+/* The morph from tile to hero paints one block in the section's cloth (see global.css), at the same fixed
+   texture size as the tile and hero, so the cloth is revealed rather than stretched. */
+:root[data-site-theme='fabric']::view-transition-group(field-now) {
+  background:
+    linear-gradient(90deg, rgb(3 35 25 / 0.68), rgb(3 35 25 / 0.62) 56%, #0000 95%) 0 0 / 100% 100%,
+    url('../../assets/fabric/paisley.webp') 0 0 / 330px,
+    #05382b;
+}
+:root[data-site-theme='fabric']::view-transition-group(field-projects) {
+  background:
+    linear-gradient(90deg, rgb(8 16 31 / 0.25), rgb(8 16 31 / 0.2) 56%, #0000 95%) 0 0 / 100% 100%,
+    url('../../assets/fabric/denim.webp') 0 0 / 300px,
+    #384c74;
+}
+:root[data-site-theme='fabric']::view-transition-group(field-thoughts) {
+  background:
+    linear-gradient(90deg, rgb(12 26 54 / 0.66), rgb(12 26 54 / 0.62) 56%, rgb(12 26 54 / 0.14) 95%) 0 0 / 100% 100%,
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.16) 0 1.3px, #0000 1.3px 2px, rgb(255 255 255 / 0.07) 2px 3px, #0000 3px 4px),
+    linear-gradient(90deg, var(--sett)) 0 0 / 168px 168px,
+    linear-gradient(180deg, var(--sett)) 0 0 / 168px 168px,
+    #2a5aa6;
+}
+:root[data-site-theme='fabric']::view-transition-group(field-resume) {
+  background: url('../../assets/fabric/corduroy.webp') 0 0 / 330px #c79a4e;
+}
+:root[data-site-theme='fabric']::view-transition-group(field-about) {
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.045) 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, #0000 1px 3px),
+    #d8cbb0;
+}
+
+/* Type: a sturdy slab for titles; body text stays Libre Franklin. */
+:root[data-site-theme='fabric'] :is(.tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* The name badge becomes a garment label: linen, with a dashed tomato stitch inside. */
+@media (min-width: 900px) {
+  :root[data-site-theme='fabric'] .badge {
+    --text: var(--ink);
+    --muted: #5e5446;
+    --border: #b9ae98;
+    position: absolute;
+    padding: 12px 14px 12px 28px;
+    border-radius: 4px;
+    background: var(--linen);
+    color: var(--ink);
+    box-shadow: 0 2px 14px rgb(40 25 10 / 0.3);
+  }
+  :root[data-site-theme='fabric'] .badge::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1.5px dashed var(--tomato);
+    border-radius: 2px;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  :root[data-site-theme='fabric'] .badge h1 {
+    font-size: 1.3125rem;
+    letter-spacing: -0.005em;
+  }
+}
+
+/* Resume: the corduroy is too busy for text, so the words sit on linen patches sewn onto it: one for the
+   title and one for the details on the tile; one for the whole heading on the page. */
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-head h2,
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-body,
+:root[data-site-theme='fabric'] .page[data-section='resume'] .hero-text {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 14px;
+  margin: -10px -14px;
+}
+:root[data-site-theme='fabric'] .page[data-section='resume'] .hero-text {
+  padding: 22px 28px;
+  margin: -22px -28px;
+}
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-body {
+  padding: 14px 16px;
+  margin: -14px -16px;
+}
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-head h2::before,
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-body::before,
+:root[data-site-theme='fabric'] .page[data-section='resume'] .hero-text::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--linen);
+  /* Pinked edge: a row of triangles along each side around a solid center. */
+  -webkit-mask:
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / 10px 5px repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 10px 5px repeat-x,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left / 5px 10px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right / 5px 10px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat;
+  mask:
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / 10px 5px repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 10px 5px repeat-x,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left / 5px 10px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right / 5px 10px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat;
+}
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-head h2::after,
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-body::after,
+:root[data-site-theme='fabric'] .page[data-section='resume'] .hero-text::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 1.3px dashed var(--tomato);
+  border-radius: 3px;
+  opacity: 0.85;
+}
+/* The arrow sits on a linen disc so it stays visible over the flowers. */
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-arrow {
+  box-sizing: content-box;
+  padding: 9px;
+  margin: -9px;
+  border-radius: 50%;
+  background: var(--linen);
+}
+
+@media (forced-colors: active) {
+  :root[data-site-theme='fabric'] :is(.tiles .tile, .page .hero) {
+    background-image: none;
+  }
+  :root[data-site-theme='fabric'] :is(.tile-head h2, .tile-body, .hero-text)::before {
+    display: none;
+  }
+}

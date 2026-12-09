@@ -21,7 +21,7 @@
       tile.classList.add('vt-active');
       setName(tile, `field-${section}`);
       setName(tile.querySelector('h2'), `title-${section}`);
-      setName(tile.querySelector('.tile-art'), `art-${section}`);
+      setName(shown(tile, '.tile-art'), `art-${section}`);
       setName(tile.querySelector('.tile-body'), `tile-body-${section}`);
       setName(tile.querySelector('.tile-arrow'), `tile-arrow-${section}`);
     };
@@ -30,13 +30,15 @@
       if (!badge) return;
       setName(badge, 'field-about');
     };
+    // The Bauhaus <svg> and the Bees <div> share a class; only the one the current theme shows has a box.
+    const shown = (root, selector) => [...root.querySelectorAll(selector)].find((el) => el.getClientRects().length);
     const nameHero = () => {
       const page = document.querySelector('.page[data-section]');
       const hero = page?.querySelector('.hero');
       if (!hero) return;
       const section = page.dataset.section;
       setName(hero, `field-${section}`);
-      setName(hero.querySelector('.hero-art'), `art-${section}`);
+      setName(shown(hero, '.hero-art'), `art-${section}`);
       setName(hero.querySelector('.hero-text'), 'hero-text');
       setName(hero.querySelector('h1[data-vt-title]'), `title-${section}`);
     };
