@@ -86,6 +86,12 @@
   --surface-hover: light-dark(#d1cab9, #242321);
 }
 
+/* The section accent is for text on the page background. Inside a field (tile or hero) it must stay the
+   field's own text color, as in global.css; the per-section blocks above are more specific and would win. */
+:root[data-site-theme='bees'] :is(.tiles .tile, .page .hero) {
+  --accent: var(--on-surface);
+}
+
 /* The morph from tile to hero paints one solid block in the section color (see global.css). */
 :root[data-site-theme='bees']::view-transition-group(field-now) {
   background: var(--paper);
