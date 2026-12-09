@@ -10,7 +10,7 @@
     const colorOf = (el) => [...el.classList].find((c) => c.startsWith('f-') && c !== 'f-on');
     let changed = false;
 
-    document.querySelectorAll('svg[data-art]').forEach((svg) => {
+    document.querySelectorAll('[data-art]').forEach((svg) => {
       const section = svg.dataset.art;
       let art = state[section];
       if (!art) {

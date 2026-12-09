@@ -7,6 +7,36 @@ interface Props {
 }
 
 const { section, class: className } = Astro.props;
+
+// Bees theme art (shown instead of the Bauhaus shapes when <html data-site-theme="bees">; see
+// styles/themes/bees.css). The bees themselves are CSS masks, so their paths aren't in the HTML.
+const hexAt = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, k) => {
+    const a = (Math.PI / 3) * k - Math.PI / 2;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+const cell = 11;
+const cellW = +(Math.sqrt(3) * cell).toFixed(2);
+const comb = [
+  [0, 0],
+  [cellW, 0],
+  [cellW / 2, cell * 1.5],
+  [0, cell * 3],
+  [cellW, cell * 3],
+];
+const hasComb = section === 'now' || section === 'thoughts';
+const hasSeal = section === 'projects' || section === 'about';
+const trails: Partial<Record<Section, string>> = {
+  now: 'M178 176C176 138 168 148 158 112',
+  resume: 'M14 188Q96 158 178 34',
+};
+const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
+  now: ['profile'],
+  projects: ['dorsal'],
+  thoughts: ['profile'],
+  about: ['dorsal'],
+  resume: ['dorsal', 'dorsal', 'dorsal'],
+};
 ---
 
 <svg
@@ -76,3 +106,36 @@ const { section, class: className } = Astro.props;
     )
   }
 </svg>
+<div class:list={[className, 'bees-art']} data-art={section} data-bees={section} aria-hidden="true">
+  {
+    hasComb && (
+      <svg class="bees-lattice" viewBox="0 0 200 200" focusable="false">
+        <defs>
+          <pattern id={`bees-comb-${section}`} width={cellW} height={cell * 3} patternUnits="userSpaceOnUse">
+            {comb.map(([x, y]) => (
+              <polygon points={hexAt(x, y, cell)} />
+            ))}
+          </pattern>
+        </defs>
+        <rect width="200" height="200" fill={`url(#bees-comb-${section})`} />
+      </svg>
+    )
+  }
+  <svg class="bees-deco" viewBox="0 0 200 200" focusable="false">
+    {
+      hasSeal && (
+        <>
+          <polygon points={hexAt(100, 100, 92)} />
+          <polygon points={hexAt(100, 100, 80)} class="heavy" />
+          <polygon points={hexAt(100, 100, 70)} />
+          {Array.from({ length: 6 }, (_, k) => {
+            const a = (Math.PI / 3) * k - Math.PI / 2;
+            return <circle cx={(100 + 92 * Math.cos(a)).toFixed(1)} cy={(100 + 92 * Math.sin(a)).toFixed(1)} r="2.2" class="jewel" />;
+          })}
+        </>
+      )
+    }
+    {trails[section] && <path d={trails[section]} class="trail" />}
+  </svg>
+  {beeKinds[section].map((kind, i) => <span class={`bee bee-${kind} b${i + 1}`}></span>)}
+</div>

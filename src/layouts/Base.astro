@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import '../styles/themes/bees.css';
 import faviconSvg from '../assets/icons/favicon.svg?url';
 import faviconIco from '../assets/icons/favicon.ico?url';
 import appleTouchIcon from '../assets/icons/apple-touch-icon.png?url';
@@ -53,6 +54,7 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Font cssVariable="--font-libre-franklin" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-cormorant-garamond" />
     <link rel="expect" href="#main" blocking="render" />
     <script is:inline type="speculationrules">
       { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": ["/*.xml", "/*.json", "/*.webmanifest", "/*.png"] } }] }, "eagerness": "moderate" }] }
@@ -73,6 +75,19 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script is:inline>
+      // Site theme (the look, not light/dark): rolled once per browser session so every page in it
+      // matches, before first paint. No attribute means Bauhaus, which is also what no-JS visitors get.
+      // ?theme=bees (or ?theme=bauhaus) picks one for this session, for testing.
+      try {
+        const themes = ['bauhaus', 'bees'];
+        const asked = new URLSearchParams(location.search).get('theme');
+        let theme = themes.includes(asked) ? asked : sessionStorage.getItem('site-theme');
+        if (!themes.includes(theme)) theme = themes[Math.floor(Math.random() * themes.length)];
+        sessionStorage.setItem('site-theme', theme);
+        if (theme !== 'bauhaus') document.documentElement.dataset.siteTheme = theme;
       } catch {}
     </script>
 

@@ -127,7 +127,7 @@ const [now] = await getNowUpdates();
     const siteArt = (window as Window & { siteArt?: SiteArt }).siteArt;
     const DRAG_THRESHOLD = 4;
 
-    document.querySelectorAll<SVGSVGElement>('.tile-art').forEach((svg) => {
+    document.querySelectorAll<SVGSVGElement>('svg.tile-art').forEach((svg) => {
       const tile = svg.closest('a');
       let suppressClick = false;
       svg.addEventListener('dragstart', (event) => event.preventDefault());

@@ -1,0 +1,232 @@
+/* Bees theme ("Quiet"): ivory, onyx, graphite and gold, a serif display face, and small engraved bees.
+   It only restyles tokens, type and art: layout, transitions and structure are shared with Bauhaus.
+   Applied when <html data-site-theme="bees"> (set before paint by the inline script in Base.astro). */
+
+/* Bees art exists in the markup of every page but only renders (and only loads its mask images)
+   under this theme. Bauhaus art is the default. */
+.bees-art {
+  display: none;
+}
+:root[data-site-theme='bees'] svg[data-art] {
+  display: none;
+}
+:root[data-site-theme='bees'] .bees-art {
+  display: block;
+}
+
+:root[data-site-theme='bees'] {
+  --paper: #f3eee2;
+  --ink: #0f0e0d;
+  --gold: #c8a862;
+  --graphite: #2a2927;
+  /* The hue tokens feed the map, listening and Spanish widgets: keep them in the palette. */
+  --red: light-dark(#8a6f33, #d9be72);
+  --blue: light-dark(var(--graphite), #c8a862);
+  --yellow: var(--gold);
+
+  --bg: light-dark(#e2ddcf, #121110);
+  --muted: light-dark(#575247, #aaa397);
+  --border: light-dark(#cdc6b4, #2d2b28);
+  --panel: light-dark(var(--paper), #1a1917);
+  --shadow-color: light-dark(rgba(40, 30, 10, 0.14), rgba(0, 0, 0, 0.5));
+  --surface-hover: light-dark(#ebe5d6, #222120);
+  --font-display: var(--font-cormorant-garamond), Georgia, 'Times New Roman', serif;
+}
+
+/* Tile fields keep their colors in dark mode; only the page around them changes. */
+:root[data-site-theme='bees'] [data-section='now'] {
+  --surface: var(--paper);
+  --surface-hover: #ebe5d6;
+  --on-surface: var(--ink);
+  --on-surface-muted: #4a463d;
+  --accent: var(--text);
+  --rule: #d2cab6;
+}
+:root[data-site-theme='bees'] [data-section='projects'] {
+  --surface: var(--ink);
+  --surface-hover: #1c1b19;
+  --on-surface: var(--paper);
+  --on-surface-muted: #bdb6a8;
+  --accent: light-dark(#6b541c, #d9be72);
+  --rule: #3a3833;
+}
+:root[data-site-theme='bees'] [data-section='thoughts'] {
+  --surface: var(--gold);
+  --surface-hover: #bf9f55;
+  --on-surface: var(--ink);
+  --on-surface-muted: #3d3418;
+  --accent: light-dark(#6b541c, var(--gold));
+  --rule: #a98d4b;
+}
+:root[data-site-theme='bees'] [data-section='resume'] {
+  --surface: var(--graphite);
+  --surface-hover: #353330;
+  --on-surface: var(--paper);
+  --on-surface-muted: #cfc8b8;
+  --accent: light-dark(var(--graphite), #d9be72);
+  --rule: #55524c;
+}
+:root[data-site-theme='bees'] [data-section='about'] {
+  --surface: light-dark(#d9d3c3, #1d1c1a);
+  --surface-hover: light-dark(#d1cab9, #242321);
+}
+
+/* The morph from tile to hero paints one solid block in the section color (see global.css). */
+:root[data-site-theme='bees']::view-transition-group(field-now) {
+  background: var(--paper);
+}
+:root[data-site-theme='bees']::view-transition-group(field-projects) {
+  background: var(--ink);
+}
+:root[data-site-theme='bees']::view-transition-group(field-thoughts) {
+  background: var(--gold);
+}
+:root[data-site-theme='bees']::view-transition-group(field-resume) {
+  background: var(--graphite);
+}
+:root[data-site-theme='bees']::view-transition-group(field-about) {
+  background: light-dark(#d9d3c3, #1d1c1a);
+}
+
+/* Type: a light, high-contrast serif for titles; body text stays Libre Franklin. */
+:root[data-site-theme='bees'] :is(.tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+:root[data-site-theme='bees'] .tile-head h2 {
+  font-size: 3rem;
+  line-height: 0.95;
+}
+:root[data-site-theme='bees'] .badge h1 {
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  :root[data-site-theme='bees'] .badge {
+    background: var(--panel);
+    box-shadow:
+      inset 0 0 0 1.5px var(--text),
+      inset 0 0 0 4px var(--panel),
+      inset 0 0 0 5px var(--gold),
+      0 2px 18px var(--shadow-color);
+  }
+  :root[data-site-theme='bees'] .badge h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Art: a square box, same placement and transforms as the Bauhaus art (.tile-art / .hero-art). */
+.bees-art {
+  --bee: var(--on-surface);
+  --line: var(--on-surface-muted);
+  --gilt: var(--gold);
+}
+.bees-art[data-bees='projects'],
+.bees-art[data-bees='resume'] {
+  --bee: var(--gold);
+}
+.bees-art[data-bees='about'] {
+  --bee: light-dark(#6b541c, var(--gold));
+  --gilt: light-dark(#8a6f33, var(--gold));
+}
+.bees-lattice,
+.bees-deco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bees-lattice {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.6;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(circle at 72% 72%, #000 8%, transparent 70%);
+  mask-image: radial-gradient(circle at 72% 72%, #000 8%, transparent 70%);
+}
+.bees-deco {
+  fill: none;
+  stroke: var(--gilt);
+  stroke-width: 0.8;
+}
+.bees-deco .heavy {
+  stroke-width: 1.6;
+}
+.bees-deco .jewel {
+  fill: var(--gilt);
+  stroke: none;
+}
+.bees-deco .trail {
+  stroke: var(--gilt);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6;
+}
+.bee {
+  position: absolute;
+  background-color: var(--bee);
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.bee-dorsal {
+  aspect-ratio: 1773 / 1252;
+  -webkit-mask-image: url('../../assets/bees/bee-dorsal.svg');
+  mask-image: url('../../assets/bees/bee-dorsal.svg');
+}
+.bee-profile {
+  aspect-ratio: 1406 / 1367;
+  -webkit-mask-image: url('../../assets/bees/bee-profile.svg');
+  mask-image: url('../../assets/bees/bee-profile.svg');
+}
+.bees-art[data-bees='now'] .b1 {
+  left: 58%;
+  top: 56%;
+  width: 28%;
+  --turn: -14deg;
+}
+.bees-art[data-bees='projects'] .b1 {
+  left: 50%;
+  top: 50%;
+  width: 36%;
+}
+.bees-art[data-bees='thoughts'] .b1 {
+  left: 62%;
+  top: 58%;
+  width: 30%;
+  --turn: 8deg;
+}
+.bees-art[data-bees='about'] .b1 {
+  left: 50%;
+  top: 50%;
+  width: 36%;
+}
+.bees-art[data-bees='resume'] .b1 {
+  left: 23%;
+  top: 86%;
+  width: 14%;
+  --turn: 38deg;
+}
+.bees-art[data-bees='resume'] .b2 {
+  left: 52%;
+  top: 63%;
+  width: 20%;
+  --turn: 34deg;
+}
+.bees-art[data-bees='resume'] .b3 {
+  left: 81%;
+  top: 29%;
+  width: 28%;
+  --turn: 28deg;
+}
+
+@media (forced-colors: active) {
+  :root[data-site-theme='bees'] .bees-art {
+    display: none;
+  }
+}

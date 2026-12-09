@@ -51,7 +51,23 @@ src/
   styles/page.css       Inner-page shell
 ```
 
+## Site themes (Bauhaus, Bees)
+
+- Two looks share one structure. Bauhaus is the default (no attribute on `<html>`); Bees ("Quiet": ivory, onyx,
+  graphite, gold, Cormorant Garamond titles, small engraved bees) is `<html data-site-theme="bees">`.
+  An inline script in Base.astro's `<head>` rolls one per browser session (`sessionStorage['site-theme']`) before
+  paint, so every page in a session matches; `?theme=bees` or `?theme=bauhaus` forces one for testing. Keep that
+  script text literal (CSP hashing). This is separate from light/dark (`data-theme`).
+- A theme is a token layer plus art: `src/styles/themes/bees.css` overrides `--paper/--ink/--bg/--text/...`, the
+  per-`data-section` surface tokens, the `field-*` view-transition group colors, display type and the badge. Tile
+  fields keep their colors in dark mode. "Don't add new hues" applies per theme: stay inside that theme's palette.
+- Art: `SectionArt.astro` renders the Bauhaus `<svg data-art>` and a sibling `div.bees-art[data-art]`; CSS shows one.
+  Bees are single-color SVGs in `src/assets/bees/` used as CSS `mask-image` (never inline their paths: 85 KB each),
+  so they are only fetched under Bees. `ArtState` and `TransitionNames` handle both; the drag easter egg is Bauhaus-only.
+- The Cormorant Garamond font is declared but not preloaded, so Bauhaus visitors don't download it.
+
 ## Design system (primary colors, Bauhaus / MoMA-poster style)
+
 
 - Palette: paper `#f2ede4`, ink `#141414`, red `#ea4b35`, blue `#1e4fa6`, yellow `#f4c12b`
   (`--paper`, `--ink`, `--red`, `--blue`, `--yellow` in `src/styles/global.css`). Don't add
