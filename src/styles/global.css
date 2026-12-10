@@ -182,6 +182,12 @@
   animation-duration: 0.2s;
   animation-timing-function: ease-out;
 }
+/* Footer theme button: the crossfade lasts as long as the name flip (260ms) so they run in step. */
+.theme-cycling::view-transition-group(root),
+.theme-cycling::view-transition-old(root),
+.theme-cycling::view-transition-new(root) {
+  animation-duration: 0.26s;
+}
 ::view-transition-old(*.tile-detail) {
   animation-duration: 0.2s;
 }

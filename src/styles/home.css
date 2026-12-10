@@ -236,6 +236,7 @@
 
 footer.site-footer.home-footer {
   padding-inline: 28px;
+  border-top: 0;
 }
 
 @media (min-width: 900px) {
