@@ -308,8 +308,8 @@
 @keyframes fabric-tag-swing {
   0% { transform: translateY(-80px) rotate(16deg); }
   28% { transform: rotate(-9deg); }
-  52% { transform: rotate(5deg); }
-  76% { transform: rotate(-2.5deg); }
+  56% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
   100% { transform: none; }
 }
 :root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
@@ -324,16 +324,14 @@
   background: url('../../assets/fabric/tag.svg') 0 0 / 100% 100% no-repeat;
   color: var(--ink);
   font: 700 0.625rem / 1.3 var(--font-label);
-  letter-spacing: 0.015em;
   text-align: center;
   white-space: pre-line;
   pointer-events: none;
   opacity: 0;
   transform-origin: 44.5% 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s;
 }
-:root[data-site-theme='fabric'] .tiles .tile:not(.vt-active):hover .tile-art-clip::after,
-:root[data-site-theme='fabric'] .tiles .tile:not(.vt-active):focus-visible .tile-art-clip::after {
+:root[data-site-theme='fabric'] .tiles .tile:not(.vt-active):is(:hover, :focus-visible) .tile-art-clip::after {
   opacity: 1;
   animation: fabric-tag-swing 1.3s cubic-bezier(0.3, 0.5, 0.4, 1) forwards;
 }
