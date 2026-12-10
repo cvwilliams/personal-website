@@ -10,6 +10,13 @@ interface Props {
 }
 
 const { section, href, title } = Astro.props;
+// The care-label tag the Fabric theme swings down on hover reads its text from here (data-tag).
+const tags: Record<string, string> = {
+  now: 'NEW\nARRIVAL\nN° 1',
+  projects: 'HAND\nMADE\nN° 2',
+  thoughts: 'WOVEN\nIN WOOL\nN° 3',
+  resume: 'CUSTOM\nFIT\nN° 4',
+};
 const titleId = `tile-${section}-title`;
 const bodyId = `tile-${section}-body`;
 ---
@@ -21,7 +28,7 @@ const bodyId = `tile-${section}-body`;
   aria-labelledby={titleId}
   aria-describedby={bodyId}
 >
-  <div class="tile-art-clip">
+  <div class="tile-art-clip" data-tag={tags[section]}>
     <SectionArt section={section} class="tile-art" />
   </div>
   <div class="tile-head">
