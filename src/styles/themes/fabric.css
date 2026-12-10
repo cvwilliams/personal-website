@@ -28,7 +28,7 @@
   --panel: light-dark(#f1e9d9, #1f1a16);
   --shadow-color: light-dark(rgb(40 25 10 / 0.16), rgb(0 0 0 / 0.5));
   --surface-hover: light-dark(#ebe2cf, #26201b);
-  --font-display: var(--font-bitter), Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-rye), Georgia, 'Times New Roman', serif;
   --sett: #0000 0 22px,#16463ee0 22px 32px,#0e101ad9 32px 34px,#16463ee0 34px 40px,#0000 40px 48px,#d6302ae6 48px 52px,#0000 52px 56px,#f0ece1b2 56px 58px,#0000 58px 60px,#f0ece1b2 60px 62px,#0000 62px 66px,#d6302ad9 66px 74px,#e8c85ce6 74px 76px,#0000 76px 82px,#0e101ab2 82px 86px,#0000 86px 92px,#e8c85ce6 92px 94px,#d6302ad9 94px 102px,#0000 102px 106px,#f0ece1b2 106px 108px,#0000 108px 110px,#f0ece1b2 110px 112px,#0000 112px 116px,#d6302ae6 116px 120px,#0000 120px 128px,#16463ee0 128px 134px,#0e101ad9 134px 136px,#16463ee0 136px 146px,#0000 146px 168px;
 }
 
@@ -145,41 +145,49 @@
    texture size as the tile and hero, so the cloth is revealed rather than stretched. */
 :root[data-site-theme='fabric']::view-transition-group(field-now) {
   background:
-    linear-gradient(90deg, rgb(3 35 25 / 0.68), rgb(3 35 25 / 0.62) 56%, #0000 95%) 0 0 / 100% 100%,
     url('../../assets/fabric/paisley.webp') 0 0 / 330px,
     #05382b;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-projects) {
   background:
-    linear-gradient(90deg, rgb(8 16 31 / 0.25), rgb(8 16 31 / 0.2) 56%, #0000 95%) 0 0 / 100% 100%,
     url('../../assets/fabric/denim.webp') 0 0 / 300px,
     #384c74;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-thoughts) {
-  background:
-    linear-gradient(90deg, rgb(12 26 54 / 0.66), rgb(12 26 54 / 0.62) 56%, rgb(12 26 54 / 0.14) 95%) 0 0 / 100% 100%,
-    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.16) 0 1.3px, #0000 1.3px 2px, rgb(255 255 255 / 0.07) 2px 3px, #0000 3px 4px),
-    linear-gradient(90deg, var(--sett)) 0 0 / 168px 168px,
-    linear-gradient(180deg, var(--sett)) 0 0 / 168px 168px,
-    #2a5aa6;
+  background: #2a5aa6;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-resume) {
   background: url('../../assets/fabric/corduroy.webp') 0 0 / 330px #c79a4e;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-about) {
-  background:
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.045) 0 1px, #0000 1px 3px),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, #0000 1px 3px),
-    #d8cbb0;
+  background: #d8cbb0;
 }
 
-/* Type: a sturdy slab for titles; body text stays Libre Franklin. */
+/* Type: Rye, a woodtype western face, for titles; body text stays Libre Franklin. Rye has one weight and is
+   wide and ornate, so no synthetic bold and normal tracking. */
 :root[data-site-theme='fabric'] :is(.tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.05;
+  /* The print fill is clipped to the heading's box, so give descenders (p, g, j, y) room, then take back most of it. */
+  padding-block-end: 0.25em;
+  margin-block-end: -0.1em;
 }
 
+/* Screen-printed titles: the letters are filled with their ink color, then crossed by fine twill threads so
+   the weave shows through, like ink that has soaked into the fabric. The threads are a mid tone, so they
+   read as lighter on dark ink and darker on light ink; they are thin and translucent, so the letters keep
+   well over 4.5:1. */
+:root[data-site-theme='fabric'] :is(.tile:not([data-section='resume']) .tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
+  --cut: rgb(128 118 106 / 0.5);
+  background-image:
+    repeating-linear-gradient(45deg, var(--cut) 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(-45deg, var(--cut) 0 1px, #0000 1px 3px),
+    linear-gradient(currentColor, currentColor);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 /* The name badge becomes a garment label: linen, with a dashed tomato stitch inside. */
 @media (min-width: 900px) {
   :root[data-site-theme='fabric'] .badge {
@@ -269,10 +277,57 @@
 }
 
 @media (forced-colors: active) {
+  :root[data-site-theme='fabric'] :is(.tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
   :root[data-site-theme='fabric'] :is(.tiles .tile, .page .hero) {
     background-image: none;
   }
   :root[data-site-theme='fabric'] :is(.tile-head h2, .tile-body, .hero-text)::before {
     display: none;
+  }
+}
+
+/* Hover: a woven care-label tag (its artwork, with its own cast shadow, is src/assets/fabric/tag.svg) drops from
+   the top edge next to the arrow and swings to rest, showing a short garment-label phrase. Hover and keyboard
+   focus only. It is transform and opacity on one small layer (the empty .tile-art-clip box hosts it, so it is
+   clipped by the rounded tile and sits under the text); the swing pivots on the string. The 72x128 box is the
+   64x120 tag plus room on the right and bottom for the shadow. Keyframes are disabled for reduced motion
+   globally, so those users just see the tag fade in, still. */
+@keyframes fabric-tag-swing {
+  0% { transform: translateY(-80px) rotate(16deg); }
+  28% { transform: rotate(-9deg); }
+  56% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+  100% { transform: none; }
+}
+:root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
+  content: attr(data-tag);
+  position: absolute;
+  top: 0;
+  right: 84px;
+  box-sizing: border-box;
+  width: 72px;
+  height: 128px;
+  padding: 56px 15px 0 7px;
+  background: url('../../assets/fabric/tag.svg') 0 0 / 100% 100% no-repeat;
+  color: var(--ink);
+  font: 700 0.625rem / 1.3 var(--font-label);
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 44.5% 0;
+  transition: opacity 0.2s;
+}
+:root[data-site-theme='fabric'] .tiles .tile:not(.vt-active):is(:hover, :focus-visible) .tile-art-clip::after {
+  opacity: 1;
+  animation: fabric-tag-swing 1.3s cubic-bezier(0.3, 0.5, 0.4, 1) forwards;
+}
+@media (max-width: 899px) {
+  /* Closer to the arrow on stacked tiles so it clears the end of the longest title, Thoughts. */
+  :root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
+    right: 44px;
   }
 }

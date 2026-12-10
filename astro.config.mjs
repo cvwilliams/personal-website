@@ -37,10 +37,10 @@ export default defineConfig({
     },
     {
       // Display face for the Fabric theme only: declared but not preloaded, like Cormorant Garamond.
-      name: 'Bitter',
-      cssVariable: '--font-bitter',
+      name: 'Rye',
+      cssVariable: '--font-rye',
       provider: fontProviders.fontsource(),
-      weights: [700],
+      weights: [400],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],

@@ -18,7 +18,11 @@ const year = new Date().getFullYear();
 ---
 
 <footer class:list={['site-footer', className]}>
-  <small data-theme-egg>© {year} {site.name}</small>
+  <small>© {year} {site.name}</small>
+  <button type="button" class="theme-cycle" data-theme-cycle aria-label="Site theme">
+    <span class="theme-cycle-label" aria-hidden="true">Theme</span>
+    <span class="theme-cycle-name" data-theme-name aria-hidden="true">Bauhaus</span>
+  </button>
   <ul>
     {
       links.map((l) => (
@@ -31,22 +35,60 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* Stays at the bottom of the window on pages that scroll; on short pages it simply sits below the content. */
   .site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px 24px;
-    padding: 32px 24px 48px;
+    gap: 6px 24px;
+    padding: 8px 24px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
     font-family: var(--font-label);
     font-size: 0.75rem;
     color: var(--muted);
   }
   small {
     font-size: inherit;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
+  }
+  /* Theme button: one pill showing the current theme; each click cycles to the next. */
+  .theme-cycle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .theme-cycle-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* A one-line window: the old name drops out the bottom while the new one drops in from the top. */
+  .theme-cycle-name {
+    display: inline-grid;
+    overflow: hidden;
+    min-width: 3.5rem;
+    color: var(--text);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .theme-cycle-name :global(span) {
+    grid-area: 1 / 1;
+  }
+  .theme-cycle:hover {
+    border-color: currentColor;
   }
   ul {
     display: flex;
@@ -65,40 +107,83 @@ const year = new Date().getFullYear();
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* Narrow: the switch sits at the start and the links at the end, with the copyright line centered
+     beneath. */
+  @media (max-width: 719px) {
+    .site-footer {
+      padding: 8px 16px;
+    }
+    small {
+      order: 1;
+      flex-basis: 100%;
+      text-align: center;
+    }
+  }
 </style>
 
 <script>
-  // Easter egg: double-click or double-tap the name and year to cycle through the site themes. Only
-  // lasts for this browser session (sessionStorage); a new session starts on Bauhaus again.
-  const themes = ['bauhaus', 'bees', 'fabric'];
+  // Cycle the site theme: Bauhaus → Bees → Fabric → Bauhaus. The choice lasts for this browser session
+  // (sessionStorage); a new session starts on Bauhaus again.
+  const themes = [
+    { id: 'bauhaus', label: 'Bauhaus' },
+    { id: 'bees', label: 'Bees' },
+    { id: 'fabric', label: 'Fabric' },
+  ];
   const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-cycle]');
+  const nameEl = document.querySelector<HTMLElement>('[data-theme-name]');
+  const index = () => Math.max(0, themes.findIndex((t) => t.id === (root.dataset.siteTheme ?? 'bauhaus')));
 
-  function cycle() {
-    const next = themes[(themes.indexOf(root.dataset.siteTheme ?? 'bauhaus') + 1) % themes.length];
+  const FLIP_MS = 260;
+
+  function label() {
+    const now = themes[index()];
+    const next = themes[(index() + 1) % themes.length];
+    button?.setAttribute('aria-label', `Site theme: ${now.label}. Switch to ${next.label}`);
+    return now.label;
+  }
+
+  // Subtle slot-machine flip: transform and opacity only, skipped for reduced motion.
+  function flip(text: string) {
+    if (!nameEl || nameEl.textContent === text) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nameEl.textContent = text;
+      return;
+    }
+    const out = document.createElement('span');
+    out.textContent = nameEl.textContent;
+    const inn = document.createElement('span');
+    inn.textContent = text;
+    nameEl.replaceChildren(out, inn);
+    const timing = { duration: FLIP_MS, easing: 'cubic-bezier(0.3, 0.7, 0.2, 1)', fill: 'forwards' as FillMode };
+    out.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(100%)', opacity: 0 }], timing);
+    inn.animate([{ transform: 'translateY(-100%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], timing).finished.then(() => {
+      nameEl.textContent = text;
+    });
+  }
+
+  function setTheme(id: string) {
     const apply = () => {
-      if (next === 'bauhaus') delete root.dataset.siteTheme;
-      else root.dataset.siteTheme = next;
+      if (id === 'bauhaus') delete root.dataset.siteTheme;
+      else root.dataset.siteTheme = id;
+      label();
     };
     try {
-      sessionStorage.setItem('site-theme', next);
+      sessionStorage.setItem('site-theme', id);
     } catch {}
+    const text = themes.find((t) => t.id === id)?.label ?? '';
     if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(apply);
+      // Flip and page crossfade start together and both last 260ms (--vt-dur, read in global.css).
+      root.style.setProperty('--vt-dur', `${FLIP_MS}ms`);
+      const transition = document.startViewTransition(apply);
+      transition.ready.then(() => flip(text), () => flip(text));
+      transition.finished.finally(() => root.style.removeProperty('--vt-dur'));
     } else {
       apply();
+      flip(text);
     }
   }
 
-  document.querySelectorAll('[data-theme-egg]').forEach((el) => {
-    let last = 0;
-    el.addEventListener('pointerup', (e) => {
-      if ((e as PointerEvent).button) return;
-      if (e.timeStamp - last < 400) {
-        last = 0;
-        cycle();
-      } else {
-        last = e.timeStamp;
-      }
-    });
-  });
+  if (nameEl) nameEl.textContent = label();
+  button?.addEventListener('click', () => setTheme(themes[(index() + 1) % themes.length].id));
 </script>

@@ -179,7 +179,8 @@
 ::view-transition-group(root),
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.2s;
+  /* The footer theme button sets --vt-dur so the crossfade lasts as long as its name flip. */
+  animation-duration: var(--vt-dur, 0.2s);
   animation-timing-function: ease-out;
 }
 ::view-transition-old(*.tile-detail) {
