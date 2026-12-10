@@ -154,10 +154,7 @@
     #384c74;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-thoughts) {
-  background:
-    linear-gradient(90deg, var(--sett)) 0 0 / 168px 168px,
-    linear-gradient(180deg, var(--sett)) 0 0 / 168px 168px,
-    #2a5aa6;
+  background: #2a5aa6;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-resume) {
   background: url('../../assets/fabric/corduroy.webp') 0 0 / 330px #c79a4e;
