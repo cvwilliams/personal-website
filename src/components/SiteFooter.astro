@@ -188,11 +188,11 @@ const year = new Date().getFullYear();
     } catch {}
     const text = themes.find((t) => t.id === id)?.label ?? '';
     if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Flip and page crossfade start together and both last 260ms (.theme-cycling in global.css).
-      root.classList.add('theme-cycling');
+      // Flip and page crossfade start together and both last 260ms (--vt-dur, read in global.css).
+      root.style.setProperty('--vt-dur', `${FLIP_MS}ms`);
       const transition = document.startViewTransition(apply);
       transition.ready.then(() => flip(text), () => flip(text));
-      transition.finished.finally(() => root.classList.remove('theme-cycling'));
+      transition.finished.finally(() => root.style.removeProperty('--vt-dur'));
     } else {
       apply();
       flip(text);

@@ -189,7 +189,7 @@
    the weave shows through, like ink that has soaked into the fabric. The threads are a mid tone, so they
    read as lighter on dark ink and darker on light ink; they are thin and translucent, so the letters keep
    well over 4.5:1. */
-:root[data-site-theme='fabric'] :is(.tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
+:root[data-site-theme='fabric'] :is(.tile:not([data-section='resume']) .tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
   --cut: rgb(128 118 106 / 0.5);
   background-image:
     repeating-linear-gradient(45deg, var(--cut) 0 1px, #0000 1px 3px),
@@ -197,12 +197,6 @@
     linear-gradient(currentColor, currentColor);
   background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-/* The Resume tile's title carries its own sewn patch (a negative-z layer on the heading), which would paint
-   over a text-clipped background, so it stays solid ink. */
-:root[data-site-theme='fabric'] .tile[data-section='resume'] .tile-head h2 {
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
 }
 /* The name badge becomes a garment label: linen, with a dashed tomato stitch inside. */
 @media (min-width: 900px) {
@@ -312,11 +306,11 @@
    64x120 tag plus room on the right and bottom for the shadow. Keyframes are disabled for reduced motion
    globally, so those users just see the tag fade in, still. */
 @keyframes fabric-tag-swing {
-  0% { transform: perspective(420px) translateY(-80px) rotate(16deg) rotateY(42deg); }
-  28% { transform: perspective(420px) translateY(0) rotate(-9deg) rotateY(-20deg); }
-  52% { transform: perspective(420px) translateY(0) rotate(5deg) rotateY(10deg); }
-  76% { transform: perspective(420px) translateY(0) rotate(-2.5deg) rotateY(-4deg); }
-  100% { transform: perspective(420px) translateY(0) rotate(0deg) rotateY(0deg); }
+  0% { transform: translateY(-80px) rotate(16deg); }
+  28% { transform: rotate(-9deg); }
+  52% { transform: rotate(5deg); }
+  76% { transform: rotate(-2.5deg); }
+  100% { transform: none; }
 }
 :root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
   position: absolute;
@@ -334,22 +328,21 @@
   white-space: pre;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-80px) rotate(16deg);
   transform-origin: 44.5% 0;
   transition: opacity 0.2s ease;
 }
-  :root[data-site-theme='fabric'] .tiles .tile[data-section='now'] .tile-art-clip::after {
-    content: 'NEW\A ARRIVAL\A N° 1';
-  }
-  :root[data-site-theme='fabric'] .tiles .tile[data-section='projects'] .tile-art-clip::after {
-    content: 'HAND\A MADE\A N° 2';
-  }
-  :root[data-site-theme='fabric'] .tiles .tile[data-section='thoughts'] .tile-art-clip::after {
-    content: 'WOVEN\A IN WOOL\A N° 3';
-  }
-  :root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-art-clip::after {
-    content: 'CUSTOM\A FIT\A N° 4';
-  }
+:root[data-site-theme='fabric'] .tiles .tile[data-section='now'] .tile-art-clip::after {
+  content: 'NEW\A ARRIVAL\A N° 1';
+}
+:root[data-site-theme='fabric'] .tiles .tile[data-section='projects'] .tile-art-clip::after {
+  content: 'HAND\A MADE\A N° 2';
+}
+:root[data-site-theme='fabric'] .tiles .tile[data-section='thoughts'] .tile-art-clip::after {
+  content: 'WOVEN\A IN WOOL\A N° 3';
+}
+:root[data-site-theme='fabric'] .tiles .tile[data-section='resume'] .tile-art-clip::after {
+  content: 'CUSTOM\A FIT\A N° 4';
+}
 :root[data-site-theme='fabric'] .tiles .tile:not(.vt-active):hover .tile-art-clip::after,
 :root[data-site-theme='fabric'] .tiles .tile:not(.vt-active):focus-visible .tile-art-clip::after {
   opacity: 1;
@@ -361,10 +354,5 @@
   :root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
     right: 50px;
     scale: 0.9;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
-    transform: none;
   }
 }
