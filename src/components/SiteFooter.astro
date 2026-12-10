@@ -88,12 +88,7 @@ const year = new Date().getFullYear();
     grid-area: 1 / 1;
   }
   .theme-cycle:hover {
-    color: var(--text);
     border-color: currentColor;
-  }
-  .theme-cycle:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 2px;
   }
   ul {
     display: flex;
@@ -113,7 +108,7 @@ const year = new Date().getFullYear();
     text-underline-offset: 3px;
   }
   /* Narrow: the switch sits at the start and the links at the end, with the copyright line centered
-     beneath. On the narrowest phones they no longer fit side by side, so they stack and center. */
+     beneath. */
   @media (max-width: 719px) {
     .site-footer {
       padding: 8px 16px;
@@ -122,16 +117,6 @@ const year = new Date().getFullYear();
       order: 1;
       flex-basis: 100%;
       text-align: center;
-    }
-  }
-  @media (max-width: 559px) {
-    .site-footer {
-      justify-content: center;
-    }
-  }
-  @media (forced-colors: active) {
-    .theme-cycle {
-      border: 2px solid;
     }
   }
 </style>
