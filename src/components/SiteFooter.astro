@@ -55,8 +55,7 @@ const year = new Date().getFullYear();
   small {
     font-size: inherit;
   }
-  /* Theme button: one pill that shows the current theme and cycles to the next on click. The name is set
-     by the script from <html data-site-theme>, which Base.astro's inline script applies before paint. */
+  /* Theme button: one pill showing the current theme; each click cycles to the next. */
   .theme-cycle {
     display: inline-flex;
     align-items: center;
@@ -65,7 +64,7 @@ const year = new Date().getFullYear();
     padding: 0 14px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    background: transparent;
+    background: none;
     color: inherit;
     font: inherit;
     cursor: pointer;
@@ -90,7 +89,7 @@ const year = new Date().getFullYear();
   }
   .theme-cycle:hover {
     color: var(--text);
-    border-color: var(--text);
+    border-color: currentColor;
   }
   .theme-cycle:focus-visible {
     outline: 2px solid var(--text);
