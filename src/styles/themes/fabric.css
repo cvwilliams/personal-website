@@ -329,10 +329,8 @@
   animation: fabric-tag-swing 1.3s cubic-bezier(0.3, 0.5, 0.4, 1) forwards;
 }
 @media (max-width: 899px) {
-  /* A touch smaller on stacked tiles so it clears the end of the longest title, Thoughts. The separate
-     `scale` property composes with the swing's transform. */
+  /* Closer to the arrow on stacked tiles so it clears the end of the longest title, Thoughts. */
   :root[data-site-theme='fabric'] .tiles .tile .tile-art-clip::after {
-    right: 50px;
-    scale: 0.9;
+    right: 44px;
   }
 }
