@@ -2,6 +2,10 @@
 dist/
 .astro/
 
+# test output
+test-results/
+playwright-report/
+
 # dependencies
 node_modules/
 

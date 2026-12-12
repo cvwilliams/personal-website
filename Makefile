@@ -1,10 +1,14 @@
-.PHONY: dev build preview now spanish music-token deploy-setup
+.PHONY: dev build preview visual visual-update now spanish music-token deploy-setup
 
 dev: ; docker compose up dev
 
 build: ; docker compose run --rm builder
 
 preview: ; docker compose run --rm --service-ports preview
+
+visual: ; docker compose run --rm visual
+
+visual-update: ; docker compose run --rm visual sh -c "npm install && npm run build && npm run test:visual:update"
 
 now: ; docker compose run --rm --no-deps dev npm run now
 
