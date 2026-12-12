@@ -186,6 +186,29 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* Text on the cloth: a soft shadow in the section's dark tone lifts body text off busy patterns. The titles are
+   excluded, since their letters are clipped fills and a text shadow would show through them. */
+:root[data-site-theme='fabric']
+  :is(.tile:not([data-section='resume']) .tile-body, [data-section='now'] .hero-text, [data-section='projects'] .hero-text, [data-section='thoughts'] .hero-text) {
+  text-shadow:
+    0 1px 1px rgb(var(--shade) / 0.7),
+    0 0 8px rgb(var(--shade) / 0.55);
+}
+:root[data-site-theme='fabric'] .hero-text h1 {
+  text-shadow: none;
+}
+
+/* Projects: the title is pressed into the denim, like a stamped jeans patch. The fill darkens toward the top
+   (the sunken wall of the letter), a dark line sits along the upper edge and a light one along the lower. The
+   edges are drop shadows on the whole heading, so they follow the clipped letters. */
+:root[data-site-theme='fabric'] :is(.tile[data-section='projects'] .tile-head h2, [data-section='projects'] .hero h1) {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(20 40 70 / 0.18) 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(-45deg, rgb(20 40 70 / 0.18) 0 1px, #0000 1px 3px),
+    linear-gradient(#8ea3bf, #e4ecf5);
+  filter: drop-shadow(0 -1px 0 rgb(5 12 28 / 0.75)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.28));
+}
+
 /* The name badge becomes a garment label: linen, with a dashed tomato stitch inside. */
 @media (min-width: 900px) {
   :root[data-site-theme='fabric'] .badge {
