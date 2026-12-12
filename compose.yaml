@@ -30,6 +30,25 @@ services:
       - "4322:4321"
     command: sh -c "npm install && npm run build && npm run preview -- --host 0.0.0.0"
 
+  # Visual snapshot tests. Pinned to the Playwright image that matches @playwright/test in package.json,
+  # and to amd64 so fonts and rendering are identical to CI's runners. Its own node_modules volume, since
+  # the packages are installed for this image's Node and OS.
+  visual:
+    profiles: [tools]
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    platform: linux/amd64
+    working_dir: /app
+    ipc: host
+    environment:
+      ASTRO_TELEMETRY_DISABLED: 1
+    volumes:
+      - .:/app
+      - node_modules_visual:/app/node_modules
+    env_file:
+      - path: .env
+        required: false
+    command: sh -c "npm install && npm run build && npm run test:visual"
+
   firebase:
     profiles: [tools]
     build:
@@ -43,4 +62,5 @@ services:
 
 volumes:
   node_modules:
+  node_modules_visual:
   firebase_config:

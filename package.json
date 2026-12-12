@@ -12,7 +12,9 @@
     "check:csp": "node scripts/check-csp.mjs",
     "check:weight": "node scripts/check-weight.mjs",
     "astro": "astro",
-    "now": "node scripts/new-now.mjs"
+    "now": "node scripts/new-now.mjs",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -25,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.66.0",
     "typescript": "^6.0.3"
   },
   "engines": {

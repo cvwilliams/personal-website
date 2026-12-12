@@ -54,3 +54,33 @@ jobs:
           configPath: ./lighthouserc.json
           temporaryPublicStorage: true
           uploadArtifacts: true
+
+  visual:
+    name: Visual snapshots
+    needs: check
+    runs-on: ubuntu-latest
+    # The same image and architecture the baselines are made in (compose.yaml, `make visual-update`).
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - run: npm ci
+      - run: npx playwright test
+        env:
+          HOME: /root
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-report
+          # The screenshots folder holds any baselines Playwright wrote because they were missing.
+          path: |
+            playwright-report
+            test-results
+            tests/visual/__screenshots__
+          retention-days: 7

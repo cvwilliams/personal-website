@@ -13,6 +13,14 @@ endpoints, no on-demand rendering**: every page must be prerenderable at build t
   gzipped HTML/JS/CSS and preloaded fonts per page, limits in `scripts/check-weight.mjs`). Run it
   before calling work done; it must pass with no errors.
 - Run npm: `docker compose run --rm dev npm <args>`
+- Visual snapshot tests: `make visual` builds the site and compares Playwright screenshots of the main pages
+  (`tests/visual/site.spec.mjs`, baselines in `tests/visual/__screenshots__/`). A deliberate visual change
+  fails it; review the diff, then `make visual-update` and commit the new baselines. It runs in the
+  Playwright image pinned in `compose.yaml` (amd64, same as CI's `Visual snapshots` job), so never
+  update baselines from a host browser. Keep the `@playwright/test` version, the image tag in
+  `compose.yaml` and the one in `ci.yml` identical. Clock, art shuffle, animations, lazy images and live
+  content (Goodreads, Apple Music, footer year) are pinned or masked in the spec; do the same for any new
+  source of variation.
 - Deploys happen in GitHub Actions (push to `main` → live; pull requests → preview channel).
   Every pull request also runs `ci.yml` (check, build, link, CSP and weight checks, no secrets), then Lighthouse
   on the main pages (`lighthouserc.json`: accessibility ≥ 95, best practices and SEO ≥ 90, or any console error, fail

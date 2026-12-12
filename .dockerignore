@@ -9,3 +9,5 @@ dist
 !.env.example
 .secrets
 *.p8
+test-results
+playwright-report
