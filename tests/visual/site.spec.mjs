@@ -55,13 +55,17 @@ const masks = (page) => [
   page.locator('.site-footer small'), // the year changes
 ];
 
-const shot = (page, name, options = {}) =>
-  expect(page).toHaveScreenshot(`${name}.png`, {
-    mask: masks(page),
-    maskColor: '#8a8a8a',
-    ...(options.fullPage && { stylePath: new URL('./fullpage.css', import.meta.url).pathname }),
-    ...options,
-  });
+// Full-page captures leave the sticky footer where it sits in the viewport, in the middle of the page and
+// over the content, so put it back in the flow first (setting styles from script is allowed by the CSP).
+const shot = async (page, name, options = {}) => {
+  if (options.fullPage) {
+    await page.evaluate(() => {
+      const footer = document.querySelector('.site-footer');
+      if (footer) footer.style.position = 'static';
+    });
+  }
+  await expect(page).toHaveScreenshot(`${name}.png`, { mask: masks(page), maskColor: '#8a8a8a', ...options });
+};
 
 // The homepage: every theme, light and dark, desktop and phone.
 for (const theme of THEMES) {

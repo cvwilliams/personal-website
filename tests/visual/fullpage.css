@@ -1,5 +1,0 @@
-/* Full-page captures resize the viewport to the whole page, which would park the sticky footer in the
-   middle of the screenshot, over the content. Put it back in the flow, at the bottom. */
-.site-footer {
-  position: static !important;
-}
