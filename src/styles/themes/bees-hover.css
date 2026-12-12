@@ -1,6 +1,6 @@
-/* Bees theme, homepage tile hovers: swaying daisies (Thoughts) and a takeoff up the
-   dotted trail, smallest bee first (Resume). Each plays once per hover. Reduced motion (global.css) switches
-   them off. The Projects bees are scripted (scripts/hive-bees.js). Imported by the homepage only, to keep it out of every other page's inlined CSS. */
+/* Bees theme, homepage tile hovers: honey filling the comb (Now) and swaying daisies (Thoughts). Reduced motion
+   (global.css) switches them off. The Projects and Resume bees are scripted (scripts/hive-bees.js, jar-bees.ts). Imported by the
+   homepage only, to keep it out of every other page's inlined CSS. */
 :root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .flower {
   transform-origin: 50% 100%;
   animation: daisy-sway 2.4s ease-in-out;
@@ -11,15 +11,6 @@
 :root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .flower-small {
   animation-delay: 0.3s;
 }
-:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='resume'] .b1 {
-  animation: bee-takeoff-1 2s 0.00s ease-in-out;
-}
-:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='resume'] .b2 {
-  animation: bee-takeoff-2 2s 0.18s ease-in-out;
-}
-:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='resume'] .b3 {
-  animation: bee-takeoff-3 2s 0.36s ease-in-out;
-}
 @keyframes daisy-sway {
   20% {
     transform: rotate(6deg);
@@ -28,93 +19,33 @@
     transform: rotate(-4deg);
   }
 }
-@keyframes bee-takeoff-1 {
-  0% {
-    translate: 0% 0%;
-  }
-  18.33% {
-    translate: 210% -240%;
-  }
-  36.67% {
-    translate: 420% -600%;
-    opacity: 1;
-  }
-  55% {
-    translate: 630% -1090%;
-    opacity: 0;
-  }
-  55.1% {
-    translate: -190% 110%;
-    opacity: 0;
-  }
-  70% {
-    translate: -120% 80%;
-    opacity: 1;
-  }
-  85% {
-    translate: -60% 50%;
-  }
-  100% {
-    translate: 0% 0%;
-  }
+
+/* Now: the cells fill one after another, and all drain together when the pointer leaves. */
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey {
+  opacity: 1;
+  transform: none;
 }
-@keyframes bee-takeoff-2 {
-  0% {
-    translate: 0% 0%;
-  }
-  18.33% {
-    translate: 100% -160%;
-  }
-  36.67% {
-    translate: 200% -360%;
-    opacity: 1;
-  }
-  55% {
-    translate: 300% -600%;
-    opacity: 0;
-  }
-  55.1% {
-    translate: -280% 240%;
-    opacity: 0;
-  }
-  70% {
-    translate: -180% 190%;
-    opacity: 1;
-  }
-  85% {
-    translate: -90% 110%;
-  }
-  100% {
-    translate: 0% 0%;
-  }
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(2) {
+  transition-delay: 0.16s;
 }
-@keyframes bee-takeoff-3 {
-  0% {
-    translate: 0% 0%;
-  }
-  18.33% {
-    translate: 40% -80%;
-  }
-  36.67% {
-    translate: 70% -160%;
-    opacity: 1;
-  }
-  55% {
-    translate: 110% -250%;
-    opacity: 0;
-  }
-  55.1% {
-    translate: -300% 340%;
-    opacity: 0;
-  }
-  70% {
-    translate: -200% 280%;
-    opacity: 1;
-  }
-  85% {
-    translate: -100% 170%;
-  }
-  100% {
-    translate: 0% 0%;
-  }
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(3) {
+  transition-delay: 0.32s;
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(4) {
+  transition-delay: 0.48s;
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(5) {
+  transition-delay: 0.64s;
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(6) {
+  transition-delay: 0.80s;
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(7) {
+  transition-delay: 0.96s;
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(8) {
+  transition-delay: 1.12s;
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(9) {
+  transition-delay: 1.28s;
 }
