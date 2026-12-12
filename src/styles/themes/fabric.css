@@ -94,39 +94,23 @@
    field's own text color, as in global.css; the per-section blocks above are more specific and would win. */
 :root[data-site-theme='fabric'] :is(.tiles .tile, .page .hero) {
   --accent: var(--on-surface);
-  --fade-a: 56%;
-  --fade-b: 95%;
-}
-:root[data-site-theme='fabric'] .page .hero {
-  --fade-a: 76%;
-  --fade-b: 100%;
-}
-@media (max-width: 899px) {
-  /* The heading spans the whole width when stacked, so the shade does too. */
-  :root[data-site-theme='fabric'] .page .hero {
-    --fade-a: 100%;
-  }
 }
 
-/* The cloth: Now, Projects and Thoughts are single photographs, scaled to cover the field, under a left-weighted shade
-   (text sits on the left); the others are repeating textures at a fixed size. */
+/* The cloth: Now, Projects and Thoughts are single photographs, scaled to cover the field; the others are repeating textures at a fixed size. */
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='now'], [data-section='now'] .hero) {
-  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.68), rgb(var(--shade) / 0.62) var(--fade-a), #0000 var(--fade-b));
-  background-image: var(--shade-layer), url('../../assets/fabric/paisley.webp');
-  background-size: 100% 100%, cover;
-  background-position: 0 0, center;
+  background-image: url('../../assets/fabric/paisley.webp');
+  background-size: cover;
+  background-position: center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='projects'], [data-section='projects'] .hero) {
-  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.58), rgb(var(--shade) / 0.52) var(--fade-a), #0000 var(--fade-b));
-  background-image: var(--shade-layer), url('../../assets/fabric/denim.webp');
-  background-size: 100% 100%, cover;
-  background-position: 0 0, center;
+  background-image: url('../../assets/fabric/denim.webp');
+  background-size: cover;
+  background-position: center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='thoughts'], [data-section='thoughts'] .hero) {
-  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.62), rgb(var(--shade) / 0.56) var(--fade-a), #0000 var(--fade-b));
-  background-image: var(--shade-layer), url('../../assets/fabric/tartan.webp');
-  background-size: 100% 100%, cover;
-  background-position: 0 0, center;
+  background-image: url('../../assets/fabric/tartan.webp');
+  background-size: cover;
+  background-position: center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='resume'], [data-section='resume'] .hero) {
   background-image: url('../../assets/fabric/corduroy.webp');
@@ -191,22 +175,28 @@
 :root[data-site-theme='fabric']
   :is(.tile:not([data-section='resume']) .tile-body, [data-section='now'] .hero-text, [data-section='projects'] .hero-text, [data-section='thoughts'] .hero-text) {
   text-shadow:
-    0 1px 1px rgb(var(--shade) / 0.7),
-    0 0 8px rgb(var(--shade) / 0.55);
+    0 1px 2px rgb(var(--shade) / 0.85),
+    0 0 10px rgb(var(--shade) / 0.65);
 }
 :root[data-site-theme='fabric'] .hero-text h1 {
   text-shadow: none;
 }
 
-/* Projects: the title is pressed into the denim, like a stamped jeans patch. The fill darkens toward the top
-   (the sunken wall of the letter), a dark line sits along the upper edge and a light one along the lower. The
-   edges are drop shadows on the whole heading, so they follow the clipped letters. */
+/* Now and Thoughts: titles are clipped fills, so a text shadow would show through them; a drop shadow on the whole
+   heading follows the letters instead and keeps them readable on the bright cloth. */
+:root[data-site-theme='fabric'] :is(.tile[data-section='now'] .tile-head h2, .tile[data-section='thoughts'] .tile-head h2, [data-section='now'] .hero h1, [data-section='thoughts'] .hero h1) {
+  filter: drop-shadow(0 1px 2px rgb(var(--shade) / 0.85)) drop-shadow(0 0 6px rgb(var(--shade) / 0.5));
+}
+
+/* Projects: the title is pressed into the denim, like a stamped jeans patch. The fill is deep indigo, darker toward
+   the top (the sunken wall of the letter), with a dark line along the upper edge and a light one along the lower.
+   The edges are drop shadows on the whole heading, so they follow the clipped letters. */
 :root[data-site-theme='fabric'] :is(.tile[data-section='projects'] .tile-head h2, [data-section='projects'] .hero h1) {
   background-image:
-    repeating-linear-gradient(45deg, rgb(20 40 70 / 0.18) 0 1px, #0000 1px 3px),
-    repeating-linear-gradient(-45deg, rgb(20 40 70 / 0.18) 0 1px, #0000 1px 3px),
-    linear-gradient(#8ea3bf, #e4ecf5);
-  filter: drop-shadow(0 -1px 0 rgb(5 12 28 / 0.75)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.28));
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.07) 0 1px, #0000 1px 3px),
+    linear-gradient(#070e1c, #20375a);
+  filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.55)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.4));
 }
 
 /* The name badge becomes a garment label: linen, with a dashed tomato stitch inside. */
