@@ -47,8 +47,8 @@ export default defineConfig({
     },
     {
       // Display face for the Now title in the Fabric theme only: declared but not preloaded.
-      name: 'Great Vibes',
-      cssVariable: '--font-great-vibes',
+      name: 'Pinyon Script',
+      cssVariable: '--font-pinyon-script',
       provider: fontProviders.fontsource(),
       weights: [400],
       styles: ['normal'],
