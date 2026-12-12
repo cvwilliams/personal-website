@@ -2,6 +2,7 @@
 import type { Section } from '../data/site';
 import SectionArt from './SectionArt.astro';
 import Arrow from './Arrow.astro';
+import BeeSky from './BeeSky.astro';
 
 interface Props {
   section: Section;
@@ -31,6 +32,7 @@ const bodyId = `tile-${section}-body`;
   <div class="tile-art-clip" data-tag={tags[section]}>
     <SectionArt section={section} class="tile-art" />
   </div>
+  {section === 'now' && <BeeSky />}
   <div class="tile-head">
     <h2 id={titleId}>{title}</h2>
     <Arrow class="tile-arrow" />

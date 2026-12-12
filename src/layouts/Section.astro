@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import SectionArt from '../components/SectionArt.astro';
 import Arrow from '../components/Arrow.astro';
+import BeeSky from '../components/BeeSky.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/page.css';
@@ -80,6 +81,7 @@ const isSectionIndex = sections.some((s) => s.id === section && s.href === path)
             <slot name="hero" />
           </div>
           <SectionArt section={section} class="hero-art" />
+          {section === 'now' && <BeeSky />}
         </header>
 
         <slot />

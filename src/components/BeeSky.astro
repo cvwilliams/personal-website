@@ -1,0 +1,13 @@
+---
+// Bees theme, Now tile and hero: one to three small bees flying random routes behind the text. Each bee keeps
+// one horizontal direction for its whole flight (left or right, free to climb or dive), so it never turns
+// around, and its flight ends the first time it leaves the box. Routes are planned up front as samples every
+// STEP ms, so a new one can be rejected if it would ever come too close to a bee already flying. Without
+// JavaScript, or with reduced motion, the still bee in SectionArt shows instead.
+// The script is a separate file so it's minified and cached (assetsInlineLimit: 0 keeps it external).
+---
+
+<div class="bee-sky" aria-hidden="true"></div>
+<script>
+  import '../scripts/bee-sky';
+</script>

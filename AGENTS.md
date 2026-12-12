@@ -103,6 +103,9 @@ src/
   exposes `window.siteArt.saveDrag()` for the homepage drag script.
 - Homepage tiles fill the grid in source order: Now (top-left), Projects, Thoughts, Resume
   (bottom-right). The name badge shows a live New York clock.
+- Bees theme, Now tile and hero: `BeeSky.astro` flies 1–3 small bees on random routes in the bottom-right
+  corner (one horizontal direction per bee, never colliding). Reduced motion shows the still bee in the art instead.
+- Bees theme tile hovers (Thoughts, Resume) are CSS only, in `styles/themes/bees-hover.css`.
 - Each browser session reshuffles every tile's art colors (only among colors that composition
   already uses) and nudges/tilts/scales it via `--art-x/-y/-r/-s`. The inline script in Base.astro
   stores this per section in `sessionStorage['art-state']` (with any dragged shape offsets) and

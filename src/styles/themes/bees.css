@@ -307,8 +307,38 @@
   --turn: 28deg;
 }
 
+/* Now: the flying bees (components/BeeSky.astro) stay in the bottom-right corner of the tile or hero, over
+   the honeycomb and behind the text. While they fly, the still bee in the art steps aside. */
+.bee-sky {
+  --bee: var(--on-surface);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(46%, 340px);
+  height: min(64%, 250px);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius) 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(farthest-side at 100% 100%, #000 75%, transparent);
+  mask-image: radial-gradient(farthest-side at 100% 100%, #000 75%, transparent);
+}
+.sky-bee {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1406 / 1367;
+}
+.sky-bee :is(.bee, .bee-sil) {
+  inset: 0;
+  transform: none;
+}
+.bees-flying .bees-art[data-bees='now'] :is(.bee, .bee-sil) {
+  display: none;
+}
+
 @media (forced-colors: active) {
-  :root[data-site-theme='bees'] .bees-art {
+  :root[data-site-theme='bees'] .bees-art,
+  .bee-sky {
     display: none;
   }
 }
