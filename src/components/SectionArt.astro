@@ -25,26 +25,84 @@ const comb = [
   [cellW, cell * 3],
 ];
 const hasComb = section === 'now';
-const hasSeal = section === 'projects' || section === 'about';
-// Thoughts: the waggle dance, a bee's figure-eight for telling the hive where the flowers are (a tilted
-// lemniscate), then a dotted line on to the daisies.
-const waggle =
-  Array.from({ length: 73 }, (_, k) => {
-    const t = (k / 72) * 2 * Math.PI;
-    const d = 1 + Math.sin(t) ** 2;
-    const x = (52 * Math.cos(t)) / d;
-    const y = (39 * Math.sin(t) * Math.cos(t)) / d;
-    const a = (-28 * Math.PI) / 180;
-    return `${k ? 'L' : 'M'}${(58 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(18 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
-  }).join('') + 'ZM90 29C110 35 123 43 130 54';
+const hasSeal = section === 'about';
+// Projects: an apiary, two hives of three boxes each, seen at a three-quarter angle like an engraving: lit
+// fronts and lids are solid, the receding sides are shaded with hatching. Finger joints, hand holds, grain
+// and entrances are holes in one even-odd path, so the field shows through the gold. A seeded wobble keeps
+// it from looking ruled, and draws the same hives on the tile and the hero.
+let seed = 11;
+const jit = (v: number) => (((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1) * v;
+// Paths are in half units (the group is scaled by 0.5) with relative segments, to keep the markup small.
+const n = (v: number) => Math.round(v * 2);
+const poly = (pts: number[][]) => {
+  const q = pts.map((p) => p.map(n));
+  return `M${q[0]}l${q.slice(1).map(([x, y], i) => [x - q[i][0], y - q[i][1]])}z`;
+};
+const quad = (...pts: number[][]) => poly(pts.map(([x, y]) => [x + jit(0.2), y + jit(0.2)]));
+const slab = (x: number, y: number, w: number, h: number) => quad([x, y], [x + w, y], [x + w, y + h], [x, y + h]);
+const W = 46; // front face width
+const [DX, DY] = [15, -7]; // how far the side face recedes
+// A strip of hatching across a side face, k units down from its top.
+const hatch = (x: number, y: number, k: number) =>
+  quad([x + W + 1, y + k], [x + W + DX, y + k + DY], [x + W + DX, y + k + DY + 1.5], [x + W + 1, y + k + 1.5]);
+const box = (x: number, y: number, h: number) =>
+  slab(x, y, W, h) +
+  // Hand hold: a shallow recess, wider at the bottom.
+  quad([x + 17, y + 5], [x + 29, y + 5], [x + 31, y + 8.5], [x + 15, y + 8.5]) +
+  // Finger joints at both corners.
+  Array.from({ length: Math.floor((h - 4) / 6) }, (_, k) => slab(x + 1, y + 3 + k * 6, 3.5, 2.5) + slab(x + W - 4.5, y + 6 + k * 6, 3.5, 2.5)).join('') +
+  // Grain: long, fine, and never quite level.
+  [0.5, 0.67, 0.84].map((f) => {
+    const from = x + 7 + jit(2) + 2;
+    const len = 20 + jit(8);
+    return quad([from, y + h * f], [from + len / 2, y + h * f - 0.5], [from + len, y + h * f + jit(0.5)], [from + len / 2, y + h * f + 0.4]);
+  }).join('') +
+  Array.from({ length: Math.floor(h / 3.4) }, (_, k) => hatch(x, y, 1 + k * 3.4)).join('');
+// A telescoping lid: its top, the front lip and the shaded side lip.
+const lid = (x: number, y: number) =>
+  quad([x - 3, y], [x + W + 3, y], [x + W + 3 + DX, y + DY], [x - 3 + DX, y + DY]) +
+  slab(x - 3, y + 1.2, W + 6, 5) +
+  quad([x + W + 4.2, y + 1], [x + W + 3 + DX, y + DY + 1.5], [x + W + 3 + DX, y + DY + 6], [x + W + 4.2, y + 6]);
+// Bottom board: the entrance slot under the first box, and a landing board in front of it.
+const base = (x: number) =>
+  slab(x - 1, 164, W + 2, 5) +
+  slab(x + 9, 165.5, W - 18, 2) +
+  quad([x + 6, 169.8], [x + W - 6, 169.8], [x + W - 3, 173], [x + 3, 173]) +
+  hatch(x, 164, 0) +
+  hatch(x, 164, 3);
+const block = (x: number) => slab(x, 174, 15, 9) + slab(x + 2.5, 176, 4, 4.5) + slab(x + 8.5, 176, 4, 4.5);
+const hives =
+  // Left: two deep boxes and a shallow one, on cinder blocks, with a brick holding the lid down.
+  box(32, 132, 31) +
+  box(32, 99.5, 31) +
+  box(32, 77, 21) +
+  lid(32, 70) +
+  quad([44, 68], [58, 68], [62, 65], [48, 65]) +
+  base(32) +
+  block(33) +
+  block(62) +
+  // Right: one deep box and two shallow supers, on a timber stand.
+  box(106, 132, 31) +
+  box(106, 109.5, 21) +
+  box(106, 87, 21) +
+  lid(106, 80) +
+  base(106) +
+  slab(103, 174, W + 7, 3.5) +
+  slab(106, 178, 4.5, 6) +
+  slab(146, 178, 4.5, 6) +
+  quad([157, 173], [167, 168.5], [167, 171.5], [157, 176]);
+// Grass around the feet (its own path: overlapping blades must not cut holes).
+const tuft = (x: number) =>
+  [-4, -1.5, 0.5, 3].map((dx) => quad([x + dx - 0.6, 185], [x + dx * 1.8 + jit(2), 176 + jit(4)], [x + dx + 0.6, 185])).join('');
+const grass = [27, 55, 98, 130, 172].map(tuft).join('');
+const isApiary = section === 'projects';
 const trails: Partial<Record<Section, string>> = {
-  thoughts: waggle,
   resume: 'M14 188Q96 158 178 34',
 };
 const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
   now: ['profile'],
-  projects: ['dorsal'],
-  thoughts: ['dorsal'],
+  projects: ['profile', 'profile', 'profile'],
+  thoughts: [],
   about: ['dorsal'],
   resume: ['dorsal', 'dorsal', 'dorsal'],
 };
@@ -141,8 +199,20 @@ const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
           <polygon points={hexAt(100, 100, 70)} />
           {Array.from({ length: 6 }, (_, k) => {
             const a = (Math.PI / 3) * k - Math.PI / 2;
-            return <circle cx={(100 + 92 * Math.cos(a)).toFixed(1)} cy={(100 + 92 * Math.sin(a)).toFixed(1)} r="2.2" class="jewel" />;
+            return <circle cx={(100 + 92 * Math.cos(a)).toFixed(1)} cy={(100 + 92 * Math.sin(a)).toFixed(1)} r="2.2" class="foil" />;
           })}
+        </>
+      )
+    }
+    {
+      isApiary && (
+        <>
+          {/* Solid in the field color, so bees flying behind a hive don't show through its gaps. */}
+          <path class="hive-back" d="M29 70L44 63H96V69L93 70V156L78 170H32V76H29ZM103 80L118 73H170V79L167 80V156L152 170H106V86H103Z" />
+          <g class="foil" transform="scale(.5)">
+            <path d={hives} fill-rule="evenodd" />
+            <path d={grass} />
+          </g>
         </>
       )
     }

@@ -148,11 +148,6 @@
 .bees-art:is([data-bees='projects'], [data-bees='resume']) {
   --bee: var(--gold);
 }
-/* Thoughts: an ivory bee and flight path on the green. */
-.bees-art[data-bees='thoughts'] {
-  --bee: var(--paper);
-  --gilt: var(--paper);
-}
 .bees-art[data-bees='about'] {
   --bee: light-dark(#6b541c, var(--gold));
   --gilt: light-dark(#8a6f33, var(--gold));
@@ -181,7 +176,7 @@
 .bees-deco .heavy {
   stroke-width: 1.6;
 }
-.bees-deco .jewel {
+.bees-deco .foil {
   fill: var(--gilt);
   stroke: none;
 }
@@ -206,25 +201,25 @@
   background-color: var(--gold);
 }
 .flower-large {
-  left: 57.7%;
-  top: 27.7%;
-  width: 42.7%;
+  left: 49%;
+  top: 11%;
+  width: 51%;
   aspect-ratio: 830 / 1660;
   -webkit-mask-image: url('../../assets/bees/daisy-large.svg');
   mask-image: url('../../assets/bees/daisy-large.svg');
 }
 .flower-medium {
-  left: 12.3%;
-  top: 37%;
-  width: 37.3%;
+  left: -5%;
+  top: 22%;
+  width: 45%;
   aspect-ratio: 821 / 1656;
   -webkit-mask-image: url('../../assets/bees/daisy-medium.svg');
   mask-image: url('../../assets/bees/daisy-medium.svg');
 }
 .flower-small {
-  left: 34.3%;
-  top: 50.3%;
-  width: 39.3%;
+  left: 21%;
+  top: 38%;
+  width: 47%;
   aspect-ratio: 643 / 1020;
   -webkit-mask-image: url('../../assets/bees/daisy-small.svg');
   mask-image: url('../../assets/bees/daisy-small.svg');
@@ -257,7 +252,7 @@
 }
 /* On dark and green fields the plain linework would read as a photo negative, so those bees are drawn as gold foil:
    a solid body with the engraving cut out of it. Light fields keep the dark linework. */
-.bees-art:is([data-bees='projects'], [data-bees='thoughts'], [data-bees='resume'], [data-bees='about']) .bee-dorsal {
+.bees-art:is([data-bees='resume'], [data-bees='about']) .bee-dorsal {
   -webkit-mask-image: url('../../assets/bees/bee-dorsal-foil.svg');
   mask-image: url('../../assets/bees/bee-dorsal-foil.svg');
 }
@@ -272,16 +267,44 @@
   width: 28%;
   --turn: -14deg;
 }
-.bees-art[data-bees='projects'] .b1 {
-  left: 50%;
-  top: 50%;
-  width: 36%;
+/* Hives stand level: no session nudge or tilt. */
+.bees-art[data-bees='projects'] {
+  --art-x: 0px !important;
+  --art-y: 0px !important;
+  --art-r: 0deg !important;
+  --art-s: 1 !important;
 }
-.bees-art[data-bees='thoughts'] .b1 {
+/* Bees at the hives: dark linework on an ivory body. They sit behind the boxes and stay out of sight until the
+   tile is hovered, when they fly in (bees-hover.css). */
+[data-bees='projects'] :is(.bee, .bee-sil) {
+  z-index: -1;
+  opacity: 0;
+}
+[data-bees='projects'] {
+  --bee: var(--ink);
+}
+[data-bees='projects'] .bee-sil {
+  background: var(--paper);
+}
+.bees-deco .hive-back {
+  fill: var(--surface);
+  stroke: none;
+  transition: fill 0.3s;
+}
+[data-bees='projects'] .b1 {
   left: 29%;
-  top: 9%;
-  width: 37.3%;
-  --turn: 36deg;
+  top: 57%;
+  width: 3.5%;
+}
+[data-bees='projects'] .b2 {
+  left: 64%;
+  top: 62%;
+  width: 3%;
+}
+[data-bees='projects'] .b3 {
+  left: 68%;
+  top: 52%;
+  width: 3%;
 }
 .bees-art[data-bees='about'] .b1 {
   left: 50%;

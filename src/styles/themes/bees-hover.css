@@ -1,8 +1,8 @@
-/* Bees theme, homepage tile hovers: the waggle dance with swaying daisies (Thoughts) and a takeoff up the
+/* Bees theme, homepage tile hovers: bees flying home behind the hives (Projects), swaying daisies (Thoughts) and a takeoff up the
    dotted trail, smallest bee first (Resume). Each plays once per hover. Reduced motion (global.css) switches
    them off. Imported by the homepage only, to keep it out of every other page's inlined CSS. */
-:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='thoughts'] :is(.bee, .bee-sil) {
-  animation: bee-waggle 3.2s linear;
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .hive-back {
+  fill: var(--surface-hover);
 }
 :root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .flower {
   transform-origin: 50% 100%;
@@ -29,74 +29,6 @@
   }
   45% {
     transform: rotate(-4deg);
-  }
-  70% {
-    transform: rotate(2deg);
-  }
-}
-@keyframes bee-waggle {
-  0% {
-    transform: translate(-50%, -50%) rotate(36deg);
-  }
-  5% {
-    transform: translate(-36%, -47%) rotate(104deg);
-  }
-  10% {
-    transform: translate(-21%, -48%) rotate(74deg);
-  }
-  15% {
-    transform: translate(-4%, -55%) rotate(63deg);
-  }
-  20% {
-    transform: translate(10%, -73%) rotate(31deg);
-  }
-  25% {
-    transform: translate(12%, -96%) rotate(-28deg);
-  }
-  30% {
-    transform: translate(-3%, -108%) rotate(-87deg);
-  }
-  35% {
-    transform: translate(-22%, -101%) rotate(-119deg);
-  }
-  40% {
-    transform: translate(-35%, -85%) rotate(-148deg);
-  }
-  45% {
-    transform: translate(-44%, -68%) rotate(-142deg);
-  }
-  50% {
-    transform: translate(-50%, -50%) rotate(-164deg);
-  }
-  55% {
-    transform: translate(-56%, -32%) rotate(-142deg);
-  }
-  60% {
-    transform: translate(-65%, -15%) rotate(-148deg);
-  }
-  65% {
-    transform: translate(-78%, 1%) rotate(-119deg);
-  }
-  70% {
-    transform: translate(-97%, 8%) rotate(-87deg);
-  }
-  75% {
-    transform: translate(-112%, -4%) rotate(-28deg);
-  }
-  80% {
-    transform: translate(-110%, -27%) rotate(31deg);
-  }
-  85% {
-    transform: translate(-96%, -45%) rotate(63deg);
-  }
-  90% {
-    transform: translate(-79%, -52%) rotate(74deg);
-  }
-  95% {
-    transform: translate(-64%, -53%) rotate(104deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(36deg);
   }
 }
 @keyframes bee-takeoff-1 {
@@ -199,5 +131,69 @@
   100% {
     transform: translate(-50%, -50%) rotate(28deg);
     opacity: 1;
+  }
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='projects'] .b1 {
+  animation: bee-home-1 1.8s 0.00s ease-in-out;
+}
+@keyframes bee-home-1 {
+  0% {
+    translate: 1029% -657%;
+    opacity: 0;
+  }
+  35% {
+    translate: 571% -743%;
+    opacity: 1;
+  }
+  70% {
+    translate: 286% -314%;
+    opacity: 1;
+  }
+  100% {
+    translate: 0% 0%;
+    opacity: 0;
+  }
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='projects'] .b2 {
+  scale: -1 1;
+  animation: bee-home-2 1.8s 0.25s ease-in-out;
+}
+@keyframes bee-home-2 {
+  0% {
+    translate: -1033% -1267%;
+    opacity: 0;
+  }
+  35% {
+    translate: -733% -800%;
+    opacity: 1;
+  }
+  70% {
+    translate: -233% -767%;
+    opacity: 1;
+  }
+  100% {
+    translate: 0% 0%;
+    opacity: 0;
+  }
+}
+:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='projects'] .b3 {
+  animation: bee-home-3 1.8s 0.50s ease-in-out;
+}
+@keyframes bee-home-3 {
+  0% {
+    translate: 867% -333%;
+    opacity: 0;
+  }
+  35% {
+    translate: 567% -567%;
+    opacity: 1;
+  }
+  70% {
+    translate: 233% -133%;
+    opacity: 1;
+  }
+  100% {
+    translate: 0% 0%;
+    opacity: 0;
   }
 }
