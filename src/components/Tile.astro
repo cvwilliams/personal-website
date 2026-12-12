@@ -3,6 +3,7 @@ import type { Section } from '../data/site';
 import SectionArt from './SectionArt.astro';
 import Arrow from './Arrow.astro';
 import BeeSky from './BeeSky.astro';
+import hiveBees from '../scripts/hive-bees.js?url';
 
 interface Props {
   section: Section;
@@ -26,6 +27,7 @@ const bodyId = `tile-${section}-body`;
   class="tile grain"
   href={href}
   data-section={section}
+  data-hive={section === 'projects' ? hiveBees : undefined}
   aria-labelledby={titleId}
   aria-describedby={bodyId}
 >

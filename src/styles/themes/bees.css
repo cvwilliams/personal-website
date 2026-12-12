@@ -267,15 +267,16 @@
   width: 28%;
   --turn: -14deg;
 }
-/* Hives stand level: no session nudge or tilt. */
+/* Hives stand level: no session nudge, and no tilt on hover either. */
 .bees-art[data-bees='projects'] {
   --art-x: 0px !important;
   --art-y: 0px !important;
   --art-r: 0deg !important;
+  --hover-r: 0deg !important;
   --art-s: 1 !important;
 }
 /* Bees at the hives: dark linework on an ivory body. They sit behind the boxes and stay out of sight until the
-   tile is hovered, when they fly in (bees-hover.css). */
+   tile is hovered, when scripts/hive-bees.js places them and flies them in. */
 [data-bees='projects'] :is(.bee, .bee-sil) {
   z-index: -1;
   opacity: 0;
@@ -286,25 +287,21 @@
 [data-bees='projects'] .bee-sil {
   background: var(--paper);
 }
-.bees-deco .hive-back {
-  fill: var(--surface);
-  stroke: none;
-  transition: fill 0.3s;
+/* Two hives engraved in ivory, traced from a photograph, on a soft shadow. */
+.hives {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  width: 90%;
+  aspect-ratio: 832 / 734;
+  background: url('../../assets/bees/hives.svg') center / contain no-repeat;
 }
-[data-bees='projects'] .b1 {
-  left: 29%;
-  top: 57%;
-  width: 3.5%;
-}
-[data-bees='projects'] .b2 {
-  left: 64%;
-  top: 62%;
-  width: 3%;
-}
-[data-bees='projects'] .b3 {
-  left: 68%;
-  top: 52%;
-  width: 3%;
+.hives::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 93% -9% -5%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
 }
 .bees-art[data-bees='about'] .b1 {
   left: 50%;
