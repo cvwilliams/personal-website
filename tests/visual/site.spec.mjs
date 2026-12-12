@@ -56,7 +56,12 @@ const masks = (page) => [
 ];
 
 const shot = (page, name, options = {}) =>
-  expect(page).toHaveScreenshot(`${name}.png`, { mask: masks(page), ...options });
+  expect(page).toHaveScreenshot(`${name}.png`, {
+    mask: masks(page),
+    maskColor: '#8a8a8a',
+    ...(options.fullPage && { stylePath: new URL('./fullpage.css', import.meta.url).pathname }),
+    ...options,
+  });
 
 // The homepage: every theme, light and dark, desktop and phone.
 for (const theme of THEMES) {
