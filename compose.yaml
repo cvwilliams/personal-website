@@ -39,14 +39,13 @@ services:
     platform: linux/amd64
     working_dir: /app
     ipc: host
+    # No env_file on purpose: CI has no Apple Music credentials, so the Now page builds without Heavy rotation
+    # there. Loading .env here would make local pages taller than CI's and every snapshot of them differ.
     environment:
       ASTRO_TELEMETRY_DISABLED: 1
     volumes:
       - .:/app
       - node_modules_visual:/app/node_modules
-    env_file:
-      - path: .env
-        required: false
     command: sh -c "npm install && npm run build && npm run test:visual"
 
   firebase:
