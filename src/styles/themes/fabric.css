@@ -1,5 +1,5 @@
-/* Fabric theme: cloth instead of cut paper. Each section is a different fabric: emerald paisley silk (Now),
-   indigo denim (Projects), tartan wool (Thoughts) and floral corduroy with sewn linen patches (Resume).
+/* Fabric theme: cloth instead of cut paper. Each section is a different fabric: green paisley silk (Now),
+   washed denim (Projects), tartan wool (Thoughts) and floral corduroy with sewn linen patches (Resume).
    It only restyles tokens, type and fields: layout, transitions and structure are shared with Bauhaus.
    Applied when <html data-site-theme="fabric"> (set before paint by the inline script in Base.astro).
    The textures are CSS backgrounds, so they are only fetched when this theme is showing. */
@@ -48,8 +48,8 @@
 /* Fields keep their colors in dark mode; only the page around them changes. --shade is the rgb of the
    darkening laid over the left of the cloth so the text on it stays readable. */
 :root[data-site-theme='fabric'] [data-section='now'] {
-  --surface: #05382b;
-  --surface-hover: #0a4636;
+  --surface: #394a3a;
+  --surface-hover: #41543f;
   --on-surface: var(--paper);
   --on-surface-muted: #e2d8be;
   --accent: light-dark(#0f5a45, #7fcba6);
@@ -57,8 +57,8 @@
   --shade: 3 35 25;
 }
 :root[data-site-theme='fabric'] [data-section='projects'] {
-  --surface: #384c74;
-  --surface-hover: #41567f;
+  --surface: #476681;
+  --surface-hover: #4e6e8a;
   --on-surface: var(--paper);
   --on-surface-muted: #ddd5c0;
   --accent: light-dark(#2f4670, #a9bee6);
@@ -109,16 +109,19 @@
   }
 }
 
-/* The cloth: a fixed-size texture tile under a left-weighted shade (text sits on the left). */
+/* The cloth: Now and Projects are single photographs, scaled to cover the field, under a left-weighted shade
+   (text sits on the left); the others are repeating textures at a fixed size. */
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='now'], [data-section='now'] .hero) {
   --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.68), rgb(var(--shade) / 0.62) var(--fade-a), #0000 var(--fade-b));
   background-image: var(--shade-layer), url('../../assets/fabric/paisley.webp');
-  background-size: 100% 100%, 330px;
+  background-size: 100% 100%, cover;
+  background-position: 0 0, center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='projects'], [data-section='projects'] .hero) {
-  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.25), rgb(var(--shade) / 0.2) var(--fade-a), #0000 var(--fade-b));
+  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.58), rgb(var(--shade) / 0.52) var(--fade-a), #0000 var(--fade-b));
   background-image: var(--shade-layer), url('../../assets/fabric/denim.webp');
-  background-size: 100% 100%, 300px;
+  background-size: 100% 100%, cover;
+  background-position: 0 0, center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='thoughts'], [data-section='thoughts'] .hero) {
   --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.66), rgb(var(--shade) / 0.62) var(--fade-a), rgb(var(--shade) / 0.14) var(--fade-b));
@@ -141,17 +144,17 @@
     repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, #0000 1px 3px);
 }
 
-/* The morph from tile to hero paints one block in the section's cloth (see global.css), at the same fixed
-   texture size as the tile and hero, so the cloth is revealed rather than stretched. */
+/* The morph from tile to hero paints one block in the section's cloth (see global.css). Repeating textures
+   keep the tile's fixed size so the cloth is revealed rather than stretched; the photographs cover the block. */
 :root[data-site-theme='fabric']::view-transition-group(field-now) {
   background:
-    url('../../assets/fabric/paisley.webp') 0 0 / 330px,
-    #05382b;
+    url('../../assets/fabric/paisley.webp') center / cover,
+    #394a3a;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-projects) {
   background:
-    url('../../assets/fabric/denim.webp') 0 0 / 300px,
-    #384c74;
+    url('../../assets/fabric/denim.webp') center / cover,
+    #476681;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-thoughts) {
   background: #2a5aa6;
