@@ -109,7 +109,7 @@ src/
 - Bees theme tile hovers: Now (honey filling the comb) and Thoughts are CSS only, in `styles/themes/bees-hover.css`. Projects' six
   bees fly a new random route on each hover (`scripts/hive-bees.js`, added by `bee-sky.ts` on the first hover). Resume's four white bees fly figure-8s
   over the honey jars and scatter on hover (`scripts/jar-bees.ts`). `scripts/bees-theme.ts` imports these scripts
-  only under the Bees theme.
+  only under the Bees theme. Hovering Thoughts also sends pollen up from the daisies (`scripts/pollen.ts`).
 - Each browser session reshuffles every tile's art colors (only among colors that composition
   already uses) and nudges/tilts/scales it via `--art-x/-y/-r/-s`. The inline script in Base.astro
   stores this per section in `sessionStorage['art-state']` (with any dragged shape offsets) and
