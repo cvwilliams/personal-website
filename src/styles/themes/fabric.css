@@ -182,10 +182,42 @@
   text-shadow: none;
 }
 
-/* Now and Thoughts: titles are clipped fills, so a text shadow would show through them; a drop shadow on the whole
-   heading follows the letters instead and keeps them readable on the bright cloth. */
-:root[data-site-theme='fabric'] :is(.tile[data-section='now'] .tile-head h2, .tile[data-section='thoughts'] .tile-head h2, [data-section='now'] .hero h1, [data-section='thoughts'] .hero h1) {
-  filter: drop-shadow(0 1px 2px rgb(var(--shade) / 0.85)) drop-shadow(0 0 6px rgb(var(--shade) / 0.5));
+/* Now: gold foil. The letters are stamped in metallic leaf, picking up the gold threads in the paisley: a
+   champagne-to-antique-gold gradient with a darker band through the middle (the foil catching light), a bright
+   edge above, a dark edge below and a soft cast shadow. The edges are drop shadows on the whole heading, so they
+   follow the clipped letters. */
+:root[data-site-theme='fabric'] :is(.tile[data-section='now'] .tile-head h2, [data-section='now'] .hero h1) {
+  background-image: linear-gradient(172deg, #fff1b8 0%, #e9c85f 24%, #b8862a 46%, #f3d77a 62%, #c99a38 82%, #f7e2a0 100%);
+  filter: drop-shadow(0 -1px 0 rgb(255 244 190 / 0.6)) drop-shadow(0 1px 0 rgb(70 40 0 / 0.85))
+    drop-shadow(0 3px 5px rgb(var(--shade) / 0.85));
+}
+
+/* Thoughts: a woven fashion-house label. A clean ivory plate with a fine inner rule, the name set small in widely
+   tracked capitals instead of the decorative face used elsewhere. Plain text on ivory, so contrast is high. */
+:root[data-site-theme='fabric'] :is(.tile[data-section='thoughts'] .tile-head h2, [data-section='thoughts'] .hero h1) {
+  display: inline-block;
+  padding: 0.7em calc(1.5em - 0.34em) 0.7em 1.5em;
+  margin: 0;
+  background-color: #f1e8d2;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(27 20 16 / 0.05) 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.25) 0 1px, #0000 1px 3px);
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: clamp(1rem, 1.7vw, 1.375rem);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  text-transform: uppercase;
+  outline: 1px solid rgb(27 20 16 / 0.55);
+  outline-offset: -7px;
+  box-shadow: 0 3px 10px rgb(var(--shade) / 0.7);
+  filter: none;
+}
+:root[data-site-theme='fabric'] [data-section='thoughts'] .hero h1 {
+  font-size: clamp(1.125rem, 2.4vw, 1.75rem);
 }
 
 /* Projects: the title is pressed into the denim, like a stamped jeans patch. The fill is deep indigo, darker toward
