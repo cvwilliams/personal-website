@@ -6,7 +6,7 @@ const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 document.querySelectorAll<HTMLElement>('.bee-sky').forEach((sky) => {
   let flights: { bee: HTMLElement; points: number[][]; start: number; end: number }[] = [];
-  let timer: number | undefined;
+  let timer: ReturnType<typeof setInterval>;
   let next = 0;
   let heading = 0; // direction of the next bee, kept until one launches so neither side is favored
   let w = 0;
@@ -96,7 +96,7 @@ document.querySelectorAll<HTMLElement>('.bee-sky').forEach((sky) => {
     sky.append(bee);
     const frames = points.map(([px, py, tilt]) => ({
       // The engraving faces left.
-      transform: `translate(${(px - size / 2).toFixed(1)}px, ${(py - size / 2).toFixed(1)}px) scaleX(${-dir}) rotate(${(-tilt * 0.4).toFixed(1)}deg)`,
+      transform: `translate(${(px - size / 2).toFixed(1)}px, ${(py - size / 2).toFixed(1)}px) scaleX(${-dir}) rotate(${(-tilt * 0.4).toFixed()}deg)`,
     }));
     const animation = bee.animate(frames, { duration: (points.length - 1) * STEP, fill: 'both' });
     animation.startTime = now;
@@ -135,7 +135,7 @@ document.querySelectorAll<HTMLElement>('.bee-sky').forEach((sky) => {
     if (!on) return;
     next = clock() + rand(500, 3000);
     tick();
-    timer = window.setInterval(tick, STEP * 2);
+    timer = setInterval(tick, STEP * 2);
   };
 
   new ResizeObserver(() => {
@@ -146,3 +146,10 @@ document.querySelectorAll<HTMLElement>('.bee-sky').forEach((sky) => {
   document.addEventListener('visibilitychange', reset);
   reset();
 });
+
+// The Projects tile's bees (hive-bees.js, its URL in data-hive) are fetched on the first hover or focus. A script
+// tag rather than import(), which would pull in the bundler's preload helper; a module runs only once.
+const hives = document.querySelector<HTMLElement>('[data-hive]');
+if (hives)
+  hives.onmouseover = hives.onfocus = () =>
+    hives.append(Object.assign(document.createElement('script'), { type: 'module', src: hives.dataset.hive }));

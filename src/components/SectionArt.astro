@@ -25,26 +25,15 @@ const comb = [
   [cellW, cell * 3],
 ];
 const hasComb = section === 'now';
-const hasSeal = section === 'projects' || section === 'about';
-// Thoughts: the waggle dance, a bee's figure-eight for telling the hive where the flowers are (a tilted
-// lemniscate), then a dotted line on to the daisies.
-const waggle =
-  Array.from({ length: 73 }, (_, k) => {
-    const t = (k / 72) * 2 * Math.PI;
-    const d = 1 + Math.sin(t) ** 2;
-    const x = (52 * Math.cos(t)) / d;
-    const y = (39 * Math.sin(t) * Math.cos(t)) / d;
-    const a = (-28 * Math.PI) / 180;
-    return `${k ? 'L' : 'M'}${(58 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(18 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
-  }).join('') + 'ZM90 29C110 35 123 43 130 54';
+const hasSeal = section === 'about';
+const isApiary = section === 'projects';
 const trails: Partial<Record<Section, string>> = {
-  thoughts: waggle,
   resume: 'M14 188Q96 158 178 34',
 };
 const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
   now: ['profile'],
-  projects: ['dorsal'],
-  thoughts: ['dorsal'],
+  projects: ['profile', 'profile', 'profile', 'profile', 'profile', 'profile'],
+  thoughts: [],
   about: ['dorsal'],
   resume: ['dorsal', 'dorsal', 'dorsal'],
 };
@@ -141,13 +130,14 @@ const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
           <polygon points={hexAt(100, 100, 70)} />
           {Array.from({ length: 6 }, (_, k) => {
             const a = (Math.PI / 3) * k - Math.PI / 2;
-            return <circle cx={(100 + 92 * Math.cos(a)).toFixed(1)} cy={(100 + 92 * Math.sin(a)).toFixed(1)} r="2.2" class="jewel" />;
+            return <circle cx={(100 + 92 * Math.cos(a)).toFixed(1)} cy={(100 + 92 * Math.sin(a)).toFixed(1)} r="2.2" class="foil" />;
           })}
         </>
       )
     }
     {trails[section] && <path d={trails[section]} class="trail" />}
   </svg>
+  {isApiary && <span class="hives" />}
   {
     section === 'thoughts' && (
       <>

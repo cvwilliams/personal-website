@@ -1,9 +1,6 @@
-/* Bees theme, homepage tile hovers: the waggle dance with swaying daisies (Thoughts) and a takeoff up the
+/* Bees theme, homepage tile hovers: swaying daisies (Thoughts) and a takeoff up the
    dotted trail, smallest bee first (Resume). Each plays once per hover. Reduced motion (global.css) switches
-   them off. Imported by the homepage only, to keep it out of every other page's inlined CSS. */
-:root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .bees-art[data-bees='thoughts'] :is(.bee, .bee-sil) {
-  animation: bee-waggle 3.2s linear;
-}
+   them off. The Projects bees are scripted (scripts/hive-bees.js). Imported by the homepage only, to keep it out of every other page's inlined CSS. */
 :root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .flower {
   transform-origin: 50% 100%;
   animation: daisy-sway 2.4s ease-in-out;
@@ -30,174 +27,94 @@
   45% {
     transform: rotate(-4deg);
   }
-  70% {
-    transform: rotate(2deg);
-  }
-}
-@keyframes bee-waggle {
-  0% {
-    transform: translate(-50%, -50%) rotate(36deg);
-  }
-  5% {
-    transform: translate(-36%, -47%) rotate(104deg);
-  }
-  10% {
-    transform: translate(-21%, -48%) rotate(74deg);
-  }
-  15% {
-    transform: translate(-4%, -55%) rotate(63deg);
-  }
-  20% {
-    transform: translate(10%, -73%) rotate(31deg);
-  }
-  25% {
-    transform: translate(12%, -96%) rotate(-28deg);
-  }
-  30% {
-    transform: translate(-3%, -108%) rotate(-87deg);
-  }
-  35% {
-    transform: translate(-22%, -101%) rotate(-119deg);
-  }
-  40% {
-    transform: translate(-35%, -85%) rotate(-148deg);
-  }
-  45% {
-    transform: translate(-44%, -68%) rotate(-142deg);
-  }
-  50% {
-    transform: translate(-50%, -50%) rotate(-164deg);
-  }
-  55% {
-    transform: translate(-56%, -32%) rotate(-142deg);
-  }
-  60% {
-    transform: translate(-65%, -15%) rotate(-148deg);
-  }
-  65% {
-    transform: translate(-78%, 1%) rotate(-119deg);
-  }
-  70% {
-    transform: translate(-97%, 8%) rotate(-87deg);
-  }
-  75% {
-    transform: translate(-112%, -4%) rotate(-28deg);
-  }
-  80% {
-    transform: translate(-110%, -27%) rotate(31deg);
-  }
-  85% {
-    transform: translate(-96%, -45%) rotate(63deg);
-  }
-  90% {
-    transform: translate(-79%, -52%) rotate(74deg);
-  }
-  95% {
-    transform: translate(-64%, -53%) rotate(104deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(36deg);
-  }
 }
 @keyframes bee-takeoff-1 {
   0% {
-    transform: translate(-50%, -50%) rotate(38deg);
-    opacity: 1;
+    translate: 0% 0%;
   }
   18.33% {
-    transform: translate(161%, -289%) rotate(38deg);
-    opacity: 1;
+    translate: 210% -240%;
   }
   36.67% {
-    transform: translate(373%, -652%) rotate(38deg);
+    translate: 420% -600%;
     opacity: 1;
   }
   55% {
-    transform: translate(584%, -1139%) rotate(38deg);
+    translate: 630% -1090%;
     opacity: 0;
   }
   55.1% {
-    transform: translate(-236%, 58%) rotate(38deg);
+    translate: -190% 110%;
     opacity: 0;
   }
   70% {
-    transform: translate(-174%, 32%) rotate(38deg);
+    translate: -120% 80%;
     opacity: 1;
   }
   85% {
-    transform: translate(-112%, -3%) rotate(38deg);
-    opacity: 1;
+    translate: -60% 50%;
   }
   100% {
-    transform: translate(-50%, -50%) rotate(38deg);
-    opacity: 1;
+    translate: 0% 0%;
   }
 }
 @keyframes bee-takeoff-2 {
   0% {
-    transform: translate(-50%, -50%) rotate(34deg);
-    opacity: 1;
+    translate: 0% 0%;
   }
   18.33% {
-    transform: translate(50%, -210%) rotate(34deg);
-    opacity: 1;
+    translate: 100% -160%;
   }
   36.67% {
-    transform: translate(149%, -410%) rotate(34deg);
+    translate: 200% -360%;
     opacity: 1;
   }
   55% {
-    transform: translate(249%, -649%) rotate(34deg);
+    translate: 300% -600%;
     opacity: 0;
   }
   55.1% {
-    transform: translate(-325%, 189%) rotate(34deg);
+    translate: -280% 240%;
     opacity: 0;
   }
   70% {
-    transform: translate(-233%, 142%) rotate(34deg);
+    translate: -180% 190%;
     opacity: 1;
   }
   85% {
-    transform: translate(-142%, 63%) rotate(34deg);
-    opacity: 1;
+    translate: -90% 110%;
   }
   100% {
-    transform: translate(-50%, -50%) rotate(34deg);
-    opacity: 1;
+    translate: 0% 0%;
   }
 }
 @keyframes bee-takeoff-3 {
   0% {
-    transform: translate(-50%, -50%) rotate(28deg);
-    opacity: 1;
+    translate: 0% 0%;
   }
   18.33% {
-    transform: translate(-13%, -127%) rotate(28deg);
-    opacity: 1;
+    translate: 40% -80%;
   }
   36.67% {
-    transform: translate(24%, -212%) rotate(28deg);
+    translate: 70% -160%;
     opacity: 1;
   }
   55% {
-    transform: translate(61%, -305%) rotate(28deg);
+    translate: 110% -250%;
     opacity: 0;
   }
   55.1% {
-    transform: translate(-349%, 294%) rotate(28deg);
+    translate: -300% 340%;
     opacity: 0;
   }
   70% {
-    transform: translate(-249%, 234%) rotate(28deg);
+    translate: -200% 280%;
     opacity: 1;
   }
   85% {
-    transform: translate(-150%, 120%) rotate(28deg);
-    opacity: 1;
+    translate: -100% 170%;
   }
   100% {
-    transform: translate(-50%, -50%) rotate(28deg);
-    opacity: 1;
+    translate: 0% 0%;
   }
 }
