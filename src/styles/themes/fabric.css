@@ -29,7 +29,6 @@
   --shadow-color: light-dark(rgb(40 25 10 / 0.16), rgb(0 0 0 / 0.5));
   --surface-hover: light-dark(#ebe2cf, #26201b);
   --font-display: var(--font-rye), Georgia, 'Times New Roman', serif;
-  --sett: #0000 0 22px,#16463ee0 22px 32px,#0e101ad9 32px 34px,#16463ee0 34px 40px,#0000 40px 48px,#d6302ae6 48px 52px,#0000 52px 56px,#f0ece1b2 56px 58px,#0000 58px 60px,#f0ece1b2 60px 62px,#0000 62px 66px,#d6302ad9 66px 74px,#e8c85ce6 74px 76px,#0000 76px 82px,#0e101ab2 82px 86px,#0000 86px 92px,#e8c85ce6 92px 94px,#d6302ad9 94px 102px,#0000 102px 106px,#f0ece1b2 106px 108px,#0000 108px 110px,#f0ece1b2 110px 112px,#0000 112px 116px,#d6302ae6 116px 120px,#0000 120px 128px,#16463ee0 128px 134px,#0e101ad9 134px 136px,#16463ee0 136px 146px,#0000 146px 168px;
 }
 
 :root[data-site-theme='fabric'] .ph-0 {
@@ -66,13 +65,13 @@
   --shade: 8 16 31;
 }
 :root[data-site-theme='fabric'] [data-section='thoughts'] {
-  --surface: #2a5aa6;
-  --surface-hover: #2f62b3;
+  --surface: #8a2a35;
+  --surface-hover: #94313c;
   --on-surface: var(--paper);
   --on-surface-muted: #e2d8be;
-  --accent: light-dark(#234c8c, #9bb8ee);
+  --accent: light-dark(#8a2433, #f0a3ab);
   --rule: rgb(243 234 211 / 0.4);
-  --shade: 12 26 54;
+  --shade: 24 4 8;
 }
 :root[data-site-theme='fabric'] [data-section='resume'] {
   --surface: #c79a4e;
@@ -109,7 +108,7 @@
   }
 }
 
-/* The cloth: Now and Projects are single photographs, scaled to cover the field, under a left-weighted shade
+/* The cloth: Now, Projects and Thoughts are single photographs, scaled to cover the field, under a left-weighted shade
    (text sits on the left); the others are repeating textures at a fixed size. */
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='now'], [data-section='now'] .hero) {
   --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.68), rgb(var(--shade) / 0.62) var(--fade-a), #0000 var(--fade-b));
@@ -124,14 +123,10 @@
   background-position: 0 0, center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='thoughts'], [data-section='thoughts'] .hero) {
-  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.66), rgb(var(--shade) / 0.62) var(--fade-a), rgb(var(--shade) / 0.14) var(--fade-b));
-  /* Tartan woven from two sets of translucent stripes over the blue ground, plus a fine diagonal twill. */
-  background-image:
-    var(--shade-layer),
-    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.16) 0 1.3px, #0000 1.3px 2px, rgb(255 255 255 / 0.07) 2px 3px, #0000 3px 4px),
-    linear-gradient(90deg, var(--sett)),
-    linear-gradient(180deg, var(--sett));
-  background-size: 100% 100%, auto, 168px 168px, 168px 168px;
+  --shade-layer: linear-gradient(90deg, rgb(var(--shade) / 0.62), rgb(var(--shade) / 0.56) var(--fade-a), #0000 var(--fade-b));
+  background-image: var(--shade-layer), url('../../assets/fabric/tartan.webp');
+  background-size: 100% 100%, cover;
+  background-position: 0 0, center;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='resume'], [data-section='resume'] .hero) {
   background-image: url('../../assets/fabric/corduroy.webp');
@@ -157,7 +152,7 @@
     #476681;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-thoughts) {
-  background: #2a5aa6;
+  background: url('../../assets/fabric/tartan.webp') center / cover #8a2a35;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-resume) {
   background: url('../../assets/fabric/corduroy.webp') 0 0 / 330px #c79a4e;
