@@ -4,10 +4,7 @@
 // around, and its flight ends the first time it leaves the box. Routes are planned up front as samples every
 // STEP ms, so a new one can be rejected if it would ever come too close to a bee already flying. Without
 // JavaScript, or with reduced motion, the still bee in SectionArt shows instead.
-// The script is a separate file so it's minified and cached (assetsInlineLimit: 0 keeps it external).
+// The script (scripts/bee-sky.ts) is loaded by scripts/bees-theme.ts, only under this theme.
 ---
 
 <div class="bee-sky" aria-hidden="true"></div>
-<script>
-  import '../scripts/bee-sky';
-</script>

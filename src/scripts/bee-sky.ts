@@ -153,3 +153,5 @@ const hives = document.querySelector<HTMLElement>('[data-hive]');
 if (hives)
   hives.onmouseover = hives.onfocus = () =>
     hives.append(Object.assign(document.createElement('script'), { type: 'module', src: hives.dataset.hive }));
+
+export {};

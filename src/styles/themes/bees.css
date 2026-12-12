@@ -145,9 +145,6 @@
   --line: var(--on-surface-muted);
   --gilt: var(--gold);
 }
-.bees-art:is([data-bees='projects'], [data-bees='resume']) {
-  --bee: var(--gold);
-}
 .bees-art[data-bees='about'] {
   --bee: light-dark(#6b541c, var(--gold));
   --gilt: light-dark(#8a6f33, var(--gold));
@@ -176,15 +173,36 @@
 .bees-deco .heavy {
   stroke-width: 1.6;
 }
+.bees-deco .honey {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.bees-deco .honey-face {
+  stroke: #9a7d3a;
+  stroke-width: 0.6;
+}
+.bees-deco .honey-bevel {
+  stroke: #ecd99c;
+  stroke-width: 0.7;
+  opacity: 0.5;
+}
+.bees-deco .honey-shadow {
+  fill: rgb(60 42 8 / 0.2);
+  stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bees-deco .honey {
+    transform: none;
+  }
+}
 .bees-deco .foil {
   fill: var(--gilt);
   stroke: none;
-}
-.bees-deco .trail {
-  stroke: var(--gilt);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 6;
 }
 .bee,
 .bee-sil,
@@ -267,8 +285,8 @@
   width: 28%;
   --turn: -14deg;
 }
-/* Hives stand level: no session nudge, and no tilt on hover either. */
-.bees-art[data-bees='projects'] {
+/* Hives and jars stand level: no session nudge, and no tilt on hover either. */
+.bees-art:is([data-bees='projects'], [data-bees='resume']) {
   --art-x: 0px !important;
   --art-y: 0px !important;
   --art-r: 0deg !important;
@@ -286,6 +304,15 @@
 }
 [data-bees='projects'] .bee-sil {
   background: var(--paper);
+}
+/* Three honey jars engraved in gold, traced from a photograph. */
+.jars {
+  position: absolute;
+  left: -2%;
+  top: 29%;
+  width: 92%;
+  aspect-ratio: 878 / 574;
+  background: url('../../assets/bees/honey-jars.svg') center / contain no-repeat;
 }
 /* Two hives engraved in ivory, traced from a photograph, on a soft shadow. */
 .hives {
@@ -308,23 +335,34 @@
   top: 50%;
   width: 36%;
 }
-.bees-art[data-bees='resume'] .b1 {
-  left: 23%;
-  top: 86%;
-  width: 14%;
-  --turn: 38deg;
+
+/* White bees over the jars. jar-bees.ts wraps each in .jar-bee and flies it from these spots. */
+.bees-art[data-bees='resume'] {
+  --bee: var(--paper);
 }
-.bees-art[data-bees='resume'] .b2 {
-  left: 52%;
-  top: 63%;
-  width: 20%;
-  --turn: 34deg;
+[data-bees='resume'] .bee,
+[data-bees='resume'] .bee-sil {
+  width: 11%;
 }
-.bees-art[data-bees='resume'] .b3 {
-  left: 81%;
-  top: 29%;
-  width: 28%;
-  --turn: 28deg;
+[data-bees='resume'] .b1 {
+  left: 17%;
+  top: 46%;
+}
+[data-bees='resume'] .b2 {
+  left: 36%;
+  top: 24%;
+}
+[data-bees='resume'] .b3 {
+  left: 58%;
+  top: 35%;
+}
+[data-bees='resume'] .b4 {
+  left: 75%;
+  top: 44%;
+}
+.jar-bee {
+  position: absolute;
+  inset: 0;
 }
 
 /* Now: the flying bees (components/BeeSky.astro) stay in the bottom-right corner of the tile or hero, over

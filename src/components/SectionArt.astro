@@ -25,17 +25,38 @@ const comb = [
   [cellW, cell * 3],
 ];
 const hasComb = section === 'now';
+// Cells of that comb that fill with honey on hover, in filling order (from the corner outwards). Each is
+// [column, row] on the lattice; odd rows sit half a cell to the right.
+const honey = [
+  [9, 10],
+  [8, 9],
+  [8, 10],
+  [9, 8],
+  [7, 9],
+  [8, 7],
+  [7, 10],
+  [8, 8],
+  [6, 9],
+].map(([col, row]) => {
+  const [x, y] = [(col + (row % 2) / 2) * cellW, row * cell * 1.5];
+  // The cell, its shadow just below, and a bright line inside the edge.
+  return { face: hexAt(x, y, cell - 1), shadow: hexAt(x + 0.8, y + 1.4, cell - 1), bevel: hexAt(x, y, cell - 2.8) };
+});
+// Gold foil: bands of light and shade across each cell.
+const foil = [
+  [0, '#ae8f45'],
+  [0.45, '#dbc078'],
+  [0.65, '#c8a862'],
+  [1, '#bd9d55'],
+] as const;
 const hasSeal = section === 'about';
 const isApiary = section === 'projects';
-const trails: Partial<Record<Section, string>> = {
-  resume: 'M14 188Q96 158 178 34',
-};
 const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
   now: ['profile'],
   projects: ['profile', 'profile', 'profile', 'profile', 'profile', 'profile'],
   thoughts: [],
   about: ['dorsal'],
-  resume: ['dorsal', 'dorsal', 'dorsal'],
+  resume: ['dorsal', 'dorsal', 'dorsal', 'dorsal'],
 };
 ---
 
@@ -123,6 +144,24 @@ const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
   }
   <svg class="bees-deco" viewBox="0 0 200 200" focusable="false">
     {
+      hasComb && (
+        <>
+          <linearGradient id="bees-foil" x2="1" y2="1">
+            {foil.map(([at, color]) => (
+              <stop offset={at} stop-color={color} />
+            ))}
+          </linearGradient>
+          {honey.map(({ face, shadow, bevel }) => (
+            <g class="honey">
+              <polygon points={shadow} class="honey-shadow" />
+              <polygon points={face} fill="url(#bees-foil)" class="honey-face" />
+              <polygon points={bevel} class="honey-bevel" />
+            </g>
+          ))}
+        </>
+      )
+    }
+    {
       hasSeal && (
         <>
           <polygon points={hexAt(100, 100, 92)} />
@@ -135,9 +174,9 @@ const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
         </>
       )
     }
-    {trails[section] && <path d={trails[section]} class="trail" />}
   </svg>
   {isApiary && <span class="hives" />}
+  {section === 'resume' && <span class="jars" />}
   {
     section === 'thoughts' && (
       <>
@@ -156,3 +195,6 @@ const beeKinds: Record<Section, ('dorsal' | 'profile')[]> = {
     ))
   }
 </div>
+<script>
+  import '../scripts/bees-theme';
+</script>
