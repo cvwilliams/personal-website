@@ -2,7 +2,6 @@ name: CI
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
 
 concurrency:
   group: ci-${{ github.event.pull_request.number }}
@@ -59,8 +58,6 @@ jobs:
   visual:
     name: Visual snapshots
     needs: check
-    # Skipped while the update-snapshots label is on, since the job below is rewriting the baselines.
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'update-snapshots') }}
     runs-on: ubuntu-latest
     # The same image and architecture the baselines are made in (compose.yaml, `make visual-update`).
     container: mcr.microsoft.com/playwright:v1.66.0-noble
@@ -87,49 +84,3 @@ jobs:
             test-results
             tests/visual/__screenshots__
           retention-days: 7
-
-  # Add the `update-snapshots` label to a pull request to regenerate the baselines here, in the same image
-  # that checks them, and commit them to the branch. A push made with the built-in token doesn't start new
-  # runs, so push anything (or close and reopen the PR) afterwards to get the checks on the new commit.
-  update-visual:
-    name: Update visual snapshots
-    needs: check
-    if: ${{ contains(github.event.pull_request.labels.*.name, 'update-snapshots') && github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.66.0-noble
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-
-      - uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist
-
-      - run: npm ci
-      - run: npx playwright test --update-snapshots
-        env:
-          HOME: /root
-
-      - name: Commit the baselines
-        run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tests/visual/__screenshots__
-          if git diff --cached --quiet; then
-            echo "Baselines are already up to date."
-          else
-            git commit -m "Update visual snapshot baselines"
-            git push
-          fi
-
-      - name: Remove the label
-        run: |
-          curl -fsS -X DELETE \
-            -H "Authorization: Bearer ${{ github.token }}" \
-            "${{ github.api_url }}/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update-snapshots"
