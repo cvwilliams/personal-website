@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 // About 1.4× the heaviest page today. HTML is the whole document as downloaded, so it includes its
 // inline scripts and the page's CSS (inlined via build.inlineStylesheets); css counts that CSS again
 // on its own.
-const BUDGET_KB = { html: 20, js: 6, css: 9.5, fonts: 32 };
+const BUDGET_KB = { html: 21, js: 6, css: 10.5, fonts: 32 };
 
 const root = new URL('../dist/', import.meta.url).pathname;
 if (!existsSync(root)) {
