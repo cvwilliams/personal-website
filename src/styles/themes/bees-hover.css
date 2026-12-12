@@ -49,3 +49,11 @@
 :root[data-site-theme='bees'] .tile:not(.vt-active):is(:hover, :focus-visible) .honey:nth-of-type(9) {
   transition-delay: 1.28s;
 }
+
+/* No growing on hover under this theme: neither the tile nor its art. */
+:root[data-site-theme='bees'] .tiles {
+  --hover-scale: 1;
+}
+:root[data-site-theme='bees'] .tile-art {
+  --hover-s: 1 !important;
+}

@@ -105,6 +105,7 @@ src/
   (bottom-right). The name badge shows a live New York clock.
 - Bees theme, Now tile and hero: `BeeSky.astro` flies 1–3 small bees on random routes in the bottom-right
   corner (one horizontal direction per bee, never colliding). Reduced motion shows the still bee in the art instead.
+- Under the Bees theme neither the tiles nor their art grow on hover.
 - Bees theme tile hovers: Now (honey filling the comb) and Thoughts are CSS only, in `styles/themes/bees-hover.css`. Projects' six
   bees fly a new random route on each hover (`scripts/hive-bees.js`, added by `bee-sky.ts` on the first hover). Resume's four white bees fly figure-8s
   over the honey jars and scatter on hover (`scripts/jar-bees.ts`). `scripts/bees-theme.ts` imports these scripts
