@@ -45,6 +45,16 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
+    {
+      // Display face for the Now title in the Fabric theme only: declared but not preloaded.
+      name: 'Great Vibes',
+      cssVariable: '--font-great-vibes',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+    },
   ],
   security: {
     csp: {

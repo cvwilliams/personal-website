@@ -182,14 +182,27 @@
   text-shadow: none;
 }
 
-/* Now: gold foil. The letters are stamped in metallic leaf, picking up the gold threads in the paisley: a
-   champagne-to-antique-gold gradient with a darker band through the middle (the foil catching light), a bright
-   edge above, a dark edge below and a soft cast shadow. The edges are drop shadows on the whole heading, so they
-   follow the clipped letters. */
+/* Now: silk. A flowing script (Great Vibes) filled with a satin sheen: a cream-to-sage gradient with a bright diagonal
+   band, like light catching a ribbon, over a hairline dark edge and a soft cast shadow. The script runs small for its
+   size, so it is set larger than the other titles, and gets extra padding all round because the fill is clipped to the
+   heading's box and the swashes reach outside the letters' advance. */
 :root[data-site-theme='fabric'] :is(.tile[data-section='now'] .tile-head h2, [data-section='now'] .hero h1) {
-  background-image: linear-gradient(172deg, #fff1b8 0%, #e9c85f 24%, #b8862a 46%, #f3d77a 62%, #c99a38 82%, #f7e2a0 100%);
-  filter: drop-shadow(0 -1px 0 rgb(255 244 190 / 0.6)) drop-shadow(0 1px 0 rgb(70 40 0 / 0.85))
-    drop-shadow(0 3px 5px rgb(var(--shade) / 0.85));
+  font-family: var(--font-great-vibes), 'Snell Roundhand', 'Brush Script MT', cursive;
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  padding: 0.08em 0.3em 0.3em 0.14em;
+  margin: -0.08em 0 -0.2em -0.14em;
+  background-image: linear-gradient(115deg, #bcd6c0 0%, #f4efd8 26%, #ffffff 38%, #e6dfc0 50%, #b4cfb9 70%, #f2eed8 100%);
+  filter: drop-shadow(0 1px 0 rgb(0 30 20 / 0.7)) drop-shadow(0 3px 6px rgb(var(--shade) / 0.85));
+}
+:root[data-site-theme='fabric'] [data-section='now'] .hero h1 {
+  font-size: clamp(3.25rem, 9vw, 5.85rem);
+}
+@media (min-width: 900px) {
+  :root[data-site-theme='fabric'] .tile[data-section='now'] .tile-head h2 {
+    font-size: clamp(3.9rem, 6vw, 5.85rem);
+  }
 }
 
 /* Thoughts: a woven fashion-house label. A clean ivory plate with a fine inner rule, the name set small in widely
