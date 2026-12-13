@@ -1,5 +1,5 @@
 /* Fabric theme: cloth instead of cut paper. Each section is a different fabric: green paisley silk (Now),
-   washed denim (Projects), tartan wool (Thoughts) and floral corduroy with sewn linen patches (Resume).
+   torn denim over ticking (Projects), tartan wool (Thoughts) and floral corduroy with sewn linen patches (Resume).
    It only restyles tokens, type and fields: layout, transitions and structure are shared with Bauhaus.
    Applied when <html data-site-theme="fabric"> (set before paint by the inline script in Base.astro).
    The textures are CSS backgrounds, so they are only fetched when this theme is showing. */
@@ -105,7 +105,8 @@
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='projects'], [data-section='projects'] .hero) {
   background-image: url('../../assets/fabric/denim.webp');
   background-size: cover;
-  background-position: center;
+  /* Toward the hole in the lower right, so narrow and short fields don't crop it away. */
+  background-position: 80% 75%;
 }
 :root[data-site-theme='fabric'] :is(.tiles .tile[data-section='thoughts'], [data-section='thoughts'] .hero) {
   background-image: url('../../assets/fabric/tartan.webp');
@@ -143,7 +144,7 @@
 }
 :root[data-site-theme='fabric']::view-transition-group(field-projects) {
   background:
-    url('../../assets/fabric/denim.webp') center / cover,
+    url('../../assets/fabric/denim.webp') 80% 75% / cover,
     #476681;
 }
 :root[data-site-theme='fabric']::view-transition-group(field-thoughts) {
