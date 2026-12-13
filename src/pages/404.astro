@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
     <main id="main" class="exhibit" tabindex="-1">
       <figure class="artwork">
-        <svg class="numerals" viewBox="0 0 620 300" role="img" aria-label="The number 404 made of cut-paper shapes">
+        <svg class="numerals" data-art viewBox="0 0 620 300" role="img" aria-label="The number 404 made of cut-paper shapes">
           <g class="piece p1">
             <path class="f-blue" d="M20 200L130 30H170V200Z" />
             <rect class="f-blue" x="20" y="186" width="190" height="40" />
@@ -33,17 +33,130 @@ const year = new Date().getFullYear();
           </g>
           <rect class="f-red fallen" x="540" y="268" width="50" height="30" />
         </svg>
+        <svg class="numerals bees-art" viewBox="0 0 620 300" role="img" aria-label="The number 404 made of honeycomb cells">
+          <defs>
+            <pattern id="comb" width="32.91" height="57" patternUnits="userSpaceOnUse" patternTransform="translate(22.05 7.00)">
+              <path d="M31.5 27.7L16.5 36.4L1.4 27.7L1.4 10.3L16.5 1.6L31.5 10.3ZM15.1 56.2L0.0 64.9L-15.1 56.2L-15.1 38.8L-0.0 30.1L15.1 38.8ZM48.0 56.2L32.9 64.9L17.8 56.2L17.8 38.8L32.9 30.1L48.0 38.8Z" />
+            </pattern>
+            <path id="cell" d="M15.1 8.7L0.0 17.4L-15.1 8.7L-15.1 -8.7L-0.0 -17.4L15.1 -8.7Z" />
+          </defs>
+          <rect class="comb" width="620" height="300" fill="url(#comb)" />
+          <g class="cells">
+            <use href="#cell" x="55.0" y="54.5" />
+            <use href="#cell" x="186.6" y="54.5" />
+            <use href="#cell" x="38.5" y="83.0" />
+            <use href="#cell" x="170.1" y="83.0" />
+            <use href="#cell" x="55.0" y="111.5" />
+            <use href="#cell" x="186.6" y="111.5" />
+            <use href="#cell" x="38.5" y="140.0" />
+            <use href="#cell" x="71.4" y="140.0" />
+            <use href="#cell" x="104.3" y="140.0" />
+            <use href="#cell" x="137.2" y="140.0" />
+            <use href="#cell" x="170.1" y="140.0" />
+            <use href="#cell" x="186.6" y="168.5" />
+            <use href="#cell" x="170.1" y="197.0" />
+            <use href="#cell" x="186.6" y="225.5" />
+            <use href="#cell" x="285.3" y="54.5" />
+            <use href="#cell" x="318.2" y="54.5" />
+            <use href="#cell" x="351.1" y="54.5" />
+            <use href="#cell" x="236.0" y="83.0" />
+            <use href="#cell" x="367.6" y="83.0" />
+            <use href="#cell" x="252.4" y="111.5" />
+            <use href="#cell" x="384.0" y="111.5" />
+            <use href="#cell" x="236.0" y="140.0" />
+            <use href="#cell" x="367.6" y="140.0" />
+            <use href="#cell" x="252.4" y="168.5" />
+            <use href="#cell" x="384.0" y="168.5" />
+            <use href="#cell" x="236.0" y="197.0" />
+            <use href="#cell" x="367.6" y="197.0" />
+            <use href="#cell" x="285.3" y="225.5" />
+            <use href="#cell" x="318.2" y="225.5" />
+            <use href="#cell" x="351.1" y="225.5" />
+            <use href="#cell" x="449.9" y="54.5" />
+            <use href="#cell" x="581.5" y="54.5" />
+            <use href="#cell" x="433.4" y="83.0" />
+            <use href="#cell" x="565.0" y="83.0" />
+            <use href="#cell" x="449.9" y="111.5" />
+            <use href="#cell" x="581.5" y="111.5" />
+            <use href="#cell" x="433.4" y="140.0" />
+            <use href="#cell" x="466.3" y="140.0" />
+            <use href="#cell" x="499.2" y="140.0" />
+            <use href="#cell" x="532.1" y="140.0" />
+            <use href="#cell" x="565.0" y="140.0" />
+            <use href="#cell" x="581.5" y="168.5" />
+            <use href="#cell" x="565.0" y="197.0" />
+            <use href="#cell" x="581.5" y="225.5" />
+          </g>
+          <g class="piece p2">
+            <path class="trail" d="M440 52C462 20 478 58 500 30" />
+            <g transform="translate(512 28) rotate(-12)">
+              <ellipse class="wing" cx="-1" cy="-8" rx="7" ry="4.5" transform="rotate(-20 -1 -8)" />
+              <ellipse class="body" rx="10" ry="6.5" />
+              <path class="stripe" d="M-3 -6.2v12.4M3 -5.6v11.2" />
+              <circle class="body" cx="11" cy="0" r="3.6" />
+            </g>
+          </g>
+          <path class="cell" transform="translate(566 274) rotate(18)" d="M14.7 8.5L0.0 17.0L-14.7 8.5L-14.7 -8.5L-0.0 -17.0L14.7 -8.5Z" />
+        </svg>
+        <svg class="numerals fabric-art" viewBox="0 0 620 300" role="img" aria-label="The number 404 cross-stitched in thread on linen">
+          <defs>
+            <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse">
+              <path d="M0 .5h3M.5 0v3" />
+            </pattern>
+          </defs>
+          <rect class="linen" width="620" height="300" rx="8" />
+          <rect width="620" height="300" rx="8" fill="url(#weave)" />
+          <rect class="run" x="12" y="12" width="596" height="276" rx="4" />
+          <g>
+            <path class="st st-navy under" d="M93 48l18 18M197 48l18 18M93 74l18 18M197 74l18 18M93 100l18 18M197 100l18 18M93 126l18 18M119 126l18 18M145 126l18 18M171 126l18 18M197 126l18 18M197 152l18 18M197 178l18 18M197 204l18 18" />
+            <path class="st st-navy" d="M111 48l-18 18M215 48l-18 18M111 74l-18 18M215 74l-18 18M111 100l-18 18M215 100l-18 18M111 126l-18 18M137 126l-18 18M163 126l-18 18M189 126l-18 18M215 126l-18 18M215 152l-18 18M215 178l-18 18M215 204l-18 18" />
+            <path class="st st-gold under" d="M275 48l18 18M301 48l18 18M327 48l18 18M249 74l18 18M353 74l18 18M249 100l18 18M353 100l18 18M249 126l18 18M353 126l18 18M249 152l18 18M353 152l18 18M249 178l18 18M353 178l18 18M275 204l18 18M301 204l18 18M327 204l18 18" />
+            <path class="st st-gold" d="M293 48l-18 18M319 48l-18 18M345 48l-18 18M267 74l-18 18M371 74l-18 18M267 100l-18 18M371 100l-18 18M267 126l-18 18M371 126l-18 18M267 152l-18 18M371 152l-18 18M267 178l-18 18M371 178l-18 18M293 204l-18 18M319 204l-18 18M345 204l-18 18" />
+            <path class="st st-tomato under" d="M405 48l18 18M509 48l18 18M405 74l18 18M509 74l18 18M405 100l18 18M509 100l18 18M405 126l18 18M431 126l18 18M457 126l18 18M483 126l18 18M509 126l18 18M509 152l18 18M509 178l18 18M509 204l18 18" />
+            <path class="st st-tomato" d="M423 48l-18 18M527 48l-18 18M423 74l-18 18M527 74l-18 18M423 100l-18 18M527 100l-18 18M423 126l-18 18M449 126l-18 18M475 126l-18 18M501 126l-18 18M527 126l-18 18M527 152l-18 18M527 178l-18 18M527 204l-18 18" />
+          </g>
+          <g class="piece p3">
+            <path class="thread" d="M518 224C516 246 546 240 542 262C539 280 512 276 522 262" />
+            <path class="needle" d="M524 262L580 286" />
+            <ellipse class="needle-eye" cx="578" cy="285" rx="1.6" ry="3.6" transform="rotate(-66 578 285)" />
+          </g>
+          <path class="st st-navy" transform="translate(66 246) rotate(-16)" d="M0 0l18 18M18 0l-18 18" />
+        </svg>
 
         <figcaption class="label">
-          <p class="artist">{site.name}</p>
-          <p class="meta">Lives and works in New York</p>
-          <h1><cite>Untitled (Page Not Found)</cite>, {year}</h1>
-          <p class="meta">Broken link on HTTP</p>
-          <p class="note">
-            The artist clearly meant to put something here. Curators are still debating what. Note the
-            fallen fragment at lower right, believed to be original.
-          </p>
-          <p class="credit">Gift of a mistyped URL<br />404.{year}</p>
+          <div class="copy copy-bauhaus">
+            <p class="artist">{site.name}</p>
+            <p class="meta">Lives and works in New York</p>
+            <h1><cite>Untitled (Page Not Found)</cite>, {year}</h1>
+            <p class="meta">Broken link on HTTP</p>
+            <p class="note">
+              The artist clearly meant to put something here. Curators are still debating what. Note the
+              fallen fragment at lower right, believed to be original.
+            </p>
+            <p class="credit">Gift of a mistyped URL<br />404.{year}</p>
+          </div>
+          <div class="copy copy-bees">
+            <p class="artist">{site.name}</p>
+            <p class="meta">Keeps bees, and a tidy sitemap</p>
+            <h1><cite>Empty Cell (Page Not Found)</cite>, {year}</h1>
+            <p class="meta">Beeswax and a broken link</p>
+            <p class="note">
+              The colony clearly meant to store something here. The workers have been questioned and are not
+              talking. Note the lone forager at upper right, still looking.
+            </p>
+            <p class="credit">Gift of a mistyped URL<br />Cell 404.{year}</p>
+          </div>
+          <div class="copy copy-fabric">
+            <p class="artist">{site.name}</p>
+            <p class="meta">Sews, mostly on the web</p>
+            <h1><cite>Dropped Stitch (Page Not Found)</cite>, {year}</h1>
+            <p class="meta">Cotton thread on linen</p>
+            <p class="note">
+              The embroiderer clearly meant to finish this sampler. The needle is still threaded. Note the
+              loose stitch at lower left, believed to be original.
+            </p>
+            <p class="credit">Gift of a mistyped URL<br />Wash cold. 404.{year}</p>
+          </div>
         </figcaption>
       </figure>
 
@@ -130,10 +243,12 @@ const year = new Date().getFullYear();
     }
   }
   .numerals {
-    display: block;
     width: 100%;
     height: auto;
     overflow: visible;
+  }
+  .numerals[data-art] {
+    display: block;
   }
   .hole {
     fill: var(--bg);
@@ -240,5 +355,135 @@ const year = new Date().getFullYear();
     color: var(--accent);
     font-weight: 600;
     text-underline-offset: 3px;
+  }
+  /* Themes: each has its own artwork and wall label. The Bauhaus art is the default; the Bees art shows itself
+     (see bees.css) and the Fabric art is switched on here. */
+  .fabric-art,
+  .copy-bees,
+  .copy-fabric {
+    display: none;
+  }
+  :global(:root[data-site-theme='fabric']) .fabric-art {
+    display: block;
+  }
+  :global(:root[data-site-theme='bees']) .copy-bauhaus,
+  :global(:root[data-site-theme='fabric']) .copy-bauhaus {
+    display: none;
+  }
+  :global(:root[data-site-theme='bees']) .copy-bees,
+  :global(:root[data-site-theme='fabric']) .copy-fabric {
+    display: block;
+  }
+
+  /* Bees: honeycomb. Gold cells fill in the numerals; the rest of the comb is empty. */
+  .comb path,
+  #comb path {
+    fill: none;
+    stroke: var(--muted);
+    stroke-opacity: 0.4;
+    stroke-width: 1.2;
+  }
+  .cells use,
+  .cell {
+    fill: var(--gold);
+    stroke: #8a6f33;
+    stroke-width: 1.5;
+  }
+  .trail {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+    stroke-linecap: round;
+  }
+  .body {
+    fill: var(--text);
+  }
+  .stripe {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 3;
+  }
+  .wing {
+    fill: var(--bg);
+    stroke: var(--muted);
+    stroke-width: 1;
+  }
+  :global(:root[data-site-theme='bees']) .label {
+    border-top-color: var(--gold);
+  }
+  :global(:root[data-site-theme='bees']) :is(.artist, .label h1) {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  /* Fabric: a cross-stitched sampler on linen, with a care-label wall card. */
+  .linen {
+    fill: var(--linen);
+  }
+  #weave path {
+    fill: none;
+    stroke: #1b1410;
+    stroke-opacity: 0.07;
+    stroke-width: 1;
+  }
+  .run {
+    fill: none;
+    stroke: var(--tomato);
+    stroke-width: 1.6;
+    stroke-dasharray: 8 6;
+  }
+  .st {
+    fill: none;
+    stroke-width: 4.6;
+    stroke-linecap: round;
+  }
+  .st.under {
+    opacity: 0.72;
+  }
+  .st-navy {
+    stroke: #2b4268;
+  }
+  .st-gold {
+    stroke: #b98a38;
+  }
+  .st-tomato {
+    stroke: #c9503a;
+  }
+  .thread {
+    fill: none;
+    stroke: #c9503a;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+  }
+  .needle {
+    stroke: #8a8f98;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .needle-eye {
+    fill: none;
+    stroke: #5e636b;
+    stroke-width: 1;
+  }
+  :global(:root[data-site-theme='fabric']) .label {
+    padding: 22px 24px;
+    border-top: 0;
+    border-radius: 3px;
+    background: var(--linen);
+    color: var(--ink);
+    outline: 1.3px dashed var(--tomato);
+    outline-offset: -9px;
+    box-shadow: 0 3px 12px var(--shadow-color);
+  }
+  :global(:root[data-site-theme='fabric']) .label :is(.meta, .credit) {
+    color: #5e5446;
+  }
+  :global(:root[data-site-theme='fabric']) :is(.artist, .label h1) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.2;
   }
 </style>
