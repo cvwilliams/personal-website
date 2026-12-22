@@ -22,12 +22,12 @@
     "@astrojs/sitemap": "^3.7.8",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
-    "satori": "^0.64.3",
+    "satori": "^0.67.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "typescript": "^6.0.3"
   },
   "engines": {

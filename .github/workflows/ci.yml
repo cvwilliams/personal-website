@@ -60,7 +60,7 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     # The same image and architecture the baselines are made in (compose.yaml, `make visual-update`).
-    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
       - uses: actions/checkout@v7
 

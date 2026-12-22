@@ -35,7 +35,7 @@ services:
   # the packages are installed for this image's Node and OS.
   visual:
     profiles: [tools]
-    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
     platform: linux/amd64
     working_dir: /app
     ipc: host
