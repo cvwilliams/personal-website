@@ -1,6 +1,6 @@
 name: personal-website
 
-x-node: &node
+x-bun: &bun
   build:
     context: .
     target: dev
@@ -14,39 +14,46 @@ x-node: &node
 
 services:
   dev:
-    <<: *node
+    <<: *bun
     ports:
       - "4321:4321"
 
   builder:
-    <<: *node
+    <<: *bun
     profiles: [tools]
-    command: sh -c "npm install && npm run check && npm run build && npm run check:links && npm run check:csp && npm run check:weight"
+    command: sh -c "bun install && bun run check && bun run build && bun run check:links && bun run check:csp && bun run check:weight"
 
   preview:
-    <<: *node
+    <<: *bun
     profiles: [tools]
     ports:
       - "4322:4321"
-    command: sh -c "npm install && npm run build && npm run preview -- --host 0.0.0.0"
+    command: sh -c "bun install && bun run build && bun run preview --host 0.0.0.0 --ignore-lock"
 
-  # Visual snapshot tests. Pinned to the Playwright image that matches @playwright/test in package.json,
+  # Visual snapshot tests. Built on the Playwright image that matches @playwright/test in package.json (Dockerfile),
   # and to amd64 so fonts and rendering are identical to CI's runners. Its own node_modules volume, since
-  # the packages are installed for this image's Node and OS.
+  # the packages are installed for this image's OS and architecture.
   visual:
     profiles: [tools]
-    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    build:
+      context: .
+      target: visual
+    image: personal-website-visual
     platform: linux/amd64
-    working_dir: /app
     ipc: host
     # No env_file on purpose: CI has no Apple Music credentials, so the Now page builds without Heavy rotation
     # there. Loading .env here would make local pages taller than CI's and every snapshot of them differ.
-    environment:
-      ASTRO_TELEMETRY_DISABLED: 1
     volumes:
       - .:/app
       - node_modules_visual:/app/node_modules
-    command: sh -c "npm install && npm run build && npm run test:visual"
+    # Install and build, then run the command.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        bun install && bun run build && exec "$$@"
+      - visual
+    command: bun run test:visual
 
   firebase:
     profiles: [tools]

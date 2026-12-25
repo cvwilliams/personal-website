@@ -3,16 +3,17 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:links": "node scripts/check-links.mjs",
-    "check:csp": "node scripts/check-csp.mjs",
-    "check:weight": "node scripts/check-weight.mjs",
+    "check:links": "bun scripts/check-links.mjs",
+    "check:csp": "bun scripts/check-csp.mjs",
+    "check:weight": "bun scripts/check-weight.mjs",
     "astro": "astro",
-    "now": "node scripts/new-now.mjs",
+    "now": "bun scripts/new-now.mjs",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
   },
@@ -31,6 +32,6 @@
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=22.12"
+    "bun": ">=1.5.0"
   }
 }

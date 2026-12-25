@@ -17,19 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
+      # Installs the version in package.json's "packageManager".
+      - uses: oven-sh/setup-bun@v2
 
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1
-      - run: npm run check:links
-      - run: npm run check:csp
-      - run: npm run check:weight
+      - run: bun run check:links
+      - run: bun run check:csp
+      - run: bun run check:weight
 
       - uses: actions/upload-artifact@v7
         with:
@@ -59,7 +57,7 @@ jobs:
     name: Visual snapshots
     needs: check
     runs-on: ubuntu-latest
-    # The same image and architecture the baselines are made in (compose.yaml, `make visual-update`).
+    # The same image and architecture the baselines are made in (the Dockerfile's visual target, `make visual-update`).
     container: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
       - uses: actions/checkout@v7
@@ -69,8 +67,11 @@ jobs:
           name: dist
           path: dist
 
-      - run: npm ci
-      - run: npx playwright test
+      # setup-bun needs unzip, which this image lacks.
+      - run: apt-get update && apt-get install -y --no-install-recommends unzip
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test:visual
         env:
           HOME: /root
 

@@ -1,7 +1,7 @@
 // Renders the print-grain tile used by `.grain` (src/assets/grain.png). The noise is the same
 // feTurbulence the site used to render live in CSS, baked into black pixels whose alpha equals
 // what `mix-blend-mode: multiply` at 16% opacity would have darkened, so the page needs neither the
-// filter nor the blend mode. Run: docker compose run --rm dev node scripts/make-grain.mjs
+// filter nor the blend mode. Run: docker compose run --rm dev bun scripts/make-grain.mjs
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 

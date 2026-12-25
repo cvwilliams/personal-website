@@ -1,6 +1,6 @@
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
@@ -42,4 +42,7 @@ updates:
     ignore:
       - dependency-name: node
         update-types: ['version-update:semver-major']
+      # Bumped by hand: these must match package.json (packageManager, @playwright/test) and ci.yml.
+      - dependency-name: oven/bun
+      - dependency-name: playwright
 
