@@ -1,0 +1,6 @@
+# Compose and CI pass env vars explicitly, and the visual tests must build without .env (see compose.yaml).
+env = false
+
+[run]
+# Run package binaries (Astro, Playwright) on Bun even where Node is installed.
+bun = true
