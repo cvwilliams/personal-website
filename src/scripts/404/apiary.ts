@@ -1,59 +1,81 @@
-// Bees 404: the apiary at dusk, built from the theme's engravings. Three scouts fly the figures of "404" over the
-// hives, trailing the dotted flight line the theme uses, while the daisies sway and give off pollen.
+// Bees 404: the apiary at dusk. Lightning bugs hang still in a loose "404" above the hives and flash, each in its
+// own time. The still frame (reduced motion) shows them all evenly lit.
 import { GLYPHS } from './glyphs';
 import { loadImage, startScene, type Box } from './scene';
 import hives from '../../assets/bees/hives.svg?url';
-import bee from '../../assets/bees/bee-dorsal-foil.svg?url';
-import daisyLarge from '../../assets/bees/daisy-large.svg?url';
-import daisyMedium from '../../assets/bees/daisy-medium.svg?url';
-import daisySmall from '../../assets/bees/daisy-small.svg?url';
 
-const [FOREST, MEADOW, GOLD, PAPER] = ['#14301f', '#0c2014', '#c8a862', '#f3eee2'];
-const BEE_RATIO = 1252 / 1773;
+const [FOREST, MEADOW] = ['#14301f', '#0c2014'];
 
-// Each daisy: where it stands (fraction of the canvas width), how tall, and its drawing's width over height.
-const DAISIES = [
-  { art: 0, at: 0.04, tall: 300, ratio: 830 / 1660 },
-  { art: 1, at: 0.11, tall: 230, ratio: 821 / 1656 },
-  { art: 2, at: 0.17, tall: 130, ratio: 643 / 1020 },
-  { art: 2, at: 0.52, tall: 150, ratio: 643 / 1020 },
-  { art: 1, at: 0.93, tall: 270, ratio: 821 / 1656 },
-  { art: 0, at: 0.985, tall: 200, ratio: 830 / 1660 },
-];
+/** A repeatable scatter from 0 to 1, so the bugs keep their places from visit to visit. */
+const rand = (n: number) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
 
-/** A drawing redrawn at one size, optionally in a single color, so SVGs aren't rasterized every frame. */
-function sprite(image: HTMLImageElement, width: number, height: number, color?: string) {
-  const out = Object.assign(document.createElement('canvas'), { width: Math.max(1, width), height: Math.max(1, height) });
-  const c = out.getContext('2d')!;
-  c.drawImage(image, 0, 0, out.width, out.height);
-  if (color) {
-    c.globalCompositeOperation = 'source-in';
-    c.fillStyle = color;
-    c.fillRect(0, 0, out.width, out.height);
+/** Evenly spaced places along the three figures, each nudged off the line. */
+function scatter() {
+  const spots: { x: number; y: number }[] = [];
+  for (const stroke of GLYPHS) {
+    let next = 0;
+    for (let i = 1; i < stroke.length; i++) {
+      const [x0, y0] = stroke[i - 1];
+      const [x1, y1] = stroke[i];
+      const length = Math.hypot(x1 - x0, y1 - y0);
+      for (; next <= length; next += 21) {
+        const x = x0 + ((x1 - x0) * next) / length;
+        const y = y0 + ((y1 - y0) * next) / length;
+        // Where strokes cross or close, one bug is enough.
+        if (spots.every((spot) => Math.hypot(spot.x - x, spot.y - y) > 14)) spots.push({ x, y });
+      }
+      next -= length;
+    }
   }
+  return spots.map(({ x, y }, i) => ({
+    x: x + (rand(i) - 0.5) * 9,
+    y: y + (rand(i + 101) - 0.5) * 9,
+    tilt: (rand(i + 202) - 0.5) * 2.2,
+    size: 0.8 + rand(i + 303) * 0.45,
+    period: 2.6 + rand(i + 404) * 2.8,
+    phase: rand(i + 505),
+  }));
+}
+
+/** The halo around a lit tail. */
+function halo(radius: number) {
+  const out = Object.assign(document.createElement('canvas'), { width: radius * 2, height: radius * 2 });
+  const c = out.getContext('2d')!;
+  const glow = c.createRadialGradient(radius, radius, 0, radius, radius, radius);
+  glow.addColorStop(0, 'rgb(255 244 170 / 0.95)');
+  glow.addColorStop(0.2, 'rgb(236 232 110 / 0.5)');
+  glow.addColorStop(1, 'rgb(200 220 80 / 0)');
+  c.fillStyle = glow;
+  c.fillRect(0, 0, out.width, out.height);
   return out;
 }
 
-/** Points every few units along a stroke, so a bee can be placed by distance flown. */
-function walk(corners: number[][]) {
-  const points: number[][] = [corners[0]];
-  for (let i = 1; i < corners.length; i++) {
-    const [x0, y0] = corners[i - 1];
-    const [x1, y1] = corners[i];
-    const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4);
-    for (let k = 1; k <= n; k++) points.push([x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n]);
-  }
-  return points;
+/** One lightning bug, facing up, with its tail at the middle: wings, dark body, red collar and the lamp. */
+function bug(c: CanvasRenderingContext2D, lit: number) {
+  const oval = (color: string, x: number, y: number, rx: number, ry: number, turn = 0) => {
+    c.fillStyle = color;
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+    c.fill();
+  };
+  oval('rgb(243 238 226 / 0.3)', -3.6, -4, 2.2, 5, 0.6);
+  oval('rgb(243 238 226 / 0.3)', 3.6, -4, 2.2, 5, -0.6);
+  oval('#2b2a1c', 0, -4.5, 2.4, 4.4);
+  oval('#b4523a', 0, -9, 2, 1.6);
+  oval('#14140e', 0, -11, 1.3, 1.2);
+  oval('#8d8a46', 0, 0.6, 2.3, 3);
+  c.globalAlpha = lit;
+  oval('#fff6b0', 0, 0.6, 2.3, 3);
+  c.globalAlpha = 1;
 }
 
-startScene('apiary', 7, async (canvas) => {
+startScene('apiary', 0, async (canvas) => {
   const c = canvas.getContext('2d')!;
-  const [hive, wings, ...flowers] = await Promise.all([hives, bee, daisyLarge, daisyMedium, daisySmall].map(loadImage));
-  const routes = GLYPHS.map(walk);
+  const hive = await loadImage(hives);
+  const bugs = scatter();
   const back = document.createElement('canvas');
-  let daisies: { image: HTMLCanvasElement; x: number; y: number }[] = [];
-  let beeImage = back;
   let hiveImage = back;
+  let glow = back;
   let art = { x: 0, y: 0, s: 1 };
   let ground = 0;
 
@@ -62,12 +84,11 @@ startScene('apiary', 7, async (canvas) => {
       const s = Math.min(box.w / 640, box.h / 500);
       art = { s, x: box.x + box.w / 2 - 222 * s, y: box.y + box.h / 2 - 215 * s };
       ground = art.y + 405 * s;
-      beeImage = sprite(wings, Math.round(52 * s), Math.round(52 * s * BEE_RATIO), '#e4cd8c');
-      hiveImage = sprite(hive, Math.round(230 * s), Math.round((230 * s * 732) / 831));
-      daisies = DAISIES.map((d) => {
-        const h = Math.round(d.tall * s);
-        return { image: sprite(flowers[d.art], Math.round(h * d.ratio), h, GOLD), x: d.at * width, y: ground + 70 * s };
-      });
+      glow = halo(Math.round(20 * s));
+      hiveImage = document.createElement('canvas');
+      hiveImage.width = Math.max(1, Math.round(230 * s));
+      hiveImage.height = Math.max(1, Math.round((230 * s * 732) / 831));
+      hiveImage.getContext('2d')!.drawImage(hive, 0, 0, hiveImage.width, hiveImage.height);
 
       // Sky, comb, moon and meadow only change with the size.
       back.width = width;
@@ -105,79 +126,29 @@ startScene('apiary', 7, async (canvas) => {
       b.lineTo(width, height);
       b.lineTo(0, height);
       b.fill();
-      b.strokeStyle = 'rgb(200 168 98 / 0.4)';
-      for (let i = 0; i < 420; i++) {
-        const x = ((i * 0.618034) % 1) * width;
-        const y = ground + ((i * 0.414214) % 1) * (height - ground);
-        b.beginPath();
-        b.moveTo(x, y);
-        b.lineTo(x + ((i % 5) - 2) * 2 * s, y - (7 + (i % 7)) * s);
-        b.stroke();
-      }
     },
     draw(t) {
       const { x, y, s } = art;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.drawImage(back, 0, 0);
-
-      daisies.forEach(({ image, x: foot, y: base }, i) => {
-        c.setTransform(1, 0, 0, 1, foot, base);
-        c.rotate(Math.sin(t * 0.9 + i * 1.7) * 0.05);
-        c.drawImage(image, -image.width / 2, -image.height);
-        // Pollen lifting off the flower head.
-        c.fillStyle = '#e4cd8c';
-        for (let k = 0; k < 5; k++) {
-          const age = (t * 0.16 + k / 5 + i * 0.13) % 1;
-          c.globalAlpha = Math.sin(age * Math.PI) * 0.8;
-          c.beginPath();
-          c.arc(Math.sin(age * 6 + k + i) * 18 * s, -image.height * 0.88 - age * 110 * s, 2.2 * s, 0, Math.PI * 2);
-          c.fill();
-        }
-        c.globalAlpha = 1;
-      });
-
-      // In front of the daisies, so a narrow screen's flowers never cover the hives.
-      c.setTransform(1, 0, 0, 1, 0, 0);
       c.drawImage(hiveImage, x + 110 * s, ground + 18 * s - hiveImage.height);
 
-      routes.forEach((route, i) => {
-        c.setTransform(s, 0, 0, s, x, y);
-        c.lineCap = 'round';
-        c.lineWidth = 4;
-        const dotted = (from: number, to: number, color: string) => {
-          c.strokeStyle = color;
-          c.setLineDash([0.1, 12]);
-          c.beginPath();
-          for (let k = from; k <= to; k++) c.lineTo(route[k][0], route[k][1]);
-          c.stroke();
-          c.setLineDash([]);
-        };
-        // The whole figure faintly, and brightly as far as the scout has flown this time.
-        const flown = (t * 24 + i * 31) % (route.length + 40);
-        const at = Math.min(route.length - 1, Math.floor(flown));
-        dotted(0, route.length - 1, 'rgb(243 238 226 / 0.22)');
-        dotted(0, at, PAPER);
-
-        const [px, py] = route[at];
-        const [qx, qy] = route[Math.max(0, at - 1)];
-        const heading = at ? Math.atan2(py - qy, px - qx) : -Math.PI / 2;
-        // A waggle across the line of flight. The bee is drawn facing up.
-        const waggle = Math.sin(t * 14 + i * 2) * 3;
-        c.translate(px - Math.sin(heading) * waggle, py + Math.cos(heading) * waggle);
-        c.rotate(heading + Math.PI / 2);
-        c.scale(1 / s, 1 / s);
-        c.drawImage(beeImage, -beeImage.width / 2, -beeImage.height / 2);
-      });
-
-      // A few foragers drifting between the flowers.
-      for (let i = 0; i < 4; i++) {
-        const home = daisies[[0, 3, 4, 2][i]];
-        const a = t * (0.5 + i * 0.13) + i * 2;
-        const px = home.x + Math.cos(a) * 70 * s;
-        const py = home.y - home.image.height * 0.95 + Math.sin(a * 2) * 26 * s;
-        c.setTransform(0.6, 0, 0, 0.6, px, py);
-        c.rotate(Math.atan2(2 * Math.cos(a * 2) * 26, -Math.sin(a) * 70) + Math.PI / 2);
-        c.drawImage(beeImage, -beeImage.width / 2, -beeImage.height / 2);
+      // The first second eases from the even still frame into flashing.
+      const ease = Math.min(1, t);
+      for (const spot of bugs) {
+        // A soft rise and slower fade, then a dim wait. Never fully dark, so the number stays readable.
+        const beat = ((t / spot.period + spot.phase) % 1) * spot.period;
+        const flash = beat < 0.25 ? beat / 0.25 : Math.max(0, 1 - (beat - 0.25) / 0.9);
+        const lit = 0.75 + (0.18 + 0.82 * flash - 0.75) * ease;
+        const size = s * spot.size;
+        c.setTransform(size, 0, 0, size, x + spot.x * s, y + spot.y * s);
+        c.globalAlpha = lit;
+        // The halo swells with the flash.
+        const reach = (glow.width / s) * (1 + 0.7 * flash * ease);
+        c.drawImage(glow, -reach / 2, -reach / 2 + 0.6, reach, reach);
+        c.globalAlpha = 1;
+        c.rotate(spot.tilt);
+        bug(c, lit);
       }
     },
   };

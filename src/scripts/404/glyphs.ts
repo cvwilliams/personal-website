@@ -1,4 +1,4 @@
-// The number 404 as three pen strokes in a 445×180 box, sewn by sewing.ts and flown by apiary.ts.
+// The number 404 as three pen strokes in a 445×180 box, sewn by sewing.ts and spelled in lightning bugs by apiary.ts.
 const four = (x: number) => [
   [x + 90, 180],
   [x + 90, 0],
