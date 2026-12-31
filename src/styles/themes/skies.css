@@ -1,0 +1,386 @@
+/* Skies theme: each section is a different sky above the clouds. Cotton candy sunset (Now), a ring nebula (Projects), a
+   crescent moon (Thoughts), aurora (Resume) and iridescent clouds (About). It only restyles tokens, type and fields: layout,
+   transitions and structure are shared with Bauhaus. Applied when <html data-site-theme="skies"> (set before paint
+   by the inline script in Base.astro). They are photographs; About's alternates are drawn art rasterized by scripts/make-skies.mjs. */
+
+/* Instrument Serif (SIL Open Font License), declared here rather than through Astro's Fonts API, which would add
+   its rules to every page's weight. */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../../assets/fonts/skies/instrument-serif.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root[data-site-theme='skies'] :is(svg[data-art], .bees-art) {
+  display: none;
+}
+:root[data-site-theme='skies'] .grain::after {
+  display: none;
+}
+
+:root[data-site-theme='skies'] {
+  /* About's sky, its text color, the glow behind that text and the fallback color. To try another, replace this one
+     line with another from the list below (dark skies need light text, so the four travel together). */
+  --about-sky: url('../../assets/skies/about-iridescent.webp'); --about-ink: #f6f3ff; --about-shade: 8 14 34; --about-fill: #16243f;
+  /* --about-sky: url('../../assets/skies/extra-dawn-mist.webp'); --about-ink: #1d2d33; --about-shade: 255 250 240; --about-fill: #f6dccb; */
+  /* --about-sky: url('../../assets/skies/extra-after-the-rain.webp'); --about-ink: #14283f; --about-shade: 255 255 255; --about-fill: #bfd9f2; */
+  /* --about-sky: url('../../assets/skies/extra-golden-hour.webp'); --about-ink: #3a1d08; --about-shade: 255 236 190; --about-fill: #f6c26b; */
+  /* --about-sky: url('../../assets/skies/extra-blue-hour.webp'); --about-ink: #f4f6ff; --about-shade: 10 20 60; --about-fill: #2a4da8; */
+  /* --about-sky: url('../../assets/skies/extra-eclipse.webp'); --about-ink: #f4f6ff; --about-shade: 3 5 15; --about-fill: #0b1230; */
+  /* --about-sky: url('../../assets/skies/extra-milky-way.webp'); --about-ink: #f6efff; --about-shade: 8 4 20; --about-fill: #120b2e; */
+  /* --about-sky: url('../../assets/skies/extra-rainy-day.webp'); --about-ink: #0c1a24; --about-shade: 215 228 236; --about-fill: #8a9daa; */
+  /* --about-sky: url('../../assets/skies/extra-thunderhead.webp'); --about-ink: #f6f3ff; --about-shade: 24 22 46; --about-fill: #4b4a73; */
+
+  --sky-now: url('../../assets/skies/now-pastel.webp');
+  --sky-projects: url('../../assets/skies/projects-nebula.webp');
+  --sky-thoughts: url('../../assets/skies/thoughts-moon.webp');
+  --sky-resume: url('../../assets/skies/resume-aurora.webp');
+
+  --paper: #fbf4e6;
+  --ink: #141433;
+  --cream: #fbf4e6;
+  --gold: #e0a83a;
+  /* The hue tokens feed the map, listening and Spanish widgets: keep them in the palette. */
+  --red: #d4546e;
+  --blue: light-dark(#3556b8, #9ad0ff);
+  --yellow: #f2c66d;
+  --map-lived: light-dark(#3556b8, #9ad0ff);
+
+  --bg: light-dark(#f6ede4, #0d1030);
+  --text: light-dark(#141433, #f3f0ff);
+  --muted: light-dark(#575270, #b4b0d4);
+  --border: light-dark(#dccfc4, #2a2f5c);
+  --panel: light-dark(#fdf8f1, #161a42);
+  --shadow-color: light-dark(rgb(40 30 80 / 0.16), rgb(0 0 0 / 0.5));
+  --surface-hover: light-dark(#efe4da, #1b204c);
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+:root[data-site-theme='skies'] .ph-0 {
+  background: var(--yellow);
+  color: var(--ink);
+}
+:root[data-site-theme='skies'] .ph-1 {
+  background: #2b3f93;
+  color: var(--paper);
+}
+:root[data-site-theme='skies'] .ph-2 {
+  background: #ffb9a8;
+  color: var(--ink);
+}
+
+/* The skies keep their colors in dark mode; only the page around them changes. --shade is the rgb of the soft
+   glow or shadow behind the text, in each sky's own light or dark. */
+:root[data-site-theme='skies'] [data-section='now'] {
+  --sky: var(--sky-now);
+  --surface: #4f3d93;
+  --surface-hover: #594699;
+  --on-surface: #fff8fb;
+  --on-surface-muted: #f8e8f2;
+  --accent: light-dark(#6a3a8c, #e3b8ff);
+  --rule: rgb(255 248 251 / 0.45);
+  --shade: 40 14 70;
+  --sky-y: 100%;
+}
+:root[data-site-theme='skies'] [data-section='projects'] {
+  --sky: var(--sky-projects);
+  --surface: #12303c;
+  --surface-hover: #183a47;
+  --on-surface: #fff5f1;
+  --on-surface-muted: #f4e3e0;
+  --accent: light-dark(#a8243f, #ff93a0);
+  --rule: rgb(255 245 241 / 0.45);
+  --shade: 4 14 22;
+  --sky-y: 45%;
+}
+:root[data-site-theme='skies'] [data-section='thoughts'] {
+  --sky: var(--sky-thoughts);
+  --surface: #0b1b38;
+  --surface-hover: #112444;
+  --on-surface: #fbf1e2;
+  --on-surface-muted: #e8ddd0;
+  --accent: light-dark(#8a4a12, #ffbd73);
+  --rule: rgb(251 241 226 / 0.4);
+  --shade: 4 10 26;
+  --sky-y: 24%;
+}
+:root[data-site-theme='skies'] [data-section='resume'] {
+  --sky: var(--sky-resume);
+  --surface: #0e2440;
+  --surface-hover: #142d4c;
+  --on-surface: #ecfff4;
+  --on-surface-muted: #d6f0e2;
+  --accent: light-dark(#14683f, #8ff0a8);
+  --rule: rgb(236 255 244 / 0.4);
+  --shade: 4 12 28;
+  --sky-y: 80%;
+}
+:root[data-site-theme='skies'] [data-section='about'] {
+  --sky: var(--about-sky);
+  --surface: var(--about-fill);
+  --surface-hover: var(--about-fill);
+  --on-surface: var(--about-ink);
+  --on-surface-muted: var(--about-ink);
+  --accent: light-dark(#4a4a8c, #f6c890);
+  --rule: color-mix(in srgb, var(--about-ink) 40%, transparent);
+  --shade: var(--about-shade);
+  --sky-y: 85%;
+}
+
+/* The section accent is for text on the page background. Inside a field (tile or hero) it must stay the
+   field's own text color, as in global.css; the per-section blocks above are more specific and would win. */
+:root[data-site-theme='skies'] :is(.tiles .tile, .page .hero) {
+  --accent: var(--on-surface);
+  background-image: var(--veil, linear-gradient(#0000, #0000)), var(--sky);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Text on the sky. Titles are plain fills, so the shadow sits behind the letters. */
+:root[data-site-theme='skies'] :is(.tile-head h2, .tile-body, .hero-text) {
+  text-shadow:
+    0 1px 2px rgb(var(--shade) / 0.85),
+    0 0 10px rgb(var(--shade) / 0.65);
+}
+
+/* Heroes are wider than the tiles, so each sky is framed on its subject (--sky-y), and a veil in the sky's own tone
+   covers the text's side. */
+:root[data-site-theme='skies'] .page .hero {
+  background-position: center var(--sky-y);
+}
+:root[data-site-theme='skies'] .page .hero {
+  --veil: linear-gradient(rgb(var(--shade) / 0.66), rgb(var(--shade) / 0.66));
+}
+@media (min-width: 900px) {
+  :root[data-site-theme='skies'] .page .hero {
+    --veil: linear-gradient(90deg, rgb(var(--shade) / 0.7) 0 56%, rgb(var(--shade) / 0) 84%);
+  }
+}
+
+/* About's clouds are already dark behind the text, so shade only the lower left and leave the colors bright. */
+:root[data-site-theme='skies'] .page .hero:is([data-section='about'] *) {
+  --veil: radial-gradient(65% 100% at 0% 100%, rgb(var(--shade) / 0.72) 45%, rgb(var(--shade) / 0) 100%);
+}
+@media (max-width: 1023px) {
+  :root[data-site-theme='skies'] .page .hero:is([data-section='about'] *) {
+    --veil: radial-gradient(100% 120% at 0% 100%, rgb(var(--shade) / 0.74) 52%, rgb(var(--shade) / 0) 100%);
+  }
+}
+@media (max-width: 599px) {
+  :root[data-site-theme='skies'] .page .hero:is([data-section='about'] *) {
+    --veil: linear-gradient(rgb(var(--shade) / 0.66) 0 62%, rgb(var(--shade) / 0) 82%);
+  }
+}
+
+/* Tile veils: quieten a patch of sky only where text sits. */
+/* Now: light text over a sunset that brightens downward, so the shade gathers at lower left. */
+:root[data-site-theme='skies'] .tiles .tile[data-section='now'] {
+  --veil: radial-gradient(100% 90% at 0% 100%, rgb(var(--shade) / 0.8) 45%, rgb(var(--shade) / 0) 100%);
+}
+:root[data-site-theme='skies'] .tiles .tile[data-section='projects'] {
+  --veil: linear-gradient(90deg, rgb(var(--shade) / 0.74) 0 42%, rgb(var(--shade) / 0) 70%);
+}
+:root[data-site-theme='skies'] .tiles .tile[data-section='resume'] {
+  --veil: radial-gradient(90% 75% at 0% 100%, rgb(var(--shade) / 0.82) 45%, rgb(var(--shade) / 0) 100%);
+}
+/* Narrow tiles crop the sides: lean right so the moon stays whole. */
+@media (max-width: 599px) {
+  :root[data-site-theme='skies'] :is(.tiles .tile[data-section='thoughts'], .page [data-section='thoughts'] .hero) {
+    background-position: 82% var(--sky-y);
+  }
+}
+
+/* The morph from tile to hero paints one block in the section's sky (see global.css). */
+:root[data-site-theme='skies']::view-transition-group(field-now) {
+  background: var(--sky-now) center / cover #4f3d93;
+}
+:root[data-site-theme='skies']::view-transition-group(field-projects) {
+  background: var(--sky-projects) center / cover #12303c;
+}
+:root[data-site-theme='skies']::view-transition-group(field-thoughts) {
+  background: var(--sky-thoughts) center / cover #0b1b38;
+}
+:root[data-site-theme='skies']::view-transition-group(field-resume) {
+  background: var(--sky-resume) center / cover #0e2440;
+}
+:root[data-site-theme='skies']::view-transition-group(field-about) {
+  background: var(--about-sky) center / cover var(--about-fill);
+}
+
+/* Type: Instrument Serif for titles; body text stays Libre Franklin. It has one weight, so no synthetic bold. */
+:root[data-site-theme='skies'] :is(.tile-head h2, .hero h1, .badge h1, .prose h2, .prose h3) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+:root[data-site-theme='skies'] .tile-head h2 {
+  font-size: 3.5rem;
+}
+@media (min-width: 900px) {
+  :root[data-site-theme='skies'] .tile-head h2 {
+    font-size: clamp(3.75rem, 5.3vw, 4.25rem);
+  }
+}
+:root[data-site-theme='skies'] .hero h1 {
+  font-size: clamp(3rem, 8vw, 5rem);
+}
+
+/* The name badge is a round orbit label: cream, with a thin ring inside, a dashed one outside, a gold dot riding
+   the top of the orbit and the light/dark switch as a small moon at lower right. Sized in rem so it grows with
+   the reader's text size. */
+:root[data-site-theme='skies'] .badge {
+  --text: var(--ink);
+  --muted: #474266;
+  --border: #c9bda2;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 7.75rem;
+  height: 7.75rem;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 2px 18px var(--shadow-color);
+  text-align: center;
+  white-space: normal;
+}
+@media (max-width: 899px) {
+  :root[data-site-theme='skies'] .badge {
+    position: relative;
+    margin: 32px auto 22px;
+  }
+}
+:root[data-site-theme='skies'] .badge::before,
+:root[data-site-theme='skies'] .badge::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(20 20 51 / 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+:root[data-site-theme='skies'] .badge::after {
+  inset: -6px;
+  border: 1px dashed #b98c3c;
+}
+:root[data-site-theme='skies'] .badge-text {
+  align-items: center;
+  gap: 3px;
+}
+:root[data-site-theme='skies'] .badge-text::before {
+  content: '';
+  position: absolute;
+  z-index: 1; /* over the dashed orbit, which is painted later */
+  top: -10px;
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  /* It circles the badge's centre, so it stays on the dashed ring. */
+  transform-origin: 50% calc(3.875rem + 10px);
+  pointer-events: none;
+  animation: skies-orbit 24s linear infinite;
+}
+@keyframes skies-orbit {
+  to { transform: rotate(1turn); }
+}
+:root[data-site-theme='skies'] .badge h1 {
+  max-width: 5em;
+  font-size: 1.4375rem;
+  line-height: 0.95;
+}
+:root[data-site-theme='skies'] .badge-name {
+  text-decoration-thickness: 1px;
+}
+:root[data-site-theme='skies'] :is(.badge-arrow, .badge-dot) {
+  display: none;
+}
+/* The intro line doesn't fit in the circle; it stays readable to screen readers. */
+:root[data-site-theme='skies'] .badge-intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:root[data-site-theme='skies'] .badge-meta {
+  justify-content: center;
+  max-width: 4.5rem;
+  font-size: 0.5625rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+:root[data-site-theme='skies'] .badge .theme-toggle {
+  position: absolute;
+  z-index: 1;
+  right: -4px;
+  bottom: -4px;
+  width: 32px;
+  height: 32px;
+  background: var(--cream);
+  color: var(--ink);
+}
+@media (pointer: coarse) {
+  :root[data-site-theme='skies'] .badge .theme-toggle {
+    right: -12px;
+    bottom: -12px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* The inner corners of the tiles stay clear of the round badge. */
+@media (min-width: 900px) {
+  :root[data-site-theme='skies'] .tiles .tile:is([data-section='projects'], [data-section='resume']) {
+    padding-left: 64px;
+  }
+  :root[data-site-theme='skies'] .tiles .tile[data-section='thoughts'] {
+    padding-right: 64px;
+  }
+}
+/* No hover grow or shadow on the tiles in this theme; the shooting star below is the only hover effect. */
+:root[data-site-theme='skies'] .tiles .tile:not(.vt-active):is(:hover, :focus-visible) {
+  transform: none;
+}
+:root[data-site-theme='skies'] .tiles .tile:not(.vt-active):is(:hover, :focus-visible)::before {
+  opacity: 0;
+}
+
+/* Hover: a shooting star crosses the tile once, under the text. One thin layer (hosted by the empty art box, so
+   the rounded tile clips it), moved with transform and faded with opacity. It is invisible unless the animation
+   runs, so it stays away for reduced motion. */
+@keyframes skies-star {
+  0% { transform: rotate(22deg) translateX(-30%); opacity: 0; }
+  15%, 70% { opacity: 1; }
+  100% { transform: rotate(22deg) translateX(85%); opacity: 0; }
+}
+:root[data-site-theme='skies'] .tiles .tile .tile-art-clip::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: 0 0;
+  background: linear-gradient(90deg, #0000, #fff) left / 130px 100% no-repeat;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.9));
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-site-theme='skies'] .tiles .tile:not(.vt-active):is(:hover, :focus-visible) .tile-art-clip::after {
+  animation: skies-star 1.1s cubic-bezier(0.35, 0.1, 0.6, 1);
+}
+
+@media (forced-colors: active) {
+  :root[data-site-theme='skies'] :is(.tiles .tile, .page .hero) {
+    background-image: none;
+  }
+  :root[data-site-theme='skies'] :is(.badge::before, .badge::after, .badge-text::before, .tile-art-clip::after) {
+    display: none;
+  }
+}

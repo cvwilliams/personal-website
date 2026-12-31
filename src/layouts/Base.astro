@@ -3,6 +3,8 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 import '../styles/themes/bees.css';
 import '../styles/themes/fabric.css';
+// Skies is a separate file, linked only when that theme is chosen, to keep its CSS out of every page's weight.
+import skiesCss from '../styles/themes/skies.css?url';
 import faviconSvg from '../assets/icons/favicon.svg?url';
 import faviconIco from '../assets/icons/favicon.ico?url';
 import appleTouchIcon from '../assets/icons/apple-touch-icon.png?url';
@@ -47,10 +49,13 @@ const ogImageAlt =
     : `${site.name}: Now, Projects, Thoughts and Resume`);
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(pagePath(Astro.url), Astro.site);
+// The second inline script below picks the site theme (the look, not light/dark): Bauhaus unless the footer button
+// chose another one earlier in this browser session, set before first paint so there is no flash. (Comments live
+// here because inline scripts ship as written and count against the page-weight budget.)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skies-css={skiesCss}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,11 +87,13 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
       } catch {}
     </script>
     <script is:inline>
-      // Site theme (the look, not light/dark). Always Bauhaus unless the footer easter egg picked another
-      // one earlier in this browser session; set before first paint so there is no flash.
+      window.loadSkies = () =>
+        (window.skiesSheet ||= new Promise((done) =>
+          document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', blocking: 'render', href: document.documentElement.dataset.skiesCss, onload: done, onerror: done }))));
       try {
         const theme = sessionStorage.getItem('site-theme');
-        if (theme === 'bees' || theme === 'fabric') document.documentElement.dataset.siteTheme = theme;
+        if (/^(bees|fabric|skies)$/.test(theme)) document.documentElement.dataset.siteTheme = theme;
+        if (theme === 'skies') window.loadSkies();
       } catch {}
     </script>
 
