@@ -48,6 +48,8 @@ async function open(page, path, { theme }) {
     await document.fonts.ready;
     await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
   });
+  // The 404 screensaver arrives after load; reduced motion holds it on one frame.
+  if (path === '/this-page-does-not-exist') await page.locator(':root[data-scene]').waitFor();
 }
 
 const masks = (page) => [

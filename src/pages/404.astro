@@ -119,6 +119,17 @@ const year = new Date().getFullYear();
             </p>
             <p class="credit">Gift of a mistyped URL<br />404.{year}</p>
           </div>
+          <div class="copy copy-bees">
+            <p class="artist">{site.name}</p>
+            <p class="meta">Keeps bees, and broken links</p>
+            <h1><cite>Empty Comb (Page Not Found)</cite>, {year}</h1>
+            <p class="meta">Wax and pollen on HTTP</p>
+            <p class="note">
+              The keeper clearly meant to store something here. The scouts are still dancing out the directions, which
+              lead nowhere.
+            </p>
+            <p class="credit">Gift of a mistyped URL<br />Hive 404.{year}</p>
+          </div>
           <div class="copy copy-skies">
             <p class="artist">{site.name}</p>
             <p class="meta">Watches the sky, and the server logs</p>
@@ -175,10 +186,14 @@ const year = new Date().getFullYear();
 </Base>
 
 <script>
-  // Screensavers, one per theme so far: fetched only under that theme.
-  const theme = document.documentElement.dataset.siteTheme;
-  if (theme === 'skies') import('../scripts/404/satellite');
-  if (theme === 'fabric') import('../scripts/404/sewing');
+  // One screensaver per theme; only the current theme's is fetched. No theme chosen means Bauhaus.
+  const scenes: Record<string, () => Promise<unknown>> = {
+    bauhaus: () => import('../scripts/404/museum'),
+    bees: () => import('../scripts/404/apiary'),
+    fabric: () => import('../scripts/404/sewing'),
+    skies: () => import('../scripts/404/satellite'),
+  };
+  scenes[document.documentElement.dataset.siteTheme ?? 'bauhaus']?.();
 </script>
 
 <style>
@@ -356,20 +371,23 @@ const year = new Date().getFullYear();
     font-weight: 600;
     text-underline-offset: 3px;
   }
-  /* The Skies theme has its own artwork, and Skies and Fabric their own wall labels. */
+  /* The Skies theme has its own still artwork, and each other theme its own wall label. */
   .skies-art,
   .copy-skies,
+  .copy-bees,
   .copy-satellite,
   .copy-fabric {
     display: none;
   }
   :global(:root[data-site-theme='skies']) :is(.skies-art, .copy-skies),
+  :global(:root[data-site-theme='bees']) .copy-bees,
   :global(:root[data-site-theme='fabric']) .copy-fabric,
   :global(:root[data-scene='satellite']) .copy-satellite {
     display: block;
   }
   :global(:root[data-site-theme='skies']) .numerals:not(.skies-art),
   :global(:root[data-site-theme='skies']) .copy-bauhaus,
+  :global(:root[data-site-theme='bees']) .copy-bauhaus,
   :global(:root[data-site-theme='fabric']) .copy-bauhaus,
   :global(:root[data-scene='satellite']) .copy.copy-skies {
     display: none;

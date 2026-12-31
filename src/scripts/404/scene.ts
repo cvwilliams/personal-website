@@ -1,4 +1,5 @@
-// The 404 screensavers (satellite.ts under Skies, sewing.ts under Fabric): a canvas behind the whole page, a
+// The 404 screensavers (museum.ts under Bauhaus, apiary.ts under Bees, satellite.ts under Skies, sewing.ts under
+// Fabric): a canvas behind the whole page, a
 // stage where the wall art was (the focal subject goes there, so it never sits under the text) and a pause
 // button. Nothing on the page changes until the scene is ready, so if it can't start (no WebGL, an image that
 // won't load, forced colors) the still artwork stays.
@@ -93,6 +94,8 @@ export async function startScene(
     });
     scene.draw(time);
   };
+  // Size the canvas before the first frame: an observer's first callback comes after it.
+  resize();
   new ResizeObserver(resize).observe(document.body);
   set(playing);
 }

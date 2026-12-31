@@ -1,5 +1,6 @@
 // Fabric 404: free-motion embroidery. The needle stays put and the denim moves under it, stitching "404"; the
 // finished piece then feeds away and it starts over. World units put the needle's tip at (0, 0).
+import { GLYPHS } from './glyphs';
 import { loadImage, startScene, type Box } from './scene';
 import denim from '../../assets/fabric/denim.webp?url';
 
@@ -21,13 +22,7 @@ function stitches() {
       for (let k = 1; k <= n; k++) points.push([x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n, false]);
     }
   };
-  const four = (x: number) => line([[x + 90, 180], [x + 90, 0], [x, 120], [x + 125, 120]]);
-  four(0);
-  line(Array.from({ length: 41 }, (_, i) => {
-    const a = (i / 40) * Math.PI * 2 - Math.PI / 2;
-    return [230 + 55 * Math.cos(a), 90 + 90 * Math.sin(a)];
-  }));
-  four(320);
+  GLYPHS.forEach(line);
   return points;
 }
 
