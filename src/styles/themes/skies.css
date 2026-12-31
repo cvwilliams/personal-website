@@ -46,6 +46,21 @@
   --shadow-color: light-dark(rgb(40 30 80 / 0.16), rgb(0 0 0 / 0.5));
   --surface-hover: light-dark(#efe4da, #1b204c);
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  /* Each sky's soft shade (rgb) and the veils behind the text on its tile and its hero. */
+  --shade-now: 40 14 70;
+  --shade-projects: 4 14 22;
+  --shade-thoughts: 4 10 26;
+  --shade-resume: 4 12 28;
+  --tile-veil-now: radial-gradient(100% 90% at 0% 100%, rgb(var(--shade-now) / 0.8) 45%, rgb(var(--shade-now) / 0) 100%);
+  --tile-veil-projects: linear-gradient(90deg, rgb(var(--shade-projects) / 0.74) 0 42%, rgb(var(--shade-projects) / 0) 70%);
+  --tile-veil-thoughts: linear-gradient(#0000, #0000);
+  --tile-veil-resume: radial-gradient(90% 75% at 0% 100%, rgb(var(--shade-resume) / 0.82) 45%, rgb(var(--shade-resume) / 0) 100%);
+  --hero-veil-now: linear-gradient(rgb(var(--shade-now) / 0.66), rgb(var(--shade-now) / 0.66));
+  --hero-veil-projects: linear-gradient(rgb(var(--shade-projects) / 0.66), rgb(var(--shade-projects) / 0.66));
+  --hero-veil-thoughts: linear-gradient(rgb(var(--shade-thoughts) / 0.66), rgb(var(--shade-thoughts) / 0.66));
+  --hero-veil-resume: linear-gradient(rgb(var(--shade-resume) / 0.66), rgb(var(--shade-resume) / 0.66));
+  --hero-veil-about: radial-gradient(65% 100% at 0% 100%, rgb(var(--about-shade) / 0.72) 45%, rgb(var(--about-shade) / 0) 100%);
 }
 
 :root[data-site-theme='skies'] .ph-0 {
@@ -71,7 +86,7 @@
   --on-surface-muted: #f8e8f2;
   --accent: light-dark(#6a3a8c, #e3b8ff);
   --rule: rgb(255 248 251 / 0.45);
-  --shade: 40 14 70;
+  --shade: var(--shade-now);
   --sky-y: 100%;
 }
 :root[data-site-theme='skies'] [data-section='projects'] {
@@ -82,7 +97,7 @@
   --on-surface-muted: #f4e3e0;
   --accent: light-dark(#a8243f, #ff93a0);
   --rule: rgb(255 245 241 / 0.45);
-  --shade: 4 14 22;
+  --shade: var(--shade-projects);
   --sky-y: 45%;
 }
 :root[data-site-theme='skies'] [data-section='thoughts'] {
@@ -93,7 +108,7 @@
   --on-surface-muted: #e8ddd0;
   --accent: light-dark(#8a4a12, #ffbd73);
   --rule: rgb(251 241 226 / 0.4);
-  --shade: 4 10 26;
+  --shade: var(--shade-thoughts);
   --sky-y: 24%;
 }
 :root[data-site-theme='skies'] [data-section='resume'] {
@@ -104,7 +119,7 @@
   --on-surface-muted: #d6f0e2;
   --accent: light-dark(#14683f, #8ff0a8);
   --rule: rgb(236 255 244 / 0.4);
-  --shade: 4 12 28;
+  --shade: var(--shade-resume);
   --sky-y: 80%;
 }
 :root[data-site-theme='skies'] [data-section='about'] {
@@ -125,7 +140,7 @@
   --accent: var(--on-surface);
   background-image: var(--veil, linear-gradient(#0000, #0000)), var(--sky);
   background-size: cover;
-  background-position: center;
+  background-position: center var(--sky-y);
 }
 
 /* Text on the sky. Titles are plain fills, so the shadow sits behind the letters. */
@@ -135,45 +150,53 @@
     0 0 10px rgb(var(--shade) / 0.65);
 }
 
-/* Heroes are wider than the tiles, so each sky is framed on its subject (--sky-y), and a veil in the sky's own tone
-   covers the text's side. */
-:root[data-site-theme='skies'] .page .hero {
-  background-position: center var(--sky-y);
+/* Heroes are wider than the tiles, so each sky is framed on its subject (--sky-y, on the tile too, so the morph
+   lines up), and a veil in the sky's own tone covers the text's side. */
+:root[data-site-theme='skies'] .page:is([data-section='now']) .hero {
+  --veil: var(--hero-veil-now);
 }
-:root[data-site-theme='skies'] .page .hero {
-  --veil: linear-gradient(rgb(var(--shade) / 0.66), rgb(var(--shade) / 0.66));
+:root[data-site-theme='skies'] .page:is([data-section='projects']) .hero {
+  --veil: var(--hero-veil-projects);
+}
+:root[data-site-theme='skies'] .page:is([data-section='thoughts']) .hero {
+  --veil: var(--hero-veil-thoughts);
+}
+:root[data-site-theme='skies'] .page:is([data-section='resume']) .hero {
+  --veil: var(--hero-veil-resume);
+}
+:root[data-site-theme='skies'] .page:is([data-section='about']) .hero {
+  --veil: var(--hero-veil-about);
 }
 @media (min-width: 900px) {
-  :root[data-site-theme='skies'] .page .hero {
-    --veil: linear-gradient(90deg, rgb(var(--shade) / 0.7) 0 56%, rgb(var(--shade) / 0) 84%);
+  :root[data-site-theme='skies'] {
+    --hero-veil-now: linear-gradient(90deg, rgb(var(--shade-now) / 0.7) 0 56%, rgb(var(--shade-now) / 0) 84%);
+    --hero-veil-projects: linear-gradient(90deg, rgb(var(--shade-projects) / 0.7) 0 56%, rgb(var(--shade-projects) / 0) 84%);
+    --hero-veil-thoughts: linear-gradient(90deg, rgb(var(--shade-thoughts) / 0.7) 0 56%, rgb(var(--shade-thoughts) / 0) 84%);
+    --hero-veil-resume: linear-gradient(90deg, rgb(var(--shade-resume) / 0.7) 0 56%, rgb(var(--shade-resume) / 0) 84%);
   }
 }
 
 /* About's clouds are already dark behind the text, so shade only the lower left and leave the colors bright. */
-:root[data-site-theme='skies'] .page .hero:is([data-section='about'] *) {
-  --veil: radial-gradient(65% 100% at 0% 100%, rgb(var(--shade) / 0.72) 45%, rgb(var(--shade) / 0) 100%);
-}
 @media (max-width: 1023px) {
-  :root[data-site-theme='skies'] .page .hero:is([data-section='about'] *) {
-    --veil: radial-gradient(100% 120% at 0% 100%, rgb(var(--shade) / 0.74) 52%, rgb(var(--shade) / 0) 100%);
+  :root[data-site-theme='skies'] {
+    --hero-veil-about: radial-gradient(100% 120% at 0% 100%, rgb(var(--about-shade) / 0.74) 52%, rgb(var(--about-shade) / 0) 100%);
   }
 }
 @media (max-width: 599px) {
-  :root[data-site-theme='skies'] .page .hero:is([data-section='about'] *) {
-    --veil: linear-gradient(rgb(var(--shade) / 0.66) 0 62%, rgb(var(--shade) / 0) 82%);
+  :root[data-site-theme='skies'] {
+    --hero-veil-about: linear-gradient(rgb(var(--about-shade) / 0.66) 0 62%, rgb(var(--about-shade) / 0) 82%);
   }
 }
 
 /* Tile veils: quieten a patch of sky only where text sits. */
-/* Now: light text over a sunset that brightens downward, so the shade gathers at lower left. */
 :root[data-site-theme='skies'] .tiles .tile[data-section='now'] {
-  --veil: radial-gradient(100% 90% at 0% 100%, rgb(var(--shade) / 0.8) 45%, rgb(var(--shade) / 0) 100%);
+  --veil: var(--tile-veil-now);
 }
 :root[data-site-theme='skies'] .tiles .tile[data-section='projects'] {
-  --veil: linear-gradient(90deg, rgb(var(--shade) / 0.74) 0 42%, rgb(var(--shade) / 0) 70%);
+  --veil: var(--tile-veil-projects);
 }
 :root[data-site-theme='skies'] .tiles .tile[data-section='resume'] {
-  --veil: radial-gradient(90% 75% at 0% 100%, rgb(var(--shade) / 0.82) 45%, rgb(var(--shade) / 0) 100%);
+  --veil: var(--tile-veil-resume);
 }
 /* Narrow tiles crop the sides: lean right so the moon stays whole. */
 @media (max-width: 599px) {
@@ -182,21 +205,78 @@
   }
 }
 
-/* The morph from tile to hero paints one block in the section's sky (see global.css). */
+/* The morph from tile to hero paints one block in the section's sky (see global.css), framed as both ends are. */
 :root[data-site-theme='skies']::view-transition-group(field-now) {
-  background: var(--sky-now) center / cover #4f3d93;
+  background: var(--sky-now) center 100% / cover #4f3d93;
 }
 :root[data-site-theme='skies']::view-transition-group(field-projects) {
-  background: var(--sky-projects) center / cover #12303c;
+  background: var(--sky-projects) center 45% / cover #12303c;
 }
 :root[data-site-theme='skies']::view-transition-group(field-thoughts) {
-  background: var(--sky-thoughts) center / cover #0b1b38;
+  background: var(--sky-thoughts) center 24% / cover #0b1b38;
 }
 :root[data-site-theme='skies']::view-transition-group(field-resume) {
-  background: var(--sky-resume) center / cover #0e2440;
+  background: var(--sky-resume) center 80% / cover #0e2440;
 }
 :root[data-site-theme='skies']::view-transition-group(field-about) {
-  background: var(--about-sky) center / cover var(--about-fill);
+  background: var(--about-sky) center 85% / cover var(--about-fill);
+}
+@media (max-width: 599px) {
+  :root[data-site-theme='skies']::view-transition-group(field-thoughts) {
+    background-position: 82% 24%;
+  }
+}
+/* The veils cross over as the block grows or shrinks. The snapshots' pixels are pushed out of view, leaving only
+   their backgrounds: the veil being left and the one being arrived at. */
+:root[data-site-theme='skies']::view-transition-image-pair(field-now),
+:root[data-site-theme='skies']::view-transition-image-pair(field-projects),
+:root[data-site-theme='skies']::view-transition-image-pair(field-thoughts),
+:root[data-site-theme='skies']::view-transition-image-pair(field-resume) {
+  visibility: visible;
+}
+:root[data-site-theme='skies']::view-transition-old(field-now),
+:root[data-site-theme='skies']::view-transition-old(field-projects),
+:root[data-site-theme='skies']::view-transition-old(field-thoughts),
+:root[data-site-theme='skies']::view-transition-old(field-resume),
+:root[data-site-theme='skies']::view-transition-new(field-now),
+:root[data-site-theme='skies']::view-transition-new(field-projects),
+:root[data-site-theme='skies']::view-transition-new(field-thoughts),
+:root[data-site-theme='skies']::view-transition-new(field-resume) {
+  height: 100%;
+  object-position: -200vmax 0;
+  mix-blend-mode: normal;
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-old(field-now),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-new(field-now) {
+  background: var(--tile-veil-now);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-new(field-now),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-old(field-now) {
+  background: var(--hero-veil-now);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-old(field-projects),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-new(field-projects) {
+  background: var(--tile-veil-projects);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-new(field-projects),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-old(field-projects) {
+  background: var(--hero-veil-projects);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-old(field-thoughts),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-new(field-thoughts) {
+  background: var(--tile-veil-thoughts);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-new(field-thoughts),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-old(field-thoughts) {
+  background: var(--hero-veil-thoughts);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-old(field-resume),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-new(field-resume) {
+  background: var(--tile-veil-resume);
+}
+:root[data-site-theme='skies']:has(.page)::view-transition-new(field-resume),
+:root[data-site-theme='skies']:has(.tiles)::view-transition-old(field-resume) {
+  background: var(--hero-veil-resume);
 }
 
 /* Type: Instrument Serif for titles; body text stays Libre Franklin. It has one weight, so no synthetic bold. */
@@ -309,7 +389,7 @@
 }
 :root[data-site-theme='skies'] .badge .theme-toggle {
   position: absolute;
-  z-index: 1;
+  z-index: 2; /* the orbiting dot passes underneath */
   right: -4px;
   bottom: -4px;
   width: 32px;
@@ -371,6 +451,12 @@
 @media (forced-colors: active) {
   :root[data-site-theme='skies'] :is(.tiles .tile, .page .hero) {
     background-image: none;
+  }
+  :root[data-site-theme='skies']::view-transition-image-pair(field-now),
+  :root[data-site-theme='skies']::view-transition-image-pair(field-projects),
+  :root[data-site-theme='skies']::view-transition-image-pair(field-thoughts),
+  :root[data-site-theme='skies']::view-transition-image-pair(field-resume) {
+    visibility: hidden;
   }
   :root[data-site-theme='skies'] :is(.badge::before, .badge::after, .badge-text::before, .tile-art-clip::after) {
     display: none;

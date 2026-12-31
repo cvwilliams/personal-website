@@ -19,7 +19,8 @@ vec2 uv(vec3 v,float shift){return vec2(fract(atan(v.x,v.z)/6.28318+shift),.5-as
 void main(){
   vec2 q=(gl_FragCoord.xy-center)/radius;
   float r=length(q);
-  vec3 sun=normalize(vec3(.6,.55,.45));
+  // Off to the right and low, so the day–night line crosses the visible cap: city lights on the left, day on the right.
+  vec3 sun=normalize(vec3(.85,.3,.38));
   vec2 cell=floor(gl_FragCoord.xy/2.);
   float star=step(.998,hash(cell))*hash(cell+1.)*(.75+.25*sin(t*1.5+hash(cell+2.)*6.28));
   vec3 col=vec3(.008,.015,.04)+star;
