@@ -1,0 +1,88 @@
+/* The 404 screensavers (scripts/404/). Added to the page only once a scene is ready to show. Both are night scenes,
+   so the page over them always uses the dark tokens. */
+:root[data-scene] {
+  color-scheme: dark;
+}
+:root[data-scene] body {
+  position: relative;
+  min-height: 100vh;
+}
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:root[data-scene] .gallery {
+  position: relative;
+}
+:root[data-scene] .exhibit .artwork .numerals.numerals,
+:root[data-scene] .top .theme-toggle {
+  display: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 5 / 4;
+}
+.stage[hidden] {
+  display: none;
+}
+@media (min-width: 900px) {
+  .stage {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    min-height: min(68vh, 620px);
+  }
+  :root[data-scene] .exits {
+    align-self: start;
+  }
+}
+
+:root[data-scene] :is(.home-link, .scene-pause) {
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+}
+.scene-pause {
+  min-height: 44px;
+  margin-left: auto;
+  font: 700 0.8125rem/1 var(--font-label);
+  cursor: pointer;
+}
+:root[data-scene] :is(.label, .exits) {
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+}
+:root[data-scene='sewing'] :is(.label, .exits) {
+  border-radius: 4px;
+  outline: 2px dashed var(--yellow);
+  outline-offset: -7px;
+}
+
+.signal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #f6f1e0;
+  text-shadow: 0 1px 8px #000;
+}
+.signal span {
+  display: block;
+  font-size: 4rem;
+  line-height: 1;
+}

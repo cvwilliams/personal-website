@@ -106,6 +106,7 @@ const year = new Date().getFullYear();
           </g>
           <path class="spark fallen" d="M72 244Q72 256 84 256Q72 256 72 268Q72 256 60 256Q72 256 72 244Z" />
         </svg>
+        <div class="stage" hidden></div>
         <figcaption class="label">
           <div class="copy copy-bauhaus">
             <p class="artist">{site.name}</p>
@@ -129,6 +130,28 @@ const year = new Date().getFullYear();
             </p>
             <p class="credit">Gift of a mistyped URL<br />Right ascension 404.{year}</p>
           </div>
+          <div class="copy copy-satellite">
+            <p class="artist">{site.name}</p>
+            <p class="meta">Watches the sky, and the server logs</p>
+            <h1><cite>Signal Lost (Page Not Found)</cite>, {year}</h1>
+            <p class="meta">Imagery: NASA Earth Observatory</p>
+            <p class="note">
+              The last transmission came from an address that isn't there. The satellites are still listening on
+              every pass.
+            </p>
+            <p class="credit">Gift of a mistyped URL<br />Orbit 404.{year}</p>
+          </div>
+          <div class="copy copy-fabric">
+            <p class="artist">{site.name}</p>
+            <p class="meta">Lives and works in New York</p>
+            <h1><cite>Dropped Stitch (Page Not Found)</cite>, {year}</h1>
+            <p class="meta">Cotton thread on denim</p>
+            <p class="note">
+              The tailor clearly meant to send you somewhere. The machine keeps sewing the same three figures until
+              someone finds the pattern.
+            </p>
+            <p class="credit">Gift of a mistyped URL<br />Pattern no. 404.{year}</p>
+          </div>
         </figcaption>
       </figure>
 
@@ -150,6 +173,13 @@ const year = new Date().getFullYear();
     </main>
   </div>
 </Base>
+
+<script>
+  // Screensavers, one per theme so far: fetched only under that theme.
+  const theme = document.documentElement.dataset.siteTheme;
+  if (theme === 'skies') import('../scripts/404/satellite');
+  if (theme === 'fabric') import('../scripts/404/sewing');
+</script>
 
 <style>
   .gallery {
@@ -326,16 +356,22 @@ const year = new Date().getFullYear();
     font-weight: 600;
     text-underline-offset: 3px;
   }
-  /* The Skies theme has its own artwork and wall label. */
+  /* The Skies theme has its own artwork, and Skies and Fabric their own wall labels. */
   .skies-art,
-  .copy-skies {
+  .copy-skies,
+  .copy-satellite,
+  .copy-fabric {
     display: none;
   }
-  :global(:root[data-site-theme='skies']) .skies-art,
-  :global(:root[data-site-theme='skies']) .copy-skies {
+  :global(:root[data-site-theme='skies']) :is(.skies-art, .copy-skies),
+  :global(:root[data-site-theme='fabric']) .copy-fabric,
+  :global(:root[data-scene='satellite']) .copy-satellite {
     display: block;
   }
-  :global(:root[data-site-theme='skies']) :is(.numerals:not(.skies-art), .copy-bauhaus) {
+  :global(:root[data-site-theme='skies']) .numerals:not(.skies-art),
+  :global(:root[data-site-theme='skies']) .copy-bauhaus,
+  :global(:root[data-site-theme='fabric']) .copy-bauhaus,
+  :global(:root[data-scene='satellite']) .copy.copy-skies {
     display: none;
   }
 
