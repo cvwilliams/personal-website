@@ -355,18 +355,10 @@
   /* It circles the badge's centre, so it stays on the dashed ring. */
   transform-origin: 50% calc(3.875rem + 10px);
   pointer-events: none;
-  animation:
-    skies-orbit 24s linear infinite,
-    skies-under 24s linear infinite;
+  animation: skies-orbit 24s linear infinite;
 }
 @keyframes skies-orbit {
   to { transform: rotate(1turn); }
-}
-/* The toggle sits on the orbit at 135deg (3/8 of a lap). The dot also fades out there, so it passes under in
-   browsers that paint the moving dot over the button. */
-@keyframes skies-under {
-  0%, 31%, 44%, 100% { opacity: 1; }
-  33%, 42% { opacity: 0; }
 }
 :root[data-site-theme='skies'] .badge h1 {
   max-width: 5em;
@@ -398,6 +390,7 @@
 :root[data-site-theme='skies'] .badge .theme-toggle {
   position: absolute;
   z-index: 2; /* the orbiting dot passes underneath */
+  transform: translateZ(0); /* Safari needs the button on its own layer, or it paints the moving dot on top */
   right: -4px;
   bottom: -4px;
   width: 32px;
