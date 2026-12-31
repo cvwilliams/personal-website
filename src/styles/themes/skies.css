@@ -390,6 +390,7 @@
 :root[data-site-theme='skies'] .badge .theme-toggle {
   position: absolute;
   z-index: 2; /* the orbiting dot passes underneath */
+  transform: translateZ(0); /* Safari needs the button on its own layer, or it paints the moving dot on top */
   right: -4px;
   bottom: -4px;
   width: 32px;
