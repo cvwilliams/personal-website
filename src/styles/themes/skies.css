@@ -1,7 +1,7 @@
 /* Skies theme: each section is a different sky above the clouds. Cotton candy sunset (Now), a ring nebula (Projects), a
    crescent moon (Thoughts), aurora (Resume) and iridescent clouds (About). It only restyles tokens, type and fields: layout,
    transitions and structure are shared with Bauhaus. Applied when <html data-site-theme="skies"> (set before paint
-   by the inline script in Base.astro). They are photographs; About's alternates are drawn art rasterized by scripts/make-skies.mjs. */
+   by the inline script in Base.astro). All are photographs. */
 
 /* Instrument Serif (SIL Open Font License), declared here rather than through Astro's Fonts API, which would add
    its rules to every page's weight. */
@@ -19,17 +19,9 @@
 }
 
 :root[data-site-theme='skies'] {
-  /* About's sky, its text color, the glow behind that text and the fallback color. To try another, replace this one
-     line with another from the list below (dark skies need light text, so the four travel together). */
+  /* About's sky, its text color, the glow behind that text and the fallback color travel together: a light sky
+     would need dark text. */
   --about-sky: url('../../assets/skies/about-iridescent.webp'); --about-ink: #f6f3ff; --about-shade: 8 14 34; --about-fill: #16243f;
-  /* --about-sky: url('../../assets/skies/extra-dawn-mist.webp'); --about-ink: #1d2d33; --about-shade: 255 250 240; --about-fill: #f6dccb; */
-  /* --about-sky: url('../../assets/skies/extra-after-the-rain.webp'); --about-ink: #14283f; --about-shade: 255 255 255; --about-fill: #bfd9f2; */
-  /* --about-sky: url('../../assets/skies/extra-golden-hour.webp'); --about-ink: #3a1d08; --about-shade: 255 236 190; --about-fill: #f6c26b; */
-  /* --about-sky: url('../../assets/skies/extra-blue-hour.webp'); --about-ink: #f4f6ff; --about-shade: 10 20 60; --about-fill: #2a4da8; */
-  /* --about-sky: url('../../assets/skies/extra-eclipse.webp'); --about-ink: #f4f6ff; --about-shade: 3 5 15; --about-fill: #0b1230; */
-  /* --about-sky: url('../../assets/skies/extra-milky-way.webp'); --about-ink: #f6efff; --about-shade: 8 4 20; --about-fill: #120b2e; */
-  /* --about-sky: url('../../assets/skies/extra-rainy-day.webp'); --about-ink: #0c1a24; --about-shade: 215 228 236; --about-fill: #8a9daa; */
-  /* --about-sky: url('../../assets/skies/extra-thunderhead.webp'); --about-ink: #f6f3ff; --about-shade: 24 22 46; --about-fill: #4b4a73; */
 
   --sky-now: url('../../assets/skies/now-pastel.webp');
   --sky-projects: url('../../assets/skies/projects-nebula.webp');
