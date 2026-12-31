@@ -162,6 +162,7 @@ const year = new Date().getFullYear();
       <nav class="exits" aria-label="Exits">
         <a class="lobby" href="/">
           <span class="copy copy-bauhaus">Return to the lobby</span><span class="copy copy-bees">Back to the hive</span><span class="copy copy-fabric">Back to the workshop</span><span class="copy copy-skies">Return to ground control</span>
+          {' '}
           <span aria-hidden="true">→</span>
         </a>
         <p class="other" id="other-pages">
@@ -184,14 +185,13 @@ const year = new Date().getFullYear();
 </Base>
 
 <script>
-  // One screensaver per theme; only the current theme's is fetched. No theme chosen means Bauhaus.
+  // One screensaver per theme, only the current theme's fetched. Bauhaus (no theme chosen) keeps the still art.
   const scenes: Record<string, () => Promise<unknown>> = {
-    bauhaus: () => import('../scripts/404/museum'),
     bees: () => import('../scripts/404/apiary'),
     fabric: () => import('../scripts/404/sewing'),
     skies: () => import('../scripts/404/satellite'),
   };
-  scenes[document.documentElement.dataset.siteTheme ?? 'bauhaus']?.();
+  scenes[document.documentElement.dataset.siteTheme ?? '']?.();
 </script>
 
 <style>

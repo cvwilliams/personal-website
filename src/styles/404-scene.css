@@ -1,5 +1,5 @@
 /* The 404 screensavers (scripts/404/). Added to the page only once a scene is ready to show. All are night scenes,
-   so the page over them uses the dark tokens (the museum's wall label stays paper). */
+   so the page over them uses the dark tokens. */
 :root[data-scene] {
   color-scheme: dark;
 }
@@ -87,11 +87,6 @@
   line-height: 1;
 }
 
-:root[data-scene='museum'] :is(.label, .exits) {
-  color-scheme: light;
-  border-radius: 2px;
-  box-shadow: 0 14px 34px rgb(0 0 0 / 0.55);
-}
 :root[data-scene='apiary'] :is(.label, .exits) {
   box-shadow:
     inset 0 0 0 1px var(--gold),
