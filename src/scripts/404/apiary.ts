@@ -1,6 +1,5 @@
-// Bees 404: the apiary at dusk. Lightning bugs hang still in a loose "404" above the hives and flash, each in its
-// own time. The still frame (reduced motion) shows them all evenly lit.
-import { GLYPHS } from './glyphs';
+// Bees 404: the apiary at dusk. Lightning bugs hover in a loose "404" above the hives, drifting a little and
+// flashing, each in its own time. The still frame (reduced motion) shows them all evenly lit, in place.
 import { loadImage, startScene, type Box } from './scene';
 import hives from '../../assets/bees/hives.svg?url';
 
@@ -9,30 +8,41 @@ const [FOREST, MEADOW] = ['#14301f', '#0c2014'];
 /** A repeatable scatter from 0 to 1, so the bugs keep their places from visit to visit. */
 const rand = (n: number) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
 
-/** Evenly spaced places along the three figures, each nudged off the line. */
+/** As few places as will still read as "404": one at each corner and just enough between, evenly spaced. */
+const four = (x: number) =>
+  [
+    // Diagonal, down from the top.
+    [90, 0],
+    [67, 31],
+    [45, 62],
+    [22, 93],
+    [0, 124],
+    // Crossbar.
+    [30, 124],
+    [60, 124],
+    [90, 124],
+    [125, 124],
+    // Upright.
+    [90, 31],
+    [90, 62],
+    [90, 93],
+    [90, 152],
+    [90, 180],
+  ].map(([px, py]) => [x + px, py]);
+
+const zero = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2 - Math.PI / 2;
+  return [222 + 52 * Math.cos(a), 90 + 90 * Math.sin(a)];
+});
+
+/** Each place nudged, with its bug's own tilt, size and timing. */
 function scatter() {
-  const spots: { x: number; y: number }[] = [];
-  for (const stroke of GLYPHS) {
-    let next = 0;
-    for (let i = 1; i < stroke.length; i++) {
-      const [x0, y0] = stroke[i - 1];
-      const [x1, y1] = stroke[i];
-      const length = Math.hypot(x1 - x0, y1 - y0);
-      for (; next <= length; next += 21) {
-        const x = x0 + ((x1 - x0) * next) / length;
-        const y = y0 + ((y1 - y0) * next) / length;
-        // Where strokes cross or close, one bug is enough.
-        if (spots.every((spot) => Math.hypot(spot.x - x, spot.y - y) > 14)) spots.push({ x, y });
-      }
-      next -= length;
-    }
-  }
-  return spots.map(({ x, y }, i) => ({
-    x: x + (rand(i) - 0.5) * 9,
-    y: y + (rand(i + 101) - 0.5) * 9,
+  return [...four(-18), ...zero, ...four(338)].map(([x, y], i) => ({
+    x: x + (rand(i) - 0.5) * 5,
+    y: y + (rand(i + 101) - 0.5) * 5,
     tilt: (rand(i + 202) - 0.5) * 2.2,
-    size: 0.8 + rand(i + 303) * 0.45,
-    period: 2.6 + rand(i + 404) * 2.8,
+    size: 1 + rand(i + 303) * 0.25,
+    period: 6 + rand(i + 404) * 5,
     phase: rand(i + 505),
   }));
 }
@@ -136,18 +146,22 @@ startScene('apiary', 0, async (canvas) => {
       // The first second eases from the even still frame into flashing.
       const ease = Math.min(1, t);
       for (const spot of bugs) {
-        // A soft rise and slower fade, then a dim wait. Never fully dark, so the number stays readable.
+        // A slow, gentle swell and fade, then a long wait at a steady dim glow.
         const beat = ((t / spot.period + spot.phase) % 1) * spot.period;
-        const flash = beat < 0.25 ? beat / 0.25 : Math.max(0, 1 - (beat - 0.25) / 0.9);
-        const lit = 0.75 + (0.18 + 0.82 * flash - 0.75) * ease;
+        const flash = beat < 3.6 ? Math.sin((beat / 3.6) * Math.PI) ** 2 : 0;
+        const lit = 0.75 + (0.5 + 0.4 * flash - 0.75) * ease;
         const size = s * spot.size;
-        c.setTransform(size, 0, 0, size, x + spot.x * s, y + spot.y * s);
+        // A small wander around its place: two slow waves each way, so the path never quite repeats.
+        const turn = spot.phase * Math.PI * 2;
+        const dx = (Math.sin(t * 0.9 + turn) * 2.5 + Math.sin(t * 2.1 + turn * 3)) * ease;
+        const dy = (Math.cos(t * 1.1 + turn * 2) * 2.5 + Math.sin(t * 2.6 + turn)) * ease;
+        c.setTransform(size, 0, 0, size, x + (spot.x + dx) * s, y + (spot.y + dy) * s);
         c.globalAlpha = lit;
-        // The halo swells with the flash.
-        const reach = (glow.width / s) * (1 + 0.7 * flash * ease);
+        // The halo swells a little with the flash.
+        const reach = (glow.width / s) * (1 + 0.2 * flash * ease);
         c.drawImage(glow, -reach / 2, -reach / 2 + 0.6, reach, reach);
         c.globalAlpha = 1;
-        c.rotate(spot.tilt);
+        c.rotate(spot.tilt + dx * 0.05);
         bug(c, lit);
       }
     },
