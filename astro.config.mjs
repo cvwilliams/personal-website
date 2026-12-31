@@ -33,6 +33,8 @@ export default defineConfig({
       weights: [500, 600],
       styles: ['normal'],
       subsets: ['latin'],
+      // No generated fallback rule (it would add weight to every page).
+      optimizedFallbacks: false,
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
     {
@@ -43,6 +45,8 @@ export default defineConfig({
       weights: [400],
       styles: ['normal'],
       subsets: ['latin'],
+      // No generated fallback rule (it would add weight to every page).
+      optimizedFallbacks: false,
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
     {
@@ -53,6 +57,8 @@ export default defineConfig({
       weights: [400],
       styles: ['normal'],
       subsets: ['latin'],
+      // No generated fallback rule (it would add weight to every page).
+      optimizedFallbacks: false,
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
     {
@@ -63,6 +69,8 @@ export default defineConfig({
       weights: [400],
       styles: ['normal'],
       subsets: ['latin'],
+      // No generated fallback rule (it would add weight to every page).
+      optimizedFallbacks: false,
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
   ],

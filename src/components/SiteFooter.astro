@@ -122,12 +122,13 @@ const year = new Date().getFullYear();
 </style>
 
 <script>
-  // Cycle the site theme: Bauhaus → Bees → Fabric → Bauhaus. The choice lasts for this browser session
+  // Cycle the site theme: Bauhaus → Bees → Fabric → Skies → Bauhaus. The choice lasts for this browser session
   // (sessionStorage); a new session starts on Bauhaus again.
   const themes = [
     { id: 'bauhaus', label: 'Bauhaus' },
     { id: 'bees', label: 'Bees' },
     { id: 'fabric', label: 'Fabric' },
+    { id: 'skies', label: 'Skies' },
   ];
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('[data-theme-cycle]');
@@ -162,7 +163,9 @@ const year = new Date().getFullYear();
     });
   }
 
-  function setTheme(id: string) {
+  async function setTheme(id: string) {
+    // Skies has its own stylesheet (see Base.astro): have it in place before switching.
+    if (id === 'skies') await (window as Window & { loadSkies?: () => Promise<unknown> }).loadSkies?.();
     const apply = () => {
       if (id === 'bauhaus') delete root.dataset.siteTheme;
       else root.dataset.siteTheme = id;

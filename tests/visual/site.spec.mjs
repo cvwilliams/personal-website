@@ -1,5 +1,5 @@
 // Visual regression tests: full-page screenshots of the built site across the three site themes
-// (Bauhaus, Bees, Fabric), light and dark, desktop and phone.
+// (Bauhaus, Bees, Fabric, Skies), light and dark, desktop and phone.
 //
 // Everything that varies run to run is pinned: the New York clock (fixed time), the per-session art
 // shuffle (seeded Math.random), animations (reduced motion), lazy images (forced eager) and content that
@@ -9,7 +9,7 @@ import { expect, test } from '@playwright/test';
 const DESKTOP = { width: 1280, height: 800 };
 const PHONE = { width: 390, height: 844 };
 
-const THEMES = ['bauhaus', 'bees', 'fabric'];
+const THEMES = ['bauhaus', 'bees', 'fabric', 'skies'];
 const SCHEMES = ['light', 'dark'];
 
 const INNER = [
@@ -124,8 +124,8 @@ test.describe('inner pages · bauhaus · dark', () => {
   }
 });
 
-// The other two themes restyle section heroes and prose, so check one of each.
-for (const theme of ['bees', 'fabric']) {
+// The other themes restyle section heroes and prose, so check one of each.
+for (const theme of ['bees', 'fabric', 'skies']) {
   test.describe(`inner pages · ${theme}`, () => {
     for (const name of ['resume', 'thought']) {
       const path = INNER.find(([n]) => n === name)[1];
