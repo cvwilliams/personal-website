@@ -106,6 +106,7 @@ const year = new Date().getFullYear();
           </g>
           <path class="spark fallen" d="M72 244Q72 256 84 256Q72 256 72 268Q72 256 60 256Q72 256 72 244Z" />
         </svg>
+        <div class="stage" hidden></div>
         <figcaption class="label">
           <div class="copy copy-bauhaus">
             <p class="artist">{site.name}</p>
@@ -118,24 +119,56 @@ const year = new Date().getFullYear();
             </p>
             <p class="credit">Gift of a mistyped URL<br />404.{year}</p>
           </div>
-          <div class="copy copy-skies">
-            <p class="artist">{site.name}</p>
-            <p class="meta">Watches the sky, and the server logs</p>
-            <h1><cite>Lost Constellation (Page Not Found)</cite>, {year}</h1>
-            <p class="meta">Charted by the artist, location unknown</p>
+          <div class="copy copy-bees">
+            <p class="artist">Beekeeper's notebook</p>
+            <h1>Empty comb: page not found</h1>
+            <p class="meta">Checked the hive, {year}</p>
             <p class="note">
-              The astronomer clearly meant to find something here. Telescopes are still pointed at the spot. Note
-              the stray star at lower left, believed to be original.
+              Something should be stored here, but this cell is bare. The lightning bugs are doing their best to mark the
+              spot.
             </p>
-            <p class="credit">Gift of a mistyped URL<br />Right ascension 404.{year}</p>
+            <p class="credit">Forage source: a mistyped URL<br />Hive 404</p>
+          </div>
+          <div class="copy copy-skies">
+            <p class="artist">Observation log</p>
+            <h1>Lost in the stars: page not found</h1>
+            <p class="meta">Clear skies, {year}</p>
+            <p class="note">
+              This one isn't on any chart. The telescopes are still pointed at the spot, just in case.
+            </p>
+            <p class="credit">Last sighting: a mistyped URL<br />Right ascension 404</p>
+          </div>
+          <div class="copy copy-satellite">
+            <p class="artist">Ground control</p>
+            <h1>Signal lost: page not found</h1>
+            <p class="meta">Imagery: NASA Earth Observatory</p>
+            <p class="note">
+              The last transmission came from an address that isn't there. The satellites are still listening on every pass.
+            </p>
+            <p class="credit">Last contact: a mistyped URL<br />Orbit 404</p>
+          </div>
+          <div class="copy copy-fabric">
+            <p class="artist">Work ticket</p>
+            <h1>Dropped stitch: page not found</h1>
+            <p class="meta">Gold cotton thread on denim</p>
+            <p class="note">
+              There's no pattern for this page. The machine keeps sewing the same three figures until someone finds it.
+            </p>
+            <p class="credit">Ordered by: a mistyped URL<br />Pattern no. 404</p>
           </div>
         </figcaption>
       </figure>
 
       <nav class="exits" aria-label="Exits">
-        <a class="lobby" href="/">Return to the lobby <span aria-hidden="true">→</span></a>
-        <p class="other" id="other-galleries">Other galleries</p>
-        <ul aria-labelledby="other-galleries">
+        <a class="lobby" href="/">
+          <span class="copy copy-bauhaus">Return to the lobby</span><span class="copy copy-bees">Back to the hive</span><span class="copy copy-fabric">Back to the workshop</span><span class="copy copy-skies">Return to ground control</span>
+          {' '}
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="other" id="other-pages">
+          <span class="copy copy-bauhaus">Other galleries</span><span class="copy copy-bees">Other hives</span><span class="copy copy-fabric">Other patterns</span><span class="copy copy-skies">Other orbits</span>
+        </p>
+        <ul aria-labelledby="other-pages">
           {
             sections.map((s) => (
               <li>
@@ -150,6 +183,16 @@ const year = new Date().getFullYear();
     </main>
   </div>
 </Base>
+
+<script>
+  // One screensaver per theme, only the current theme's fetched. Bauhaus (no theme chosen) keeps the still art.
+  const scenes: Record<string, () => Promise<unknown>> = {
+    bees: () => import('../scripts/404/apiary'),
+    fabric: () => import('../scripts/404/sewing'),
+    skies: () => import('../scripts/404/satellite'),
+  };
+  scenes[document.documentElement.dataset.siteTheme ?? '']?.();
+</script>
 
 <style>
   .gallery {
@@ -326,16 +369,28 @@ const year = new Date().getFullYear();
     font-weight: 600;
     text-underline-offset: 3px;
   }
-  /* The Skies theme has its own artwork and wall label. */
+  /* The Skies theme has its own still artwork, and each theme its own wording. */
   .skies-art,
-  .copy-skies {
+  .copy-skies,
+  .copy-bees,
+  .copy-satellite,
+  .copy-fabric {
     display: none;
   }
-  :global(:root[data-site-theme='skies']) .skies-art,
-  :global(:root[data-site-theme='skies']) .copy-skies {
+  :global(:root[data-site-theme='skies']) .skies-art {
     display: block;
   }
-  :global(:root[data-site-theme='skies']) :is(.numerals:not(.skies-art), .copy-bauhaus) {
+  :global(:root[data-site-theme='skies']) .copy-skies,
+  :global(:root[data-site-theme='bees']) .copy-bees,
+  :global(:root[data-site-theme='fabric']) .copy-fabric,
+  :global(:root[data-scene='satellite']) .copy-satellite {
+    display: revert;
+  }
+  :global(:root[data-site-theme='skies']) .numerals:not(.skies-art),
+  :global(:root[data-site-theme='skies']) .copy-bauhaus,
+  :global(:root[data-site-theme='bees']) .copy-bauhaus,
+  :global(:root[data-site-theme='fabric']) .copy-bauhaus,
+  :global(:root[data-scene='satellite']) .label .copy.copy-skies {
     display: none;
   }
 

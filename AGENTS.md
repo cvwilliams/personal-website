@@ -131,7 +131,13 @@ src/
   per page. Hover prefetch comes from a speculation-rules block in Base.astro (Chromium only; no script).
 - Easter egg: with a mouse, art shapes are draggable; a drag doesn't trigger the tile link.
 - 404 is a museum piece: "404" built from shapes plus a gallery wall label. Keep the joke going
-  if you edit it.
+  if you edit it. Bauhaus shows the still art; every other theme runs a full-page screensaver on it (`src/scripts/404/`, styles in
+  `styles/404-scene.css`, only the current theme's fetched), each with its own wall label: lightning bugs flashing "404" over the hives (Bees), a sewing
+  machine stitching "404" into denim (Fabric) and small satellites orbiting a turning Earth (Skies; a
+  hand-written WebGL shader, NASA Earth Observatory maps in `src/assets/skies/earth-*.webp`). All but
+  Skies draw on a 2D canvas. `scene.ts` owns the canvas and the pause button, shows a still frame under
+  reduced motion, and leaves the still art in place if a scene can't start (no script, no WebGL, a failed
+  image, forced colors). Scenes are always dark, so the light/dark toggle is hidden while one runs.
 - Respect `prefers-reduced-motion`: keyframe animations are disabled globally; anything that
   moves on hover (scale, translate, rotate) needs its own reduced-motion override, while color and
   opacity fades may stay.
