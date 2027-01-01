@@ -222,6 +222,19 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Keep a focused or linked-to element clear of the sticky footer (which doesn't stick on short windows). The
+   footer wraps to more lines on narrow screens. */
+@media (min-height: 501px) {
+  html {
+    scroll-padding-bottom: 64px;
+  }
+}
+@media (min-height: 501px) and (max-width: 719px) {
+  html {
+    scroll-padding-bottom: 112px;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);

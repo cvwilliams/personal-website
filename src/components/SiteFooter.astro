@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
 
 <footer class:list={['site-footer', className]}>
   <small>© {year} {site.name}</small>
-  <button type="button" class="theme-cycle" data-theme-cycle aria-label="Site theme">
+  <button type="button" class="theme-cycle" data-theme-cycle aria-label="Theme Bauhaus">
     <span class="theme-cycle-label" aria-hidden="true">Theme</span>
     <span class="theme-cycle-name" data-theme-name aria-hidden="true">Bauhaus</span>
   </button>
@@ -51,6 +51,12 @@ const year = new Date().getFullYear();
     font-family: var(--font-label);
     font-size: 0.75rem;
     color: var(--muted);
+  }
+  /* On a short window (or zoomed far in) a stuck footer covers too much of the page. */
+  @media (max-height: 500px) {
+    .site-footer {
+      position: static;
+    }
   }
   small {
     font-size: inherit;
@@ -140,7 +146,8 @@ const year = new Date().getFullYear();
   function label() {
     const now = themes[index()];
     const next = themes[(index() + 1) % themes.length];
-    button?.setAttribute('aria-label', `Site theme: ${now.label}. Switch to ${next.label}`);
+    // Starts with the words on the button, so voice control can find it by them.
+    button?.setAttribute('aria-label', `Theme ${now.label}, switch to ${next.label}`);
     return now.label;
   }
 

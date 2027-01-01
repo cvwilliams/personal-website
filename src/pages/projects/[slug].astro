@@ -70,6 +70,8 @@ const statusLabel = projectStatusLabel;
   }
   .layout {
     display: grid;
+    /* Without a column, the strip of phone screenshots stretches the page past a narrow screen. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
   @media (min-width: 900px) {
