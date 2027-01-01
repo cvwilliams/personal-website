@@ -1,5 +1,6 @@
-/* The 404 screensavers (scripts/404/). Added to the page only once a scene is ready to show. All are night scenes,
-   so the page over them uses the dark tokens. */
+/* The 404 screensavers (scripts/404/). Everything here but .stage's default waits for <html data-scene>, which
+   404.astro sets before first paint for a theme with a scene. All are night scenes, so the page over them uses the
+   dark tokens. */
 :root[data-scene] {
   color-scheme: dark;
 }
@@ -23,17 +24,17 @@
 }
 
 .stage {
+  display: none;
+}
+:root[data-scene] .stage {
   position: relative;
   display: grid;
   align-content: center;
   justify-items: center;
   aspect-ratio: 5 / 4;
 }
-.stage[hidden] {
-  display: none;
-}
 @media (min-width: 900px) {
-  .stage {
+  :root[data-scene] .stage {
     grid-column: 1;
     grid-row: 1 / -1;
     aspect-ratio: auto;
@@ -50,6 +51,10 @@
   border-radius: 999px;
   background: var(--panel);
   color: var(--text);
+}
+/* Room for the pause button, which arrives with the scene. */
+:root[data-scene] .top {
+  min-height: 100px;
 }
 .scene-pause {
   min-height: 44px;

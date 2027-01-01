@@ -75,6 +75,9 @@ src/
   `--surface`, `--surface-hover`, `--on-surface`, `--on-surface-muted`, `--rule`, and
   `--accent` (the section color, darkened/lightened to read on the page background).
   Text on a field must use `--on-surface` (ink on red/yellow, paper on blue).
+- Site themes other than Bauhaus live in `src/styles/themes/<theme>.css`, each a separate file that
+  Base.astro links only when that theme is chosen (`window.loadTheme`). So a rule that must apply under
+  *other* themes (hiding Bees art, say) goes in global.css.
 - Gotcha: a custom property that references another (`--x: var(--surface)`) resolves where
   it's declared, so define derived tokens on the element that has `data-section`, not on `:root`.
 - Font: Libre Franklin (a Franklin Gothic revival, the MoMA typeface), loaded through Astro's Fonts
@@ -136,8 +139,9 @@ src/
   machine stitching "404" into denim (Fabric) and small satellites orbiting a turning Earth (Skies; a
   hand-written WebGL shader, NASA Earth Observatory maps in `src/assets/skies/earth-*.webp`). All but
   Skies draw on a 2D canvas. `scene.ts` owns the canvas and the pause button, shows a still frame under
-  reduced motion, and leaves the still art in place if a scene can't start (no script, no WebGL, a failed
-  image, forced colors). Scenes are always dark, so the light/dark toggle is hidden while one runs.
+  reduced motion, and falls back to the still art if a scene can't start (no script, no WebGL, a failed
+  image, forced colors). 404.astro sets `data-scene` before first paint so the page is already laid out
+  for the scene. Scenes are always dark, so the light/dark toggle is hidden while one runs.
 - Respect `prefers-reduced-motion`: keyframe animations are disabled globally; anything that
   moves on hover (scale, translate, rotate) needs its own reduced-motion override, while color and
   opacity fades may stay.

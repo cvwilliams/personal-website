@@ -108,6 +108,13 @@ test.describe('inner pages · bauhaus', () => {
       await shot(page, `${name}-bauhaus-light-phone`, { fullPage: true });
     });
   }
+
+  // A project with a strip of phone screenshots, which once pushed the page wider than the screen.
+  test('project · light phone', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await open(page, '/projects/photo-booth', { theme: 'bauhaus' });
+    await shot(page, 'project-bauhaus-light-phone', { fullPage: true });
+  });
 });
 
 test.describe('inner pages · bauhaus · dark', () => {

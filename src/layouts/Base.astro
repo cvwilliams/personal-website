@@ -1,9 +1,9 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
-import '../styles/themes/bees.css';
-import '../styles/themes/fabric.css';
-// Skies is a separate file, linked only when that theme is chosen, to keep its CSS out of every page's weight.
+// Each other theme is a separate file, linked only when it's chosen, to keep its CSS out of every page's weight.
+import beesCss from '../styles/themes/bees.css?url';
+import fabricCss from '../styles/themes/fabric.css?url';
 import skiesCss from '../styles/themes/skies.css?url';
 import faviconSvg from '../assets/icons/favicon.svg?url';
 import faviconIco from '../assets/icons/favicon.ico?url';
@@ -55,7 +55,7 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" data-skies-css={skiesCss}>
+<html lang="en" data-bees-css={beesCss} data-fabric-css={fabricCss} data-skies-css={skiesCss}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -87,13 +87,15 @@ const canonical = new URL(pagePath(Astro.url), Astro.site);
       } catch {}
     </script>
     <script is:inline>
-      window.loadSkies = () =>
-        (window.skiesSheet ||= new Promise((done) =>
-          document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', blocking: 'render', href: document.documentElement.dataset.skiesCss, onload: done, onerror: done }))));
+      window.loadTheme = (theme) =>
+        ((window.themeSheets ||= {})[theme] ||= new Promise((done) =>
+          document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', blocking: 'render', href: document.documentElement.dataset[theme + 'Css'], onload: done, onerror: done }))));
       try {
         const theme = sessionStorage.getItem('site-theme');
-        if (/^(bees|fabric|skies)$/.test(theme)) document.documentElement.dataset.siteTheme = theme;
-        if (theme === 'skies') window.loadSkies();
+        if (/^(bees|fabric|skies)$/.test(theme)) {
+          document.documentElement.dataset.siteTheme = theme;
+          window.loadTheme(theme);
+        }
       } catch {}
     </script>
 
