@@ -128,7 +128,6 @@ startScene('satellite', 8, async (canvas, stage) => {
   canvas.addEventListener('webglcontextlost', () => {
     delete document.documentElement.dataset.scene;
     canvas.remove();
-    stage.hidden = true;
   });
 
   return {

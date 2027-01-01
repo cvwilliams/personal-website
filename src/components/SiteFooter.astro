@@ -171,8 +171,8 @@ const year = new Date().getFullYear();
   }
 
   async function setTheme(id: string) {
-    // Skies has its own stylesheet (see Base.astro): have it in place before switching.
-    if (id === 'skies') await (window as Window & { loadSkies?: () => Promise<unknown> }).loadSkies?.();
+    // Every theme but Bauhaus has its own stylesheet (see Base.astro): have it in place before switching.
+    if (id !== 'bauhaus') await (window as Window & { loadTheme?: (theme: string) => Promise<unknown> }).loadTheme?.(id);
     const apply = () => {
       if (id === 'bauhaus') delete root.dataset.siteTheme;
       else root.dataset.siteTheme = id;

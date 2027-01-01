@@ -1,4 +1,6 @@
 ---
+// Laid out from the first paint (see the head script below), so nothing jumps when a scene arrives.
+import '../styles/404-scene.css';
 import Base from '../layouts/Base.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site, sections } from '../data/site';
@@ -7,6 +9,13 @@ const year = new Date().getFullYear();
 ---
 
 <Base title="Page not found">
+  <script is:inline slot="head">
+    // A themed visit has a scene: make room for it now. Taken back if the scene can't start (scripts/404/scene.ts).
+    {
+      const scene = { bees: 'apiary', fabric: 'sewing', skies: 'satellite' }[document.documentElement.dataset.siteTheme];
+      if (scene && !matchMedia('(forced-colors: active)').matches) document.documentElement.dataset.scene = scene;
+    }
+  </script>
   <div class="gallery">
     <header class="top">
       <a class="home-link" href="/">{site.name}</a>
@@ -106,7 +115,7 @@ const year = new Date().getFullYear();
           </g>
           <path class="spark fallen" d="M72 244Q72 256 84 256Q72 256 72 268Q72 256 60 256Q72 256 72 244Z" />
         </svg>
-        <div class="stage" hidden></div>
+        <div class="stage"></div>
         <figcaption class="label">
           <div class="copy copy-bauhaus">
             <p class="artist">{site.name}</p>
@@ -191,7 +200,8 @@ const year = new Date().getFullYear();
     fabric: () => import('../scripts/404/sewing'),
     skies: () => import('../scripts/404/satellite'),
   };
-  scenes[document.documentElement.dataset.siteTheme ?? '']?.();
+  // A script that doesn't load leaves the still art.
+  scenes[document.documentElement.dataset.siteTheme ?? '']?.().catch(() => delete document.documentElement.dataset.scene);
 </script>
 
 <style>

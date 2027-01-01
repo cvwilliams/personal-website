@@ -4,10 +4,7 @@
    Applied when <html data-site-theme="bees"> (set before paint by the inline script in Base.astro). */
 
 /* Bees art exists in the markup of every page but only renders (and only loads its mask images)
-   under this theme. Bauhaus art is the default. */
-.bees-art {
-  display: none;
-}
+   under this theme; global.css hides it under the others. Bauhaus art is the default. */
 :root[data-site-theme='bees'] svg[data-art] {
   display: none;
 }

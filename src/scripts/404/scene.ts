@@ -1,10 +1,8 @@
 // The 404 screensavers (apiary.ts under Bees, satellite.ts under Skies, sewing.ts under
 // Fabric): a canvas behind the whole page, a
 // stage where the wall art was (the focal subject goes there, so it never sits under the text) and a pause
-// button. Nothing on the page changes until the scene is ready, so if it can't start (no WebGL, an image that
-// won't load, forced colors) the still artwork stays.
-import css from '../../styles/404-scene.css?url';
-
+// button. The page is laid out for the scene from the start (404.astro sets data-scene); if it can't start (no
+// WebGL, an image that won't load) that is taken back and the still artwork shows.
 export interface Box {
   x: number;
   y: number;
@@ -41,15 +39,15 @@ export async function startScene(
   canvas.className = 'scene-canvas';
   canvas.setAttribute('aria-hidden', 'true');
 
-  const sheet = new Promise((done, fail) => {
-    const link = document.createElement('link');
-    Object.assign(link, { rel: 'stylesheet', href: css, onload: done, onerror: fail });
-    document.head.append(link);
-  });
-  const [scene] = await Promise.all([init(canvas, stage), sheet]);
+  let scene: Scene;
+  try {
+    scene = await init(canvas, stage);
+  } catch (error) {
+    delete document.documentElement.dataset.scene;
+    throw error;
+  }
 
   document.body.prepend(canvas);
-  stage.hidden = false;
   document.documentElement.dataset.scene = name;
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
